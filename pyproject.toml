@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Maaz Rehman" }]
 dependencies = [
-  "pydantic>=2.7,<3",
+  "pydantic>=2.14.4,<3",
   "sqlalchemy>=2.0.30,<3",
   "alembic>=1.13,<2",
 ]
