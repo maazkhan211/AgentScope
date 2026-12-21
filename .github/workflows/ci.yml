@@ -67,4 +67,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pip-audit && pip install -e . && pip-audit --skip-editable
+      # Upgrade the runner's own packaging tools first so the audit reports only
+      # vulnerabilities in the project's dependencies.
+      - run: pip install -U pip setuptools wheel pip-audit && pip install -e . && pip-audit --skip-editable
