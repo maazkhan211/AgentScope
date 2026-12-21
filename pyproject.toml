@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Maaz Rehman" }]
 dependencies = [
   "pydantic>=2.7,<3",
-  "sqlalchemy>=2.0.30,<3",
+  "sqlalchemy>=2.1.10,<3",
   "alembic>=1.13,<2",
 ]
 
