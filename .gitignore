@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and local config -- never commit
+.env
+.env.*
+!.env.example
+
+# Local databases and run artifacts
+*.db
+*.sqlite
+*.sqlite3
+/data/
+/runs/
+
+# Node / web
+node_modules/
+web/dist/
+web/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
