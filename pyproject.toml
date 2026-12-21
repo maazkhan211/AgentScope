@@ -14,7 +14,11 @@ dependencies = [
   "pydantic>=2.7,<3",
   "sqlalchemy>=2.0.30,<3",
   "alembic>=1.13,<2",
+  "httpx>=0.27,<1",
 ]
+
+[project.scripts]
+agentscope = "agentscope.cli:main"
 
 [project.optional-dependencies]
 dev = [
@@ -31,6 +35,7 @@ packages = ["src/agentscope"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
+markers = ["integration: needs a running Ollama server (auto-skipped otherwise)"]
 
 [tool.coverage.run]
 source = ["agentscope"]
