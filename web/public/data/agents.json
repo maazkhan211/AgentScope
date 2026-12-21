@@ -1,0 +1,18 @@
+[
+ {
+  "id": "direct",
+  "strategy": "direct"
+ },
+ {
+  "id": "direct+inline",
+  "strategy": "direct"
+ },
+ {
+  "id": "graph",
+  "strategy": "graph"
+ },
+ {
+  "id": "react",
+  "strategy": "react"
+ }
+]

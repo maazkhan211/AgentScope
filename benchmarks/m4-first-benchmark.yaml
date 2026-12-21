@@ -1,0 +1,32 @@
+name: first-local-benchmark
+description: >-
+  First public benchmark. Small local models, four agent designs, five synthetic tasks,
+  three repetitions per case at temperature 0.5 so consistency can be measured.
+seed: 7
+split: test
+cases_per_task: 4
+repetitions: 3
+tasks: all
+models:
+  - ollama/qwen2.5:3b
+agents:
+  - label: direct
+    strategy: direct
+    temperature: 0.5
+  - label: direct+inline
+    strategy: direct
+    inline_documents: true
+    temperature: 0.5
+    tasks: [qa-knowledge-base, research-cited-answer]
+  - label: react
+    strategy: react
+    tools: auto
+    temperature: 0.5
+  - label: graph
+    strategy: graph
+    tools: auto
+    temperature: 0.5
+limits:
+  timeout_s: 120
+  max_steps: 8
+  max_output_tokens: 512

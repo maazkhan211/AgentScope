@@ -321,3 +321,15 @@ def test_runner_replays_recorded_tool_results_offline(
     assert second.status is RunStatus.SUCCESS and len(hits) == 1  # no second network call
     obs = next(s for s in second.spans if s.kind is SpanKind.TOOL_CALL).output
     assert obs == {"title": "Tokyo", "extract": "Capital of Japan."}
+
+
+def test_empty_tool_name_is_agent_error_not_harness_crash(factory: sessionmaker[Session]) -> None:
+    rec, _ = run_agent(
+        factory,
+        "react",
+        [reply({"action": "", "args": {}}), reply({"final_answer": "gave up"})],
+        tools=["calculator"],
+    )
+    assert rec.status is RunStatus.SUCCESS  # not ERROR: the model's mistake, not the harness's
+    bad = next(s for s in rec.spans if s.kind is SpanKind.TOOL_CALL)
+    assert bad.status is SpanStatus.ERROR

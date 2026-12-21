@@ -67,7 +67,10 @@ class AgentContext:
 
     async def call_tool(self, name: str, args: object) -> ToolResult:
         """Run one tool and record it in the trace. Tool problems come back as error results."""
-        result = await self.tools.call(name, args)
+        # Models sometimes emit an empty or non-string tool name; that is the agent's mistake
+        # (reported as an unknown-tool error), never a reason for the harness to crash.
+        name = name.strip() if isinstance(name, str) else ""
+        result = await self.tools.call(name or "(empty)", args)
         self.trace.record_tool_call(result)
         return result
 

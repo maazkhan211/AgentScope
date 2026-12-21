@@ -1,0 +1,1 @@
+{"expected":{"expected_tools":["calculator"],"value":877.71},"id":157,"input":{"prompt":"A shop sells 29 folders at 22.71 each, 28 markers at 7.88 each and 6 cables at 16.00 each. A 10% discount is applied to the whole order. What is the final total cost in dollars? Round to 2 decimals."},"split":"test","task":"tool-shopping-total"}

@@ -1,0 +1,1 @@
+{"expected":{"expected_tools":["calculator"],"value":1035.61},"id":159,"input":{"prompt":"A shop sells 21 cables at 29.01 each, 28 batteries at 0.89 each and 37 pens at 15.79 each. A 15% discount is applied to the whole order. What is the final total cost in dollars? Round to 2 decimals."},"split":"test","task":"tool-shopping-total"}

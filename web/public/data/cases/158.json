@@ -1,0 +1,1 @@
+{"expected":{"expected_tools":["calculator"],"value":1106.98},"id":158,"input":{"prompt":"A shop sells 38 folders at 29.36 each and 45 notebooks at 2.54 each. A 10% discount is applied to the whole order. What is the final total cost in dollars? Round to 2 decimals."},"split":"test","task":"tool-shopping-total"}

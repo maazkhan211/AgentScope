@@ -5,7 +5,7 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-**Status:** early development (milestones M0 to M3 done: foundations, runner, agents and tools, tasks and scoring). See [SPEC.md](SPEC.md) for the full
+**Status:** early development (milestones M0 to M4 done: foundations, runner, agents and tools, tasks and scoring, benchmarks and static export). See [SPEC.md](SPEC.md) for the full
 plan and roadmap.
 
 ## Why it is free
@@ -112,6 +112,19 @@ generators. The summarization task measures fact retention under a length limit,
 you pass `--max-cost`. Hosted free-tier models (Groq, Gemini, OpenRouter) use your own key from
 `.env`; keys are never logged or stored.
 
+## Benchmarks
+
+A benchmark is a YAML file (models x agents x tasks, `k` repetitions per case). It is resumable
+and free-only, and it writes static JSON for the website. How the numbers are computed, and what
+they cannot tell you, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+```bash
+agentscope bench-run benchmarks/m4-first-benchmark.yaml --dry-run   # show the plan
+agentscope bench-run benchmarks/m4-first-benchmark.yaml --max-minutes 60   # stop cleanly, resume later
+agentscope bench-status
+agentscope bench-export --benchmark first-local-benchmark --out web/public/data
+```
+
 ## Project layout
 
 ```
@@ -125,7 +138,8 @@ src/agentscope/
   tracing.py  span tree, token and cost accounting
   tasks/      task specs, seeded dataset generators, loader
   evaluators/ deterministic scorers, failure classifier, canaries, persistence
-  cli.py      run, compare, show, tasks-load, tasks-list, run-task, eval, selfcheck
+  benchmark/  config, planner, resumable executor, consistency, bootstrap CIs, reliability, export
+  cli.py      run, compare, show, tasks-load, tasks-list, run-task, eval, selfcheck, bench-run, bench-export, bench-status
 migrations/  Alembic migrations
 tests/       unit and integration tests
 tasks/       task definitions (YAML)

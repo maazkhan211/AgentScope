@@ -9,7 +9,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 from agentscope.agents.registry import IMPLEMENTED, versioned_config
 from agentscope.core.enums import RunStatus, SpanKind, Split
@@ -109,6 +110,19 @@ def _build_parser() -> argparse.ArgumentParser:
     rt.add_argument("--inline-docs", action="store_true", help="paste documents into the prompt")
     rt.add_argument("--split", choices=[s.value for s in Split], default="dev")
     rt.add_argument("--limit", type=int, default=5, help="number of cases (default 5)")
+
+    br = sub.add_parser("bench-run", help="run (or resume) a benchmark from a YAML config")
+    br.add_argument("config", type=Path)
+    br.add_argument("--tasks-dir", type=Path, default=Path("tasks"))
+    br.add_argument("--dry-run", action="store_true", help="print the plan and exit")
+    br.add_argument("--max-minutes", type=float, help="stop cleanly after this long; resume later")
+    br.add_argument("--retry-errors", action="store_true", help="re-run runs that ended in error")
+
+    bx = sub.add_parser("bench-export", help="write a benchmark's static JSON for the website")
+    bx.add_argument("--benchmark", required=True, help="benchmark name or id")
+    bx.add_argument("--out", type=Path, default=Path("web/public/data"))
+
+    sub.add_parser("bench-status", help="list benchmarks and how many runs each has")
 
     show = sub.add_parser("show", help="print a stored run and its trace")
     show.add_argument("run_id")
@@ -432,6 +446,113 @@ def _cmd_run_task(args: argparse.Namespace) -> int:
         engine.dispose()
 
 
+def _find_benchmark(session: Session, ref: str) -> orm.Benchmark | None:
+    row = session.scalar(select(orm.Benchmark).where(orm.Benchmark.name == ref))
+    if row is None and ref.isdigit():
+        row = session.get(orm.Benchmark, int(ref))
+    return row
+
+
+def _cmd_bench_run(args: argparse.Namespace) -> int:
+    from agentscope.benchmark import load_benchmark_config, plan_jobs, run_benchmark
+
+    try:
+        cfg = load_benchmark_config(args.config)
+    except (ValueError, OSError) as exc:
+        print(f"error: invalid benchmark config: {exc}", file=sys.stderr)
+        return 2
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        factory = make_session_factory(engine)
+        if args.tasks_dir.is_dir():
+            with session_scope(factory) as session:
+                for spec in load_task_specs(args.tasks_dir):
+                    register_task(session, spec)
+        if args.dry_run:
+            from agentscope.benchmark.plan import get_or_create_benchmark
+
+            with session_scope(factory) as session:
+                try:
+                    bench = get_or_create_benchmark(session, cfg)
+                    jobs = plan_jobs(session, cfg, bench.id)
+                except ValueError as exc:
+                    print(f"error: {exc}", file=sys.stderr)
+                    return 2
+                done = session.scalar(
+                    select(func.count())
+                    .select_from(orm.Run)
+                    .where(orm.Run.benchmark_id == bench.id)
+                )
+            print(f"{cfg.name}: {len(jobs)} runs planned, {done} already stored")
+            return 0
+        try:
+            outcome = asyncio.run(
+                run_benchmark(
+                    factory, cfg, max_minutes=args.max_minutes, retry_errors=args.retry_errors
+                )
+            )
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(
+            f"\nexecuted {outcome.executed}, already done {outcome.already_done}, "
+            f"remaining {outcome.remaining} of {outcome.planned} in {outcome.seconds / 60:.1f} min"
+        )
+        if outcome.stopped_because:
+            print(f"stopped: {outcome.stopped_because} (re-run the same command to resume)")
+            return 0 if outcome.remaining else 1
+        return 0
+    finally:
+        engine.dispose()
+
+
+def _cmd_bench_export(args: argparse.Namespace) -> int:
+    from agentscope.benchmark import build_export, write_export
+
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        with make_session_factory(engine)() as session:
+            bench = _find_benchmark(session, args.benchmark)
+            if bench is None:
+                print(f"error: no benchmark {args.benchmark!r}", file=sys.stderr)
+                return 2
+            try:
+                files = build_export(session, bench.id)
+            except ValueError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+        n = write_export(files, args.out)
+        print(f"wrote {n} files to {args.out}")
+        return 0
+    finally:
+        engine.dispose()
+
+
+def _cmd_bench_status(args: argparse.Namespace) -> int:
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        with make_session_factory(engine)() as session:
+            rows = session.scalars(select(orm.Benchmark).order_by(orm.Benchmark.id)).all()
+            if not rows:
+                print("no benchmarks yet")
+            for b in rows:
+                counts = dict(
+                    session.execute(
+                        select(orm.Run.status, func.count())
+                        .where(orm.Run.benchmark_id == b.id)
+                        .group_by(orm.Run.status)
+                    ).all()
+                )
+                state = "complete" if b.finished_at else "in progress"
+                print(f"{b.id:>3} {b.name:28} {state:12} {dict(sorted(counts.items()))}")
+        return 0
+    finally:
+        engine.dispose()
+
+
 def _cmd_show(args: argparse.Namespace) -> int:
     engine = make_engine(args.db)
     init_db(engine)
@@ -456,6 +577,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "selfcheck": _cmd_selfcheck,
         "eval": _cmd_eval,
         "run-task": _cmd_run_task,
+        "bench-run": _cmd_bench_run,
+        "bench-export": _cmd_bench_export,
+        "bench-status": _cmd_bench_status,
     }
     return handlers[args.command](args)
 

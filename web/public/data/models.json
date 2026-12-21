@@ -1,0 +1,10 @@
+[
+ {
+  "display_name": "qwen2.5:3b",
+  "id": "ollama/qwen2.5:3b",
+  "local": true,
+  "price_in_per_mtok": 0.0,
+  "price_out_per_mtok": 0.0,
+  "provider": "ollama"
+ }
+]

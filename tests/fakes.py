@@ -46,3 +46,28 @@ class ScriptedProvider:
             return item
         finally:
             self.in_flight -= 1
+
+
+class CyclingProvider:
+    """Returns the given texts in a repeating cycle; ``fail`` makes every call unreachable."""
+
+    name = "fake"
+
+    def __init__(self, texts: Sequence[str] = ("answer",), *, fail: bool = False) -> None:
+        self._texts = list(texts)
+        self._fail = fail
+        self.n = 0
+
+    async def chat(
+        self,
+        model: str,
+        messages: Sequence[ChatMessage],
+        *,
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        timeout_s: float = 60.0,
+    ) -> LLMResponse:
+        self.n += 1
+        if self._fail:
+            raise ProviderError("Cannot reach fake provider")
+        return LLMResponse(self._texts[(self.n - 1) % len(self._texts)], 20, 7)

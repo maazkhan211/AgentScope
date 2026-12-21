@@ -1,0 +1,165 @@
+{
+ "counts": [
+  {
+   "agent": "direct",
+   "category": "refusal",
+   "count": 12,
+   "model": "ollama/qwen2.5:3b",
+   "task": "qa-knowledge-base"
+  },
+  {
+   "agent": "direct",
+   "category": "wrong_answer",
+   "count": 12,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "direct",
+   "category": "wrong_answer",
+   "count": 4,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "direct+inline",
+   "category": "other",
+   "count": 6,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "direct+inline",
+   "category": "wrong_answer",
+   "count": 3,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "graph",
+   "category": "refusal",
+   "count": 9,
+   "model": "ollama/qwen2.5:3b",
+   "task": "qa-knowledge-base"
+  },
+  {
+   "agent": "graph",
+   "category": "invalid_json",
+   "count": 4,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "graph",
+   "category": "wrong_answer",
+   "count": 8,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "graph",
+   "category": "format_violation",
+   "count": 3,
+   "model": "ollama/qwen2.5:3b",
+   "task": "summarize-key-facts"
+  },
+  {
+   "agent": "graph",
+   "category": "invalid_json",
+   "count": 11,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "graph",
+   "category": "wrong_answer",
+   "count": 1,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "react",
+   "category": "invalid_json",
+   "count": 12,
+   "model": "ollama/qwen2.5:3b",
+   "task": "extract-invoice"
+  },
+  {
+   "agent": "react",
+   "category": "loop_or_stall",
+   "count": 2,
+   "model": "ollama/qwen2.5:3b",
+   "task": "qa-knowledge-base"
+  },
+  {
+   "agent": "react",
+   "category": "refusal",
+   "count": 9,
+   "model": "ollama/qwen2.5:3b",
+   "task": "qa-knowledge-base"
+  },
+  {
+   "agent": "react",
+   "category": "invalid_json",
+   "count": 12,
+   "model": "ollama/qwen2.5:3b",
+   "task": "research-cited-answer"
+  },
+  {
+   "agent": "react",
+   "category": "format_violation",
+   "count": 1,
+   "model": "ollama/qwen2.5:3b",
+   "task": "summarize-key-facts"
+  },
+  {
+   "agent": "react",
+   "category": "loop_or_stall",
+   "count": 6,
+   "model": "ollama/qwen2.5:3b",
+   "task": "summarize-key-facts"
+  },
+  {
+   "agent": "react",
+   "category": "bad_tool_args",
+   "count": 1,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "react",
+   "category": "loop_or_stall",
+   "count": 1,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "react",
+   "category": "wrong_answer",
+   "count": 4,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  },
+  {
+   "agent": "react",
+   "category": "wrong_tool",
+   "count": 1,
+   "model": "ollama/qwen2.5:3b",
+   "task": "tool-shopping-total"
+  }
+ ],
+ "severity": {
+  "bad_tool_args": 0.5,
+  "context_overflow": 0.6,
+  "format_violation": 0.3,
+  "hallucination": 1.0,
+  "invalid_json": 0.4,
+  "loop_or_stall": 0.8,
+  "other": 0.6,
+  "refusal": 0.4,
+  "timeout": 0.7,
+  "tool_error": 0.5,
+  "wrong_answer": 0.5,
+  "wrong_tool": 0.5
+ }
+}

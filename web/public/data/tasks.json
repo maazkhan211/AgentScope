@@ -1,0 +1,67 @@
+[
+ {
+  "dataset": {
+   "license": "CC0-1.0",
+   "name": "synthetic-invoices"
+  },
+  "description": "Read a short invoice written in one of three layouts and return the vendor, invoice number, date, total and currency as strict JSON. Tests format discipline and field accuracy.\n",
+  "difficulty": "easy",
+  "id": "extract-invoice",
+  "pass_threshold": 0.99,
+  "primary_metric": "field_f1",
+  "title": "Extract invoice fields to JSON",
+  "type": "extract"
+ },
+ {
+  "dataset": {
+   "license": "CC0-1.0",
+   "name": "synthetic-kb-qa"
+  },
+  "description": "Answer single-hop and two-hop questions from six short documents about fictional companies and cities. About a quarter of the questions are unanswerable and must be declined, which tests hallucination. Fictional names mean pretraining cannot help.\n",
+  "difficulty": "medium",
+  "id": "qa-knowledge-base",
+  "pass_threshold": 1.0,
+  "primary_metric": "qa_correct",
+  "title": "Question answering over a fictional knowledge base",
+  "type": "qa_kb"
+ },
+ {
+  "dataset": {
+   "license": "CC0-1.0",
+   "name": "synthetic-research-snapshot"
+  },
+  "description": "Answer a question that needs facts from two different source snippets and cite the sources used. Runs over a frozen snapshot so results are reproducible; no live web access.\n",
+  "difficulty": "hard",
+  "id": "research-cited-answer",
+  "pass_threshold": 0.99,
+  "primary_metric": "research_score",
+  "title": "Two-source research question with citations",
+  "type": "research"
+ },
+ {
+  "dataset": {
+   "license": "CC0-1.0",
+   "name": "synthetic-company-profiles"
+  },
+  "description": "Compress a short company profile into at most two sentences while keeping three required facts. A fact-retention proxy, not a general summarization-quality score.\n",
+  "difficulty": "easy",
+  "id": "summarize-key-facts",
+  "pass_threshold": 1.0,
+  "primary_metric": "fact_recall_within_limit",
+  "title": "Summarize under a length limit without dropping key facts",
+  "type": "summarize"
+ },
+ {
+  "dataset": {
+   "license": "CC0-1.0",
+   "name": "synthetic-shopping-totals"
+  },
+  "description": "Compute the total of a multi-item order with an optional percentage discount. The right move is to call the calculator tool; the task scores both the final number and the tool use.\n",
+  "difficulty": "medium",
+  "id": "tool-shopping-total",
+  "pass_threshold": 1.0,
+  "primary_metric": "numeric_correct",
+  "title": "Multi-line order totals with a calculator tool",
+  "type": "tool_call"
+ }
+]
