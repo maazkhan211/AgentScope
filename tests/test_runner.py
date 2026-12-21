@@ -193,7 +193,7 @@ def test_unimplemented_strategy_fails_loudly(factory: sessionmaker[Session]) -> 
     with factory() as s, s.begin():
         ensure_model(s, "ollama/test:1b")
         version = ensure_agent_version(
-            s, agent_id="react", version="v1", strategy="react", system_prompt="x"
+            s, agent_id="pe", version="v1", strategy="plan_execute", system_prompt="x"
         )
         case = ensure_adhoc_case(s, {"prompt": "hi"})
         job = RunJob(case_id=case.id, agent_version_id=version.id, model_id="ollama/test:1b")

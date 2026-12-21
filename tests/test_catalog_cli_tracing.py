@@ -145,3 +145,68 @@ def test_cli_explicit_version_conflict_is_a_clean_error(
 
     assert main([*base, "--agent-version", "v1", "--system", "two"]) == 2
     assert "different prompt" in capsys.readouterr().err
+
+
+# -- CLI: strategies, tools, documents, compare ------------------------------------------------
+
+
+def _offline(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, name: str) -> str:
+    monkeypatch.setenv("OLLAMA_BASE_URL", "http://127.0.0.1:9")  # nothing listens here
+    return f"sqlite:///{(tmp_path / name).as_posix()}"
+
+
+def test_cli_compare_runs_every_strategy_and_prints_a_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = _offline(monkeypatch, tmp_path, "cmp.db")
+    code = main(
+        ["--db", db, "compare", "--model", "ollama/x:1b", "--prompt", "hi", "--timeout", "5"]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    for name in ("direct", "react", "graph"):
+        assert name in out
+    assert out.count("error") >= 3  # Ollama is down, so each strategy reports an error row
+
+
+def test_cli_compare_rejects_unknown_strategy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = _offline(monkeypatch, tmp_path, "bad.db")
+    args = ["--db", db, "compare", "--model", "ollama/x:1b", "--prompt", "hi"]
+    assert main([*args, "--strategies", "direct,telepathy"]) == 2
+    assert "strategies must be from" in capsys.readouterr().err
+
+
+def test_cli_run_with_react_tools_and_docs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = _offline(monkeypatch, tmp_path, "r.db")
+    doc = tmp_path / "paris.txt"
+    doc.write_text("Paris is the capital of France.", encoding="utf-8")
+    code = main(
+        [
+            "--db", db, "run", "--model", "ollama/x:1b", "--prompt", "capital of France?",
+            "--strategy", "react", "--tools", "lookup_kb", "--doc", str(doc), "--timeout", "5",
+        ]
+    )  # fmt: skip
+    assert code == 1  # model unreachable -> run recorded as an error, not a crash
+    assert "status   error" in capsys.readouterr().out
+
+
+def test_cli_rejects_missing_oversized_and_unknown_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = _offline(monkeypatch, tmp_path, "i.db")
+    base = ["--db", db, "run", "--model", "ollama/x:1b", "--prompt", "hi", "--timeout", "5"]
+
+    big = tmp_path / "big.txt"
+    big.write_text("x" * 60_000, encoding="utf-8")
+    assert main([*base, "--doc", str(big)]) == 2
+    assert "limited to" in capsys.readouterr().err
+
+    assert main([*base, "--doc", str(tmp_path / "missing.txt")]) == 2
+    capsys.readouterr()
+
+    assert main([*base, "--strategy", "react", "--tools", "rm_rf"]) == 2
+    assert "unknown tool" in capsys.readouterr().err

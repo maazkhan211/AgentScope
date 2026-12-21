@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import time
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Protocol
 
+from agentscope.core.enums import FailureCategory
 from agentscope.core.limits import BudgetExceeded, RunLimits
 from agentscope.providers.base import (
     ChatMessage,
@@ -16,7 +17,20 @@ from agentscope.providers.base import (
     ProviderError,
     chat_with_retries,
 )
+from agentscope.tools.base import ToolRegistry, ToolResult
 from agentscope.tracing import TraceBuilder
+
+
+class AgentFailure(Exception):
+    """The agent could not finish in a classifiable way (bad format, looping, ...).
+
+    The runner records this as a ``failed`` run with the given category.
+    """
+
+    def __init__(self, category: FailureCategory, detail: str) -> None:
+        super().__init__(detail)
+        self.category = category
+        self.detail = detail
 
 
 @dataclass
@@ -28,6 +42,13 @@ class AgentContext:
     trace: TraceBuilder
     case_input: dict[str, Any]
     limits: RunLimits
+    tools: ToolRegistry = field(default_factory=ToolRegistry)
+
+    async def call_tool(self, name: str, args: object) -> ToolResult:
+        """Run one tool and record it in the trace. Tool problems come back as error results."""
+        result = await self.tools.call(name, args)
+        self.trace.record_tool_call(result)
+        return result
 
     async def llm(
         self,

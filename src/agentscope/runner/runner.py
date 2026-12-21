@@ -8,12 +8,13 @@ import uuid
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from agentscope.agents.base import AgentContext
+from agentscope.agents.base import AgentContext, AgentFailure
 from agentscope.agents.registry import build_agent
 from agentscope.core.enums import (
     BASELINE_PERTURBATION_ID,
@@ -27,6 +28,7 @@ from agentscope.providers.registry import get_provider, split_model_id
 from agentscope.store import orm
 from agentscope.store.db import session_scope
 from agentscope.store.repository import save_run
+from agentscope.tools import CassetteMode, CassetteStore, build_toolset
 from agentscope.tracing import TraceBuilder
 
 ProviderFactory = Callable[[str], LLMProvider]
@@ -53,6 +55,8 @@ class Runner:
         limits: RunLimits | None = None,
         provider_factory: ProviderFactory = get_provider,
         concurrency: int = 2,
+        cassette_dir: Path | None = None,
+        cassette_mode: CassetteMode = CassetteMode.LIVE,
     ) -> None:
         if concurrency < 1:
             raise ValueError("concurrency must be at least 1")
@@ -60,6 +64,8 @@ class Runner:
         self._limits = limits or RunLimits()
         self._provider_factory = provider_factory
         self._semaphore = asyncio.Semaphore(concurrency)
+        self._cassette_dir = cassette_dir
+        self._cassette_mode = cassette_mode
 
     # -- public API -------------------------------------------------------------------------
 
@@ -107,8 +113,16 @@ class Runner:
                 )
             agent = build_agent(version.agent.strategy, version.system_prompt, version.config)
             case_input: dict[str, Any] = dict(case.input)
+            tool_names: list[str] = list((version.config or {}).get("tools", []))
+            cassette_name = case.content_hash[:16]
             prices = (model.price_in_per_mtok, model.price_out_per_mtok)
 
+        cassette = (
+            CassetteStore(self._cassette_dir / f"{cassette_name}.json", self._cassette_mode)
+            if self._cassette_dir is not None
+            else None
+        )
+        tools = build_toolset(tool_names, case_input, cassette=cassette)
         provider_name, model_name = split_model_id(job.model_id)
         trace = TraceBuilder(price_in_per_mtok=prices[0], price_out_per_mtok=prices[1])
         started_at = datetime.now(UTC)
@@ -125,6 +139,7 @@ class Runner:
                 trace=trace,
                 case_input=case_input,
                 limits=self._limits,
+                tools=tools,
             )
             async with asyncio.timeout(self._limits.timeout_s):
                 output = await agent.run(ctx)
@@ -136,6 +151,9 @@ class Runner:
                     detail=f"run exceeded {self._limits.timeout_s:g}s",
                 )
             )
+        except AgentFailure as exc:
+            status = RunStatus.FAILED
+            failures.append(FailureRecord(category=exc.category, detail=exc.detail))
         except BudgetExceeded as exc:
             status = RunStatus.BUDGET_EXCEEDED
             failures.append(FailureRecord(category=FailureCategory.OTHER, detail=str(exc)))

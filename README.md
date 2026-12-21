@@ -5,7 +5,7 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-**Status:** early development (milestones M0 foundations and M1 provider + runner done). See [SPEC.md](SPEC.md) for the full
+**Status:** early development (milestones M0 foundations, M1 provider + runner, M2 agents + tools done). See [SPEC.md](SPEC.md) for the full
 plan and roadmap.
 
 ## Why it is free
@@ -21,14 +21,14 @@ Requires Python 3.11+.
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev]"      # includes the optional LangGraph extra
 
 cp .env.example .env          # optional; defaults work out of the box
 alembic upgrade head          # create the SQLite database in ./data/
 pytest                        # run the test suite
 ```
 
-## Try it (milestone M1)
+## Try it
 
 With [Ollama](https://ollama.com) running and a model pulled (`ollama pull qwen2.5:3b`):
 
@@ -53,6 +53,38 @@ run e13ae54e88a249099c6734fe135939f1
 
 Inspect a stored run later with `agentscope show <run-id>`.
 
+### Compare strategies side by side
+
+Run one question through the direct, ReAct and LangGraph agents and compare them:
+
+```bash
+agentscope compare --model ollama/qwen2.5:3b \
+  --prompt "What is the capital of Australia? Use the knowledge base." \
+  --tools lookup_kb --doc paris.txt --doc tokyo.txt --doc canberra.txt
+```
+
+```
+strategy  status   latency  tokens  tools  answer
+--------  -------  -------  ------  -----  -------------------------------------
+direct    success  2610 ms  44      0      The capital of Australia is Canberra.
+react     success  5180 ms  528     1      Canberra is the capital of Australia.
+graph     success  5099 ms  306     1      The capital of Australia is Canberra.
+```
+
+(Real output from a 3B local model. All three are correct, but the tool-using agents spent 7x to
+12x more tokens. That kind of trade-off is what AgentScope exists to measure.)
+
+### Tools
+
+| Tool | What it does | Network |
+|---|---|---|
+| `calculator` | exact arithmetic via a safe parser (never `eval`) | none |
+| `lookup_kb` | keyword search over documents you pass with `--doc` | none |
+| `wikipedia_summary` | summary of an English Wikipedia article | allowlisted, SSRF-guarded |
+
+Network tool results can be recorded and replayed (`--cassette-dir DIR --cassette-mode
+record|replay`) so benchmark runs are reproducible even though live APIs change.
+
 **Safety defaults:** runs time out after 120 s, and a model with a non-zero price is refused unless
 you pass `--max-cost`. Hosted free-tier models (Groq, Gemini, OpenRouter) use your own key from
 `.env`; keys are never logged or stored.
@@ -63,11 +95,12 @@ you pass `--max-cost`. Hosted free-tier models (Groq, Gemini, OpenRouter) use yo
 src/agentscope/
   core/       domain models (pydantic), enums, cost calculator, run limits
   providers/  Ollama + OpenAI-compatible adapters (Groq, Gemini, OpenRouter), retries
-  agents/     agent interface and strategies (direct now; ReAct/graph in M2)
+  agents/     direct, ReAct and LangGraph strategies, JSON parsing, failure types
+  tools/      calculator, lookup_kb, wikipedia_summary; registry, SSRF guard, cassettes
   runner/     async runner: timeouts, budgets, bounded concurrency, resume
   store/      SQLAlchemy ORM, views, catalog helpers, persistence of runs and traces
   tracing.py  span tree, token and cost accounting
-  cli.py      `agentscope run` / `agentscope show`
+  cli.py      `agentscope run` / `compare` / `show`
 migrations/  Alembic migrations
 tests/       unit and integration tests
 tasks/       task definitions (added from milestone M3)

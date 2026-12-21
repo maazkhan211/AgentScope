@@ -4,11 +4,19 @@ from typing import Any
 
 from agentscope.agents.base import Agent
 from agentscope.agents.direct import DirectAgent
+from agentscope.agents.graph import GraphAgent
+from agentscope.agents.react import ReActAgent
 from agentscope.core.enums import Strategy
+
+IMPLEMENTED = (Strategy.DIRECT, Strategy.REACT, Strategy.GRAPH)
 
 
 def build_agent(strategy: str, system_prompt: str, config: dict[str, Any] | None = None) -> Agent:
-    """Construct an agent for a strategy. ReAct / plan-execute / graph arrive in milestone M2."""
+    """Construct an agent for a strategy. ``plan_execute`` is reserved for a later milestone."""
     if strategy == Strategy.DIRECT.value:
         return DirectAgent(system_prompt, config)
-    raise NotImplementedError(f"strategy {strategy!r} is not implemented yet (planned: M2)")
+    if strategy == Strategy.REACT.value:
+        return ReActAgent(system_prompt, config)
+    if strategy == Strategy.GRAPH.value:
+        return GraphAgent(system_prompt, config)
+    raise NotImplementedError(f"strategy {strategy!r} is not implemented yet")

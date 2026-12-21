@@ -11,7 +11,8 @@ from typing import Any
 
 from agentscope.core.cost import compute_cost_usd
 from agentscope.core.enums import SpanKind, SpanStatus
-from agentscope.core.models import SpanRecord
+from agentscope.core.models import SpanRecord, ToolCallRecord
+from agentscope.tools.base import ToolResult
 
 
 class TraceBuilder:
@@ -112,3 +113,28 @@ class TraceBuilder:
             )
         )
         return cost
+
+    def record_tool_call(self, result: ToolResult) -> None:
+        """Record one tool invocation as a span carrying a structured ToolCallRecord."""
+        self._spans.append(
+            SpanRecord(
+                id=uuid.uuid4().hex,
+                parent_id=self._parent,
+                seq=self._take_seq(),
+                kind=SpanKind.TOOL_CALL,
+                name=result.tool_name,
+                input=result.args,
+                output=result.result,
+                started_at=result.started_at,
+                duration_ms=result.duration_ms,
+                status=SpanStatus.ERROR if result.error else SpanStatus.OK,
+                error=result.error,
+                tool_call=ToolCallRecord(
+                    tool_name=result.tool_name,
+                    args=result.args,
+                    result=result.result,
+                    was_valid_call=result.was_valid_call,
+                    error=result.error,
+                ),
+            )
+        )
