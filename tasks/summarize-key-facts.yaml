@@ -1,0 +1,20 @@
+id: summarize-key-facts
+type: summarize
+title: Summarize under a length limit without dropping key facts
+description: >
+  Compress a short company profile into at most two sentences while keeping three required
+  facts. A fact-retention proxy, not a general summarization-quality score.
+difficulty: easy
+dataset:
+  name: synthetic-company-profiles
+  license: CC0-1.0
+  synthetic: true
+generator: summaries
+n_dev: 5
+n_test: 30
+seed: 41
+params:
+  max_sentences: 2
+primary_metric: fact_recall_within_limit
+pass_threshold: 1.0
+system_prompt: You write concise, faithful summaries and follow length limits exactly.

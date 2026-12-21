@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -43,6 +44,26 @@ class AgentContext:
     case_input: dict[str, Any]
     limits: RunLimits
     tools: ToolRegistry = field(default_factory=ToolRegistry)
+
+    def question(self, *, inline_documents: bool = False) -> str:
+        """The task text the agent should answer.
+
+        With ``inline_documents`` the case's documents are pasted into the prompt (the
+        long-context baseline). Without it, documents are reachable only through tools.
+        """
+        prompt = self.case_input.get("prompt")
+        if not isinstance(prompt, str):
+            prompt = json.dumps(self.case_input, sort_keys=True, ensure_ascii=False)
+        docs = self.case_input.get("documents")
+        if inline_documents and isinstance(docs, list) and docs:
+            rendered = "\n".join(
+                f"[{d.get('id', i + 1)}] {d.get('text', '')}"
+                if isinstance(d, dict)
+                else f"[{i + 1}] {d}"
+                for i, d in enumerate(docs)
+            )
+            return f"Documents:\n{rendered}\n\n{prompt}"
+        return prompt
 
     async def call_tool(self, name: str, args: object) -> ToolResult:
         """Run one tool and record it in the trace. Tool problems come back as error results."""

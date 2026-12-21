@@ -1,0 +1,21 @@
+id: research-cited-answer
+type: research
+title: Two-source research question with citations
+description: >
+  Answer a question that needs facts from two different source snippets and cite the sources
+  used. Runs over a frozen snapshot so results are reproducible; no live web access.
+difficulty: hard
+dataset:
+  name: synthetic-research-snapshot
+  license: CC0-1.0
+  synthetic: true
+generator: research
+n_dev: 5
+n_test: 30
+seed: 51
+primary_metric: research_score
+pass_threshold: 0.99
+system_prompt: >
+  You are a careful researcher. Use only the provided sources and cite the ids of the sources
+  you relied on.
+recommended_tools: [lookup_kb]

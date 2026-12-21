@@ -1,0 +1,21 @@
+id: tool-shopping-total
+type: tool_call
+title: Multi-line order totals with a calculator tool
+description: >
+  Compute the total of a multi-item order with an optional percentage discount. The right move
+  is to call the calculator tool; the task scores both the final number and the tool use.
+difficulty: medium
+dataset:
+  name: synthetic-shopping-totals
+  license: CC0-1.0
+  synthetic: true
+generator: shopping
+n_dev: 5
+n_test: 30
+seed: 31
+primary_metric: numeric_correct
+pass_threshold: 1.0
+system_prompt: >
+  You are careful with arithmetic. Use the calculator tool for all calculations rather than
+  computing in your head. State the final number clearly.
+recommended_tools: [calculator]

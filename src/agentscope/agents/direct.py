@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from agentscope.agents.base import AgentContext
@@ -15,11 +14,10 @@ class DirectAgent:
         self._system_prompt = system_prompt
         self._temperature = float(config.get("temperature", 0.0))
         self._max_tokens: int | None = config.get("max_tokens")
+        self._inline = bool(config.get("inline_documents", False))
 
     async def run(self, ctx: AgentContext) -> str:
-        prompt = ctx.case_input.get("prompt")
-        if not isinstance(prompt, str):
-            prompt = json.dumps(ctx.case_input, sort_keys=True, ensure_ascii=False)
+        prompt = ctx.question(inline_documents=self._inline)
 
         with ctx.trace.step("answer", input=ctx.case_input):
             resp = await ctx.llm(

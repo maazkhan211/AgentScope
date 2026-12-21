@@ -23,11 +23,12 @@ from agentscope.core.enums import (
 )
 from agentscope.core.limits import BudgetExceeded, RunLimits
 from agentscope.core.models import FailureRecord, RunRecord
+from agentscope.evaluators.persist import evaluate_stored_run
 from agentscope.providers.base import LLMProvider, ProviderError
 from agentscope.providers.registry import get_provider, split_model_id
 from agentscope.store import orm
 from agentscope.store.db import session_scope
-from agentscope.store.repository import save_run
+from agentscope.store.repository import load_run, save_run
 from agentscope.tools import CassetteMode, CassetteStore, build_toolset
 from agentscope.tracing import TraceBuilder
 
@@ -57,6 +58,7 @@ class Runner:
         concurrency: int = 2,
         cassette_dir: Path | None = None,
         cassette_mode: CassetteMode = CassetteMode.LIVE,
+        auto_evaluate: bool = True,
     ) -> None:
         if concurrency < 1:
             raise ValueError("concurrency must be at least 1")
@@ -66,6 +68,7 @@ class Runner:
         self._semaphore = asyncio.Semaphore(concurrency)
         self._cassette_dir = cassette_dir
         self._cassette_mode = cassette_mode
+        self._auto_evaluate = auto_evaluate
 
     # -- public API -------------------------------------------------------------------------
 
@@ -190,4 +193,7 @@ class Runner:
         )
         with session_scope(self._sessions) as session:
             save_run(session, record)
+            evaluated = self._auto_evaluate and evaluate_stored_run(session, record.id) is not None
+            if evaluated:  # return the run with its scores and classified failure attached
+                record = load_run(session, record.id) or record
         return record

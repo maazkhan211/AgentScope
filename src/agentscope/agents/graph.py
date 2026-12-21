@@ -12,7 +12,6 @@ other strategy. LangGraph is an optional dependency (``pip install agentscope[gr
 
 from __future__ import annotations
 
-import json
 from typing import Any, TypedDict
 
 from agentscope.agents.base import AgentContext, AgentFailure
@@ -46,6 +45,7 @@ class GraphAgent:
         self._system_prompt = system_prompt
         self._temperature = float(config.get("temperature", 0.0))
         self._max_tokens: int | None = config.get("max_tokens")
+        self._inline = bool(config.get("inline_documents", False))
 
     async def run(self, ctx: AgentContext) -> str:
         try:
@@ -55,9 +55,7 @@ class GraphAgent:
                 "the 'graph' strategy needs LangGraph: pip install 'agentscope[graph]'"
             ) from exc
 
-        question = ctx.case_input.get("prompt")
-        if not isinstance(question, str):
-            question = json.dumps(ctx.case_input, sort_keys=True, ensure_ascii=False)
+        question = ctx.question(inline_documents=self._inline)
 
         async def plan(state: GraphState) -> dict[str, Any]:
             with ctx.trace.step("plan"):

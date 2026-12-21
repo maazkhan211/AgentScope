@@ -5,7 +5,7 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-**Status:** early development (milestones M0 foundations, M1 provider + runner, M2 agents + tools done). See [SPEC.md](SPEC.md) for the full
+**Status:** early development (milestones M0 to M3 done: foundations, runner, agents and tools, tasks and scoring). See [SPEC.md](SPEC.md) for the full
 plan and roadmap.
 
 ## Why it is free
@@ -85,6 +85,29 @@ graph     success  5099 ms  306     1      The capital of Australia is Canberra.
 Network tool results can be recorded and replayed (`--cassette-dir DIR --cassette-mode
 record|replay`) so benchmark runs are reproducible even though live APIs change.
 
+### Tasks and scoring
+
+Five task types ship in `tasks/`, each with generated ground truth and deterministic scoring (no
+LLM judge): invoice **extraction**, knowledge-base **QA** (including unanswerable questions that
+must be declined), calculator **tool use**, length-limited **summaries** that must keep key facts,
+and two-source **research** with citations.
+
+```bash
+agentscope tasks-load                         # generate datasets, register tasks
+agentscope selfcheck                          # verify the scorers (oracle must score 1, garbage 0)
+agentscope run-task --task tool-shopping-total --model ollama/qwen2.5:3b \
+                    --strategy react --limit 5
+```
+
+Every run gets a `primary` score in [0, 1], secondary metrics, and, if it failed, one classified
+failure (`invalid_json`, `wrong_tool`, `hallucination`, `refusal`, `loop_or_stall`, ...). A run
+that never completed scores 0, so agents are not rewarded for timing out.
+
+**Datasets are synthetic on purpose:** self-generated (CC0), exact ground truth, and fictional
+entities so a model cannot answer from pretraining. They are a fair test of retrieval, format
+discipline and abstention, not a substitute for public benchmarks, which are planned as additional
+generators. The summarization task measures fact retention under a length limit, not prose quality.
+
 **Safety defaults:** runs time out after 120 s, and a model with a non-zero price is refused unless
 you pass `--max-cost`. Hosted free-tier models (Groq, Gemini, OpenRouter) use your own key from
 `.env`; keys are never logged or stored.
@@ -100,10 +123,12 @@ src/agentscope/
   runner/     async runner: timeouts, budgets, bounded concurrency, resume
   store/      SQLAlchemy ORM, views, catalog helpers, persistence of runs and traces
   tracing.py  span tree, token and cost accounting
-  cli.py      `agentscope run` / `compare` / `show`
+  tasks/      task specs, seeded dataset generators, loader
+  evaluators/ deterministic scorers, failure classifier, canaries, persistence
+  cli.py      run, compare, show, tasks-load, tasks-list, run-task, eval, selfcheck
 migrations/  Alembic migrations
 tests/       unit and integration tests
-tasks/       task definitions (added from milestone M3)
+tasks/       task definitions (YAML)
 web/         frontend (added from milestone M5)
 ```
 

@@ -36,6 +36,29 @@ MAX_EXPONENT = 100
 MAX_ABS_RESULT = 1e300
 
 
+_FUNCTIONS: dict[str, Callable[..., Any]] = {"round": round, "abs": abs, "min": min, "max": max}
+_ALLOWED_HINT = "numbers, + - * / // % ** ( ), and round(x, n), abs(x), min(a, b), max(a, b)"
+
+
+def _eval_call(node: ast.Call) -> float | int:
+    """Allow a few pure numeric functions. Names are looked up in a fixed table, never resolved."""
+    if not isinstance(node.func, ast.Name) or node.func.id not in _FUNCTIONS or node.keywords:
+        raise ToolError(f"only {_ALLOWED_HINT} are allowed")
+    name = node.func.id
+    args = [_eval(a) for a in node.args]
+    if not 1 <= len(args) <= (2 if name == "round" else 8):
+        raise ToolError(f"wrong number of arguments for {name}()")
+    if name == "round" and len(args) == 2:
+        digits = args[1]
+        if digits != int(digits) or not 0 <= digits <= 10:
+            raise ToolError("round() digits must be a whole number from 0 to 10")
+        args[1] = int(digits)
+    try:
+        return _FUNCTIONS[name](*args)  # type: ignore[no-any-return]
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ToolError(f"{name}() failed: {exc}") from exc
+
+
 def _eval(node: ast.AST) -> float | int:
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
         if isinstance(node.value, bool):
@@ -54,9 +77,11 @@ def _eval(node: ast.AST) -> float | int:
         if abs(value) > MAX_ABS_RESULT:
             raise ToolError("result too large")
         return value  # type: ignore[no-any-return]
+    if isinstance(node, ast.Call):
+        return _eval_call(node)
     if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY:
         return _UNARY[type(node.op)](_eval(node.operand))  # type: ignore[no-any-return]
-    raise ToolError("only numbers and + - * / // % ** ( ) are allowed")
+    raise ToolError(f"only {_ALLOWED_HINT} are allowed")
 
 
 def evaluate_expression(expression: str) -> float | int:
@@ -81,7 +106,10 @@ async def _calculator(args: dict[str, Any]) -> Any:
 
 CALCULATOR = Tool(
     name="calculator",
-    description="Evaluate an arithmetic expression exactly. Use for any math.",
+    description=(
+        "Evaluate an arithmetic expression exactly. Supports + - * / // % **, parentheses, "
+        "round(x, n), abs, min and max. Use for any math."
+    ),
     parameters={
         "type": "object",
         "properties": {"expression": {"type": "string"}},

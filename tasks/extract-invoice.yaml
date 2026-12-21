@@ -1,0 +1,27 @@
+id: extract-invoice
+type: extract
+title: Extract invoice fields to JSON
+description: >
+  Read a short invoice written in one of three layouts and return the vendor, invoice number,
+  date, total and currency as strict JSON. Tests format discipline and field accuracy.
+difficulty: easy
+dataset:
+  name: synthetic-invoices
+  license: CC0-1.0
+  synthetic: true
+generator: invoices
+n_dev: 5
+n_test: 30
+seed: 11
+primary_metric: field_f1
+pass_threshold: 0.99
+system_prompt: You extract structured data. Reply with only the requested JSON object.
+output_schema:
+  type: object
+  required: [vendor, invoice_number, date, total, currency]
+  properties:
+    vendor: {type: string}
+    invoice_number: {type: string}
+    date: {type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$"}
+    total: {type: number}
+    currency: {type: string, enum: [USD, EUR, GBP]}

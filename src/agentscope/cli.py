@@ -9,12 +9,15 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from agentscope.agents.registry import IMPLEMENTED
-from agentscope.core.enums import SpanKind
+from sqlalchemy import select
+
+from agentscope.agents.registry import IMPLEMENTED, versioned_config
+from agentscope.core.enums import RunStatus, SpanKind, Split
 from agentscope.core.limits import RunLimits
 from agentscope.core.models import RunRecord
+from agentscope.evaluators import evaluate_stored_run, run_canaries
 from agentscope.runner import RunJob, Runner
-from agentscope.store import init_db, load_run, make_engine, make_session_factory
+from agentscope.store import init_db, load_run, make_engine, make_session_factory, orm
 from agentscope.store.catalog import (
     content_hash,
     ensure_adhoc_case,
@@ -22,6 +25,7 @@ from agentscope.store.catalog import (
     ensure_model,
 )
 from agentscope.store.db import session_scope
+from agentscope.tasks import load_task_specs, register_task
 from agentscope.tools import KNOWN_TOOLS, CassetteMode
 
 DEFAULT_SYSTEM_PROMPT = "You are a helpful assistant. Answer concisely."
@@ -36,22 +40,24 @@ def _build_parser() -> argparse.ArgumentParser:
 
     strategies = [s.value for s in IMPLEMENTED]
 
-    def common(p: argparse.ArgumentParser) -> None:
+    def common(p: argparse.ArgumentParser, *, prompt: bool = True) -> None:
         p.add_argument("--model", required=True, help="e.g. ollama/qwen2.5:3b")
-        p.add_argument("--prompt", required=True)
-        p.add_argument("--system", default=DEFAULT_SYSTEM_PROMPT, help="system prompt")
+        if prompt:
+            p.add_argument("--prompt", required=True)
+            p.add_argument("--system", default=DEFAULT_SYSTEM_PROMPT, help="system prompt")
         p.add_argument(
             "--tools",
             default="",
             help=f"comma-separated tools for react/graph. Available: {', '.join(KNOWN_TOOLS)}",
         )
-        p.add_argument(
-            "--doc",
-            action="append",
-            default=[],
-            metavar="FILE",
-            help="text file added to the lookup_kb knowledge base (repeatable)",
-        )
+        if prompt:
+            p.add_argument(
+                "--doc",
+                action="append",
+                default=[],
+                metavar="FILE",
+                help="text file added to the lookup_kb knowledge base (repeatable)",
+            )
         p.add_argument("--timeout", type=float, default=120.0, help="seconds (default 120)")
         p.add_argument("--max-steps", type=int, default=12)
         p.add_argument(
@@ -83,6 +89,26 @@ def _build_parser() -> argparse.ArgumentParser:
         default=",".join(strategies),
         help=f"comma-separated (default: all of {', '.join(strategies)})",
     )
+
+    tload = sub.add_parser(
+        "tasks-load", help="generate datasets and register tasks in the database"
+    )
+    tload.add_argument("--tasks-dir", type=Path, default=Path("tasks"))
+    sub.add_parser("tasks-list", help="list registered tasks and case counts")
+
+    sc = sub.add_parser("selfcheck", help="verify the scorers with oracle/garbage canaries")
+    sc.add_argument("--tasks-dir", type=Path, default=Path("tasks"))
+
+    ev = sub.add_parser("eval", help="(re)score a stored run against its task")
+    ev.add_argument("run_id")
+
+    rt = sub.add_parser("run-task", help="run cases of a registered task and score them")
+    common(rt, prompt=False)
+    rt.add_argument("--task", required=True, help="task id, e.g. extract-invoice")
+    rt.add_argument("--strategy", choices=strategies, default="direct")
+    rt.add_argument("--inline-docs", action="store_true", help="paste documents into the prompt")
+    rt.add_argument("--split", choices=[s.value for s in Split], default="dev")
+    rt.add_argument("--limit", type=int, default=5, help="number of cases (default 5)")
 
     show = sub.add_parser("show", help="print a stored run and its trace")
     show.add_argument("run_id")
@@ -130,7 +156,7 @@ def _make_job(
     unknown = sorted(set(tools) - set(KNOWN_TOOLS))
     if unknown:
         raise ValueError(f"unknown tool(s): {', '.join(unknown)}. Known: {', '.join(KNOWN_TOOLS)}")
-    config: dict[str, Any] = {"tools": tools} if tools else {}
+    config: dict[str, Any] = versioned_config(strategy, {"tools": tools} if tools else {})
     if version_label == "auto":
         version_label = "p-" + content_hash({"prompt": args.system, "config": config})[:8]
 
@@ -231,6 +257,181 @@ def _cmd_compare(args: argparse.Namespace) -> int:
         engine.dispose()
 
 
+def _cmd_tasks_load(args: argparse.Namespace) -> int:
+    try:
+        specs = load_task_specs(args.tasks_dir)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not specs:
+        print(f"error: no *.yaml task files in {args.tasks_dir}", file=sys.stderr)
+        return 2
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        with session_scope(make_session_factory(engine)) as session:
+            for spec in specs:
+                r = register_task(session, spec)
+                print(f"{r.task_id:24} +{r.created} new, {r.existing} already present")
+        return 0
+    finally:
+        engine.dispose()
+
+
+def _cmd_tasks_list(args: argparse.Namespace) -> int:
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        with make_session_factory(engine)() as session:
+            tasks = session.scalars(select(orm.Task).where(orm.Task.id != "adhoc-playground"))
+            for t in tasks:
+                counts = dict.fromkeys(("dev", "test"), 0)
+                for case in session.scalars(
+                    select(orm.TaskCase).where(orm.TaskCase.task_id == t.id)
+                ):
+                    counts[case.split] += 1
+                n_dev, n_test = counts["dev"], counts["test"]
+                print(f"{t.id:24} {t.type:10} dev={n_dev:<3} test={n_test:<3} {t.title}")
+        return 0
+    finally:
+        engine.dispose()
+
+
+def _cmd_selfcheck(args: argparse.Namespace) -> int:
+    try:
+        specs = load_task_specs(args.tasks_dir)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not specs:  # never pass vacuously: a wrong path must not look like success
+        print(f"error: no *.yaml task files in {args.tasks_dir}", file=sys.stderr)
+        return 2
+    bad = 0
+    for spec in specs:
+        for r in run_canaries(spec):
+            flag = "ok  " if r.ok else "FAIL"
+            bad += not r.ok
+            print(f"{flag} {r.task_id:24} {r.kind:8} mean={r.mean_primary:.3f}  ({r.expectation})")
+    print("\nall canaries behave" if not bad else f"\n{bad} canary check(s) failed")
+    return 1 if bad else 0
+
+
+def _format_evals(run_id: str, rows: list[Any]) -> str:
+    lines = [f"run {run_id}"]
+    for r in rows:
+        mark = "" if r.passed is None else ("  PASS" if r.passed else "  FAIL")
+        note = f"  ({r.explanation})" if r.explanation and r.metric != "primary" else ""
+        lines.append(f"  {r.metric:26} {r.score:.3f}{mark}{note}")
+    return "\n".join(lines)
+
+
+def _cmd_eval(args: argparse.Namespace) -> int:
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        with session_scope(make_session_factory(engine)) as session:
+            try:
+                rows = evaluate_stored_run(session, args.run_id)
+            except LookupError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+        if rows is None:
+            print("this run is not part of a benchmark task, so there is nothing to score")
+            return 2
+        print(_format_evals(args.run_id, rows))
+        return 0
+    finally:
+        engine.dispose()
+
+
+def _cmd_run_task(args: argparse.Namespace) -> int:
+    engine = make_engine(args.db)
+    try:
+        init_db(engine)
+        factory = make_session_factory(engine)
+        with session_scope(factory) as session:
+            task = session.get(orm.Task, args.task)
+            if task is None or not (task.metrics or {}).get("primary"):
+                print(
+                    f"error: unknown task {args.task!r}; run `agentscope tasks-load` first",
+                    file=sys.stderr,
+                )
+                return 2
+            cases = list(
+                session.scalars(
+                    select(orm.TaskCase)
+                    .where(orm.TaskCase.task_id == task.id, orm.TaskCase.split == args.split)
+                    .order_by(orm.TaskCase.id)
+                    .limit(args.limit)
+                )
+            )
+            cfg = dict(task.metrics)
+            tools = [t.strip() for t in args.tools.split(",") if t.strip()]
+            if not tools and args.strategy != "direct":
+                tools = list(cfg.get("recommended_tools", []))
+            unknown = sorted(set(tools) - set(KNOWN_TOOLS))
+            if unknown:
+                print(f"error: unknown tool(s): {', '.join(unknown)}", file=sys.stderr)
+                return 2
+            user_cfg: dict[str, Any] = {}
+            if tools and args.strategy != "direct":
+                user_cfg["tools"] = tools
+            if args.inline_docs:
+                user_cfg["inline_documents"] = True
+            config = versioned_config(args.strategy, user_cfg)
+            label = args.strategy + ("+inline" if args.inline_docs else "")
+            version_label = (
+                "p-" + content_hash({"prompt": cfg["system_prompt"], "config": config})[:8]
+            )
+            model = ensure_model(session, args.model)
+            version = ensure_agent_version(
+                session,
+                agent_id=label,
+                version=version_label,
+                strategy=args.strategy,
+                system_prompt=cfg["system_prompt"],
+                config=config,
+            )
+            jobs = [
+                RunJob(
+                    case_id=c.id, agent_version_id=version.id, model_id=model.id, is_public=False
+                )
+                for c in cases
+            ]
+        if not jobs:
+            print(f"error: task {args.task!r} has no {args.split} cases", file=sys.stderr)
+            return 2
+
+        runner = _make_runner(factory, args)
+        print(f"{args.task}  {args.model}  {label}  tools={tools or '-'}  split={args.split}\n")
+        records = []
+        for job in jobs:
+            rec = asyncio.run(runner.run_one(job))
+            assert rec is not None
+            records.append(rec)
+            primary = next((e.score for e in rec.evaluations if e.metric == "primary"), 0.0)
+            why = rec.failures[0].category.value if rec.failures else ""
+            print(f"  case {job.case_id:<5} {rec.status.value:<9} score={primary:.2f}  {why}")
+
+        n = len(records)
+        scores = [
+            next((e.score for e in r.evaluations if e.metric == "primary"), 0.0) for r in records
+        ]
+        passed = sum(
+            1 for r in records if any(e.metric == "primary" and e.passed for e in r.evaluations)
+        )
+        done = sum(r.status is RunStatus.SUCCESS for r in records)
+        latency = sum(r.latency_ms or 0 for r in records) / n
+        tokens = sum(r.input_tokens + r.output_tokens for r in records)
+        print(
+            f"\n{n} cases | mean score {sum(scores) / n:.3f} | passed {passed}/{n} | "
+            f"completed {done}/{n} | mean latency {latency:.0f} ms | {tokens} tokens | $0.00"
+        )
+        return 0
+    finally:
+        engine.dispose()
+
+
 def _cmd_show(args: argparse.Namespace) -> int:
     engine = make_engine(args.db)
     init_db(engine)
@@ -246,7 +447,16 @@ def _cmd_show(args: argparse.Namespace) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
-    handlers = {"run": _cmd_run, "compare": _cmd_compare, "show": _cmd_show}
+    handlers = {
+        "run": _cmd_run,
+        "compare": _cmd_compare,
+        "show": _cmd_show,
+        "tasks-load": _cmd_tasks_load,
+        "tasks-list": _cmd_tasks_list,
+        "selfcheck": _cmd_selfcheck,
+        "eval": _cmd_eval,
+        "run-task": _cmd_run_task,
+    }
     return handlers[args.command](args)
 
 

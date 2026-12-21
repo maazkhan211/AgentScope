@@ -1,0 +1,24 @@
+id: qa-knowledge-base
+type: qa_kb
+title: Question answering over a fictional knowledge base
+description: >
+  Answer single-hop and two-hop questions from six short documents about fictional companies
+  and cities. About a quarter of the questions are unanswerable and must be declined, which
+  tests hallucination. Fictional names mean pretraining cannot help.
+difficulty: medium
+dataset:
+  name: synthetic-kb-qa
+  license: CC0-1.0
+  synthetic: true
+generator: kb_qa
+n_dev: 5
+n_test: 40
+seed: 21
+params:
+  unanswerable_share: 0.25
+primary_metric: qa_correct
+pass_threshold: 1.0
+system_prompt: >
+  You answer questions strictly from the provided knowledge base. If the knowledge base does
+  not contain the answer, say that the information is not available. Never guess.
+recommended_tools: [lookup_kb]

@@ -33,11 +33,10 @@ class ReActAgent:
         self._system_prompt = system_prompt
         self._temperature = float(config.get("temperature", 0.0))
         self._max_tokens: int | None = config.get("max_tokens")
+        self._inline = bool(config.get("inline_documents", False))
 
     async def run(self, ctx: AgentContext) -> str:
-        question = ctx.case_input.get("prompt")
-        if not isinstance(question, str):
-            question = json.dumps(ctx.case_input, sort_keys=True, ensure_ascii=False)
+        question = ctx.question(inline_documents=self._inline)
 
         system = (
             self._system_prompt

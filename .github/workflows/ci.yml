@@ -36,6 +36,8 @@ jobs:
         run: mypy
       - name: Tests (80% coverage gate)
         run: pytest --cov
+      - name: Scorer canaries (oracle must score 1, garbage must score 0)
+        run: agentscope selfcheck
 
   migrations:
     name: Migrations apply cleanly

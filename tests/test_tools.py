@@ -56,7 +56,6 @@ def test_calculator_arithmetic(expr: str, expected: float) -> None:
         "__import__('os').system('echo hi')",
         "open('x')",
         "[1,2,3]",
-        "abs(-1)",
         "x + 1",
         "(1).__class__",
         "'a' * 3",
@@ -351,3 +350,35 @@ def test_corrupt_or_foreign_cassette_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="unsupported"):
         CassetteStore(bad, CassetteMode.REPLAY)
     assert CassetteMiss  # exported for callers
+
+
+# -- calculator functions --------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("expr", "expected"),
+    [
+        ("round(900.621, 2)", 900.62),
+        ("round(2.5)", 2),
+        ("round(1000.69 * (1 - 0.1), 2)", 900.62),
+        ("abs(-4) + max(1, 2, 3)", 7),
+        ("min(5, 2)", 2),
+    ],
+)
+def test_calculator_supports_a_few_pure_numeric_functions(expr: str, expected: float) -> None:
+    assert evaluate_expression(expr) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "expr",
+    ["round(1, 2, 3)", "round(1.5, 99)", "round(1.5, 1.5)", "print(1)", "round(x)", "abs(1, y=2)",
+     "round(1)(2)", "round()", "pow(2, 3)", "(lambda: 1)()", "round.__call__(1)"],
+)  # fmt: skip
+def test_calculator_functions_cannot_be_abused(expr: str) -> None:
+    with pytest.raises(ToolError):
+        evaluate_expression(expr)
+
+
+def test_calculator_error_message_tells_the_model_what_is_allowed() -> None:
+    with pytest.raises(ToolError, match=r"round\(x, n\)"):
+        evaluate_expression("sqrt(4)")
