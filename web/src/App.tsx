@@ -1,0 +1,49 @@
+import { NavLink, Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import LeaderboardPage from "./pages/Leaderboard";
+import RunPage from "./pages/Run";
+import Arena from "./pages/Arena";
+import Methodology from "./pages/Methodology";
+
+const links = [
+  ["/leaderboard", "Leaderboard"],
+  ["/arena", "Arena"],
+  ["/methodology", "Methodology"],
+] as const;
+
+export default function App() {
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-1 focus:text-black">
+        Skip to content
+      </a>
+      <nav className="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur" aria-label="Main">
+        <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
+          <NavLink to="/" className="flex items-center gap-2 font-semibold">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-3 w-3 rounded-full border-2 border-black" /></span>
+            AgentScope
+          </NavLink>
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} className={({ isActive }) => `text-sm ${isActive ? "text-white" : "text-mute hover:text-white"}`}>
+              {label}
+            </NavLink>
+          ))}
+          <a className="ml-auto text-sm text-mute hover:text-white" href="https://github.com/maazkhan211/AgentScope">GitHub</a>
+        </div>
+      </nav>
+      <main id="main" className="mx-auto max-w-6xl px-5 py-10">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/run/:id" element={<RunPage />} />
+          <Route path="/arena" element={<Arena />} />
+          <Route path="/methodology" element={<Methodology />} />
+          <Route path="*" element={<p className="text-mute">Page not found.</p>} />
+        </Routes>
+      </main>
+      <footer className="mx-auto max-w-6xl px-5 pb-10 text-sm text-mute">
+        Free and open source. Synthetic datasets, small local models, small samples: read the methodology before quoting a number.
+      </footer>
+    </>
+  );
+}

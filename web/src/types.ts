@@ -1,0 +1,38 @@
+export interface Manifest {
+  schema_version: number;
+  methodology_version: string;
+  generator: string;
+  benchmark: {
+    id: number; name: string; description: string; git_sha: string | null; seed: number | null;
+    split: string | null; cases_per_task: number | null; repetitions: number | null;
+    temperatures: number[]; started_at: string | null; finished_at: string | null;
+    complete: boolean; as_of: string | null;
+  };
+  counts: { runs: number; cases: number; tasks: number; agents: number; models: number };
+  limitations: string[];
+}
+export interface Group {
+  agent: string; model: string; task?: string;
+  n_runs: number; quality: number | null; quality_ci95: [number, number] | null;
+  completion_rate: number | null; consistency: number | null; failure_severity: number | null;
+  reliability: number | null; latency_ms_p50: number | null; failures: Record<string, number>;
+  n_cases?: number; repetitions?: number; pass_rate?: number | null;
+  tasks_covered?: string[]; comparable?: boolean; tokens_mean?: number | null;
+  tokens_in_mean?: number | null; tokens_out_mean?: number | null; latency_ms_p95?: number | null;
+}
+export interface Leaderboard { weights_default: Record<string, number>; overall: Group[]; by_task: Group[] }
+export interface TaskInfo { id: string; title: string; type: string; description: string | null;
+  difficulty: string | null; dataset: { name: string | null; license: string | null };
+  primary_metric: string | null; pass_threshold: number | null }
+export interface RunIndexRow { id: string; task: string; agent: string; model: string; case: number;
+  repetition: number; status: string; primary: number | null; passed: boolean;
+  failure: string | null; latency_ms: number | null; tokens: number }
+export interface Span { seq: number; id: string; parent: string | null; kind: string; name: string;
+  input: unknown; output: unknown; duration_ms: number | null; tokens_in: number | null;
+  tokens_out: number | null; status: string; error: string | null }
+export interface RunDetail { id: string; task: string; agent: string; agent_config: unknown; model: string;
+  case: number; repetition: number; status: string; final_output: string | null; latency_ms: number | null;
+  input_tokens: number; output_tokens: number; cost_usd: number; scores: Record<string, number>;
+  failures: { category: string; step: number | null; detail: string | null }[]; spans: Span[] }
+export interface CaseDetail { id: number; task: string; split: string; input: unknown; expected: unknown }
+export interface FailuresFile { severity: Record<string, number> }
