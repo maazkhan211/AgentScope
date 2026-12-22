@@ -1,0 +1,6 @@
+{
+  // Cloudflare static-assets deploy: serves the built site in ./dist. No server code.
+  "name": "agentscope",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
