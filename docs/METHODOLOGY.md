@@ -139,6 +139,28 @@ external-api, infrastructure) mirror triagent's own taxonomy, because that is th
 triagent can output. That favours triagent against baselines that must infer the labels from the
 prompt. The prompt does list the allowed labels.
 
+## Failure dataset and Failure Explorer
+
+Every failure from the three published benchmarks is exported as a record to
+`dataset/failures.jsonl` (CC BY 4.0, with a dataset card in `dataset/README.md`) and to the
+Failure Explorer page. The command is `agentscope failures-export --source DB_URL#BENCHMARK ...`.
+
+**Labels.** The category comes from a rule-based classifier (`evaluators/failures.py`), never a
+model. It looks at what the run produced: no parseable JSON, a missing required tool, the same
+call repeated, a wrong or missing fact, a refusal on an answerable question. The `subtype` is a
+finer label derived by fixed rules from the category and the classifier's detail text, so it can
+be reproduced. The export has no randomness: the same databases give byte-identical files.
+
+**What the counts are not.** The dataset holds only failures, so it cannot give failure rates;
+the benchmark pages do that, with confidence intervals. 74% of the records come from the Break
+Lab, where inputs are degraded on purpose, and 93% from one 3B-parameter model, so the shares
+describe what was run, not how agents fail in general. A correct answer with wrong citations is
+filed under `other`.
+
+**Privacy.** The tasks are synthetic and contain no real people. The export also refuses to write
+a record containing a local file path or an e-mail address, because output from a wrapped app
+could leak one.
+
 ## Comparability
 
 An agent is ranked in the **overall** table only if it ran every task in the benchmark.

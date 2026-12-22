@@ -119,6 +119,21 @@ def _build_parser() -> argparse.ArgumentParser:
     br.add_argument("--max-minutes", type=float, help="stop cleanly after this long; resume later")
     br.add_argument("--retry-errors", action="store_true", help="re-run runs that ended in error")
 
+    fx = sub.add_parser(
+        "failures-export",
+        help="write the public failure dataset (JSONL) and the Failure Explorer data",
+    )
+    fx.add_argument(
+        "--source",
+        action="append",
+        required=True,
+        metavar="DB_URL#BENCHMARK",
+        help="a finished benchmark to include, e.g. sqlite:///data/benchmark.db#break-lab-v1 "
+        "(repeat for several)",
+    )
+    fx.add_argument("--dataset-dir", type=Path, default=Path("dataset"))
+    fx.add_argument("--out", type=Path, default=Path("web/public/data"))
+
     bx = sub.add_parser("bench-export", help="write a benchmark's static JSON for the website")
     bx.add_argument("--benchmark", required=True, help="benchmark name or id")
     bx.add_argument("--out", type=Path, default=Path("web/public/data"))
@@ -563,6 +578,58 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
         engine.dispose()
 
 
+def _cmd_failures_export(args: argparse.Namespace) -> int:
+    from agentscope.benchmark import (
+        EXPLORER_FILES,
+        assemble,
+        build_explorer_files,
+        build_failure_records,
+        check_no_leaks,
+        write_dataset,
+        write_export,
+    )
+
+    records: list[dict[str, Any]] = []
+    for source in args.source:
+        url, _, name = source.rpartition("#")
+        if not url or not name:
+            print(
+                f"error: --source must look like DB_URL#BENCHMARK, got {source!r}", file=sys.stderr
+            )
+            return 2
+        engine = make_engine(url)
+        try:
+            init_db(engine)
+            with make_session_factory(engine)() as session:
+                bench = _find_benchmark(session, name)
+                if bench is None:
+                    print(f"error: no benchmark {name!r} in {url}", file=sys.stderr)
+                    return 2
+                if bench.finished_at is None:
+                    print(f"error: benchmark {name!r} has not finished", file=sys.stderr)
+                    return 2
+                got = build_failure_records(session, bench.id)
+                print(f"{name}: {len(got)} failures")
+                records.extend(got)
+        finally:
+            engine.dispose()
+    merged = assemble(records)
+    leaks = check_no_leaks(merged)
+    if leaks:
+        print(
+            f"error: {len(leaks)} records look like they contain a path or e-mail; "
+            f"first: {leaks[0]}",
+            file=sys.stderr,
+        )
+        return 2
+    path = write_dataset(merged, args.dataset_dir)
+    n = write_export(
+        build_explorer_files(merged), args.out, owned_files=EXPLORER_FILES, owned_dirs=()
+    )
+    print(f"wrote {len(merged)} records to {path} and {n} file(s) to {args.out}")
+    return 0
+
+
 def _cmd_bench_status(args: argparse.Namespace) -> int:
     engine = make_engine(args.db)
     try:
@@ -612,6 +679,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "run-task": _cmd_run_task,
         "bench-run": _cmd_bench_run,
         "bench-export": _cmd_bench_export,
+        "failures-export": _cmd_failures_export,
         "bench-status": _cmd_bench_status,
     }
     return handlers[args.command](args)

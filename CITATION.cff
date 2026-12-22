@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use AgentScope or its failure dataset, please cite it."
+title: "AgentScope: a free, public AI-agent testing and benchmarking lab"
+type: software
+authors:
+  - family-names: Rehman
+    given-names: Maaz
+repository-code: "https://github.com/maazkhan211/AgentScope"
+url: "https://agentscope.maazrehman368.workers.dev"
+license: MIT

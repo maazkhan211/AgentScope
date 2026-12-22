@@ -5,6 +5,7 @@ import LeaderboardPage from "./pages/Leaderboard";
 import RunPage from "./pages/Run";
 import Pareto from "./pages/Pareto";
 import BreakLab from "./pages/BreakLab";
+import Failures from "./pages/Failures";
 import Portfolio from "./pages/Portfolio";
 import Arena from "./pages/Arena";
 import Methodology from "./pages/Methodology";
@@ -14,6 +15,7 @@ const links = [
   ["/frontier", "Frontier"],
   ["/break", "Break Lab"],
   ["/portfolio", "Portfolio"],
+  ["/failures", "Failures"],
   ["/arena", "Arena"],
   ["/methodology", "Methodology"],
 ] as const;
@@ -25,7 +27,7 @@ export default function App() {
         Skip to content
       </a>
       <nav className="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur" aria-label="Main">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
           <NavLink to="/" className="flex items-center gap-2 font-semibold">
             <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-3 w-3 rounded-full border-2 border-accent-fg" /></span>
             AgentScope
@@ -47,6 +49,7 @@ export default function App() {
           <Route path="/frontier" element={<Pareto />} />
           <Route path="/break" element={<BreakLab />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/failures" element={<Failures />} />
           <Route path="/arena" element={<Arena />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="*" element={<p className="text-mute">Page not found.</p>} />

@@ -137,6 +137,18 @@ agentscope bench-export --benchmark portfolio-v1 --portfolio
 
 See the "Portfolio agents" section of `docs/METHODOLOGY.md` for the fairness rules.
 
+## Failure dataset
+
+`dataset/failures.jsonl` holds 627 labelled agent failures (CC BY 4.0), with a dataset card in
+`dataset/README.md`. Browse them on the site's Failure Explorer page. Rebuild with:
+
+```bash
+agentscope failures-export \
+  --source "sqlite:///data/benchmark.db#first-local-benchmark" \
+  --source "sqlite:///data/benchmark.db#break-lab-v1" \
+  --source "sqlite:///data/portfolio.db#portfolio-v1"
+```
+
 ## Benchmarks
 
 A benchmark is a YAML file (models x agents x tasks, `k` repetitions per case). It is resumable

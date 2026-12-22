@@ -68,3 +68,21 @@ export interface PortfolioData {
   rows: PortfolioRow[];
   notes: string[];
 }
+
+export interface FailureRecord {
+  failure_id: string; benchmark: string; run_id: string; trace: string | null;
+  task_id: string; task_type: string; agent: string; strategy: string | null; model: string;
+  perturbation: string; perturbation_kind: string; perturbation_severity: number; repetition: number;
+  category: string; subtype: string; severity: number; step_seq: number | null; detail: string | null;
+  run_status: string; score: number | null; input: string; expected: string; output: string;
+}
+export interface FailureCluster {
+  category: string; subtype: string; count: number; share: number;
+  agents: Record<string, number>; tasks: Record<string, number>; models: Record<string, number>; example: string;
+}
+export interface FailureExplorerData {
+  schema_version: number;
+  summary: { total: number; by_category: Record<string, number>; clusters: FailureCluster[]; worst: string[] };
+  severity: Record<string, number>;
+  records: FailureRecord[];
+}
