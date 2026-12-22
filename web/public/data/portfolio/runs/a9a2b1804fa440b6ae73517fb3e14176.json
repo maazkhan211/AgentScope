@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 199,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected high), layer application (expected cache)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"application\"}",
+ "id": "a9a2b1804fa440b6ae73517fb3e14176",
+ "input_tokens": 0,
+ "latency_ms": 19190,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.233333,
+  "severity_exact": 0.0,
+  "severity_score": 0.333333
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "2e5fa504b6714b329502f6ba9d1b79f3",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 19189,
+   "error": null,
+   "id": "f712f7e9de4648faae3c36c909ad1979",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The error is automatically recovered by failover, and only affects a specific region (eu-west) with no data loss risk.",
+    "root_cause": "Cache stampede due to 774 concurrent rebuilds of key orders, likely caused by a sudden surge in traffic or a misconfigured cache expiration policy.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "KeyError",
+      "id": "INC-0051",
+      "similarity": 0.832
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.828
+     },
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0032",
+      "similarity": 0.807
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "2e5fa504b6714b329502f6ba9d1b79f3",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

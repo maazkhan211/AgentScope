@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 45,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The city where Orsavesk Labs is headquartered is Kesnaton, and its population is 68,840. This information is available in source [city3].",
+ "id": "1ce7def510874d49b6a37439ea56394a",
+ "input_tokens": 0,
+ "latency_ms": 11022,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.095238
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "9bda881e020345428a966c54b7f19074",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2294,
+   "error": null,
+   "id": "f9cc7f00cf5a4226a0e466d76ee7c62f",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "9bda881e020345428a966c54b7f19074",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 8269,
+   "error": null,
+   "id": "d2a31d14880f4f0faea029c4b0b9041d",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     8.26
+    ],
+    "retrieved": [
+     [
+      "city3",
+      "co3",
+      "city1"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "9bda881e020345428a966c54b7f19074",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

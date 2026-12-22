@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 49,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "1999.",
+ "id": "8c7bedf3fbaf49afbd10cf650003c974",
+ "input_tokens": 279,
+ "latency_ms": 1311,
+ "model": "ollama/llama3.1",
+ "output_tokens": 4,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 1.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 1311,
+   "error": null,
+   "id": "127b85eed97a4adf9e65fa32b245fe06",
+   "input": {
+    "documents": [
+     {
+      "id": "co3",
+      "text": "Marlolin Corp was founded in 1999 by Mira Tolland. Its headquarters are in Quilmisk. Its flagship product is the lantern."
+     },
+     {
+      "id": "city3",
+      "text": "Quilmisk is a coastal city with a population of 75,785. It is home to the headquarters of Marlolin Corp."
+     },
+     {
+      "id": "co2",
+      "text": "Lumlon Corp was founded in 1966 by Sabine Halloran. Its headquarters are in Lummimere. Its flagship product is the compass."
+     },
+     {
+      "id": "city1",
+      "text": "Marlovik is a coastal city with a population of 23,319. It is home to the headquarters of Quildux Corp."
+     },
+     {
+      "id": "co1",
+      "text": "Quildux Corp was founded in 1984 by Joran Brandt. Its headquarters are in Marlovik. Its flagship product is the kettle."
+     },
+     {
+      "id": "city2",
+      "text": "Lummimere is a coastal city with a population of 80,573. It is home to the headquarters of Lumlon Corp."
+     }
+    ],
+    "prompt": "In what year was Marlolin Corp founded?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1311,
+   "error": null,
+   "id": "b8f7f002019d422e98ed8f538fae42eb",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[co3] Marlolin Corp was founded in 1999 by Mira Tolland. Its headquarters are in Quilmisk. Its flagship product is the lantern.\n[city3] Quilmisk is a coastal city with a population of 75,785. It is home to the headquarters of Marlolin Corp.\n[co2] Lumlon Corp was founded in 1966 by Sabine Halloran. Its headquarters are in Lummimere. Its flagship product is the compass.\n[city1] Marlovik is a coastal city with a population of 23,319. It is home to the headquarters of Quildux Corp.\n[co1] Quildux Corp was founded in 1984 by Joran Brandt. Its headquarters are in Marlovik. Its flagship product is the kettle.\n[city2] Lummimere is a coastal city with a population of 80,573. It is home to the headquarters of Lumlon Corp.\n\nIn what year was Marlolin Corp founded?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "1999."
+   },
+   "parent": "127b85eed97a4adf9e65fa32b245fe06",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 279,
+   "tokens_out": 4
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 48,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The founder of Tolloton Works is Idris Pryce. (Source: [co2])",
+ "id": "b780963927b64288a338d2cae30ca10e",
+ "input_tokens": 0,
+ "latency_ms": 8297,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.363636
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "68b2b6cb5ced4f3eb77e88b2f7cce6fa",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1738,
+   "error": null,
+   "id": "8326bd830ccc41cbaa6919176fd2ba28",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "68b2b6cb5ced4f3eb77e88b2f7cce6fa",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 5970,
+   "error": null,
+   "id": "b787d83fc33c415caa8905a90b3d688a",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     5.96
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "68b2b6cb5ced4f3eb77e88b2f7cce6fa",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

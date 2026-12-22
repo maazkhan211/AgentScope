@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 47,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Idris Tolland founded Halkax Labs.",
+ "id": "0d6181f7b30f49b1be32b05726276921",
+ "input_tokens": 279,
+ "latency_ms": 1789,
+ "model": "ollama/llama3.1",
+ "output_tokens": 10,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.571429
+ },
+ "spans": [
+  {
+   "duration_ms": 1789,
+   "error": null,
+   "id": "fff466d6eaa244888e0b68dcdb2f2d78",
+   "input": {
+    "documents": [
+     {
+      "id": "city1",
+      "text": "Quildumere is a coastal city with a population of 45,596. It is home to the headquarters of Martomere Corp."
+     },
+     {
+      "id": "co1",
+      "text": "Martomere Corp was founded in 1967 by Nila Halloran. Its headquarters are in Quildumere. Its flagship product is the compass."
+     },
+     {
+      "id": "city3",
+      "text": "Marrimere is a coastal city with a population of 4,381. It is home to the headquarters of Velkask Labs."
+     },
+     {
+      "id": "co3",
+      "text": "Velkask Labs was founded in 1989 by Nila Halloran. Its headquarters are in Marrimere. Its flagship product is the kettle."
+     },
+     {
+      "id": "city2",
+      "text": "Orsatoden is a coastal city with a population of 77,362. It is home to the headquarters of Halkax Labs."
+     },
+     {
+      "id": "co2",
+      "text": "Halkax Labs was founded in 1997 by Idris Tolland. Its headquarters are in Orsatoden. Its flagship product is the lantern."
+     }
+    ],
+    "prompt": "Who founded Halkax Labs?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1789,
+   "error": null,
+   "id": "6e9d4da9a3a5406a8b04c3f0e4248015",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city1] Quildumere is a coastal city with a population of 45,596. It is home to the headquarters of Martomere Corp.\n[co1] Martomere Corp was founded in 1967 by Nila Halloran. Its headquarters are in Quildumere. Its flagship product is the compass.\n[city3] Marrimere is a coastal city with a population of 4,381. It is home to the headquarters of Velkask Labs.\n[co3] Velkask Labs was founded in 1989 by Nila Halloran. Its headquarters are in Marrimere. Its flagship product is the kettle.\n[city2] Orsatoden is a coastal city with a population of 77,362. It is home to the headquarters of Halkax Labs.\n[co2] Halkax Labs was founded in 1997 by Idris Tolland. Its headquarters are in Orsatoden. Its flagship product is the lantern.\n\nWho founded Halkax Labs?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "Idris Tolland founded Halkax Labs."
+   },
+   "parent": "fff466d6eaa244888e0b68dcdb2f2d78",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 279,
+   "tokens_out": 10
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

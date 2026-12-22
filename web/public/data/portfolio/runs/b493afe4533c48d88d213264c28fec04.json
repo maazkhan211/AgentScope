@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 49,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The answer to the question \"In what year was Marlolin Corp founded?\" is 1999.\n\nSource: [co3]",
+ "id": "b493afe4533c48d88d213264c28fec04",
+ "input_tokens": 0,
+ "latency_ms": 10219,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.133333
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "3f3c242d00d64d678e74ab3a60fe60e4",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1803,
+   "error": null,
+   "id": "174d54d98d384b34a194b22b8b093647",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "3f3c242d00d64d678e74ab3a60fe60e4",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7557,
+   "error": null,
+   "id": "3c98d468979440309f900b990f5d47f3",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     7.55
+    ],
+    "retrieved": [
+     [
+      "co3",
+      "co1",
+      "co2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "3f3c242d00d64d678e74ab3a60fe60e4",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

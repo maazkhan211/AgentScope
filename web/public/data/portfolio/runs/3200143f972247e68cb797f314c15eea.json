@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 45,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [Source 1], the population of Kesnaton, where Orsavesk Labs is headquartered, is 68,840.",
+ "id": "3200143f972247e68cb797f314c15eea",
+ "input_tokens": 0,
+ "latency_ms": 5957,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.133333
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "51bf8f4ddbe6465fbea028397b475082",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2153,
+   "error": null,
+   "id": "ad546a8979b540569163b2850c3db964",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "51bf8f4ddbe6465fbea028397b475082",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 28,
+   "error": null,
+   "id": "142ed078ab7747c1b6a90fbf447a53f9",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.784,
+     "source": "city3"
+    },
+    {
+     "score": 0.719,
+     "source": "co3"
+    },
+    {
+     "score": 0.657,
+     "source": "city1"
+    },
+    {
+     "score": 0.598,
+     "source": "city2"
+    },
+    {
+     "score": 0.571,
+     "source": "co1"
+    },
+    {
+     "score": 0.485,
+     "source": "co2"
+    }
+   ],
+   "parent": "51bf8f4ddbe6465fbea028397b475082",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3774,
+   "error": null,
+   "id": "29f2df7e9e8449f3836abb3e2dabaf52",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "51bf8f4ddbe6465fbea028397b475082",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

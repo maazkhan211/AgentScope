@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 195,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity high (expected low), layer network (expected external-api)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"high\", \"layer\": \"network\"}",
+ "id": "5222bac4ab1a47efa0ba5cf948689ec6",
+ "input_tokens": 0,
+ "latency_ms": 17953,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.233333,
+  "severity_exact": 0.0,
+  "severity_score": 0.333333
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "e275547b3d484093a5f441a993ee1519",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 17952,
+   "error": null,
+   "id": "06db956efc2a4e8cbc822c39cb624e58",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "network",
+    "reasoning": "Production-like environment (dev) with significant customer-facing impact, as a quarter of requests are affected, and manual action is needed for recovery.",
+    "root_cause": "Likely a temporary issue with the catalog-sync service, possibly due to resource constraints or configuration problems.",
+    "severity": "high",
+    "similar_incidents": [
+     {
+      "error_type": "TimeoutError",
+      "id": "INC-0052",
+      "similarity": 0.838
+     },
+     {
+      "error_type": "TimeoutError",
+      "id": "INC-0054",
+      "similarity": 0.833
+     },
+     {
+      "error_type": "UnhandledPromiseRejection",
+      "id": "INC-0046",
+      "similarity": 0.832
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "e275547b3d484093a5f441a993ee1519",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

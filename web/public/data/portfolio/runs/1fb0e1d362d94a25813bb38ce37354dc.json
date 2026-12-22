@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 42,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The city where Kesloton Labs is headquartered has a population of 76,944 [Source 1].",
+ "id": "1fb0e1d362d94a25813bb38ce37354dc",
+ "input_tokens": 0,
+ "latency_ms": 5046,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.153846
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "b902cd919cd34d87af3c6894a87839aa",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2165,
+   "error": null,
+   "id": "298a9377c6834d2bb1e5e8c56022f9ff",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "b902cd919cd34d87af3c6894a87839aa",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 25,
+   "error": null,
+   "id": "6cc1efb59d4b452eb4ea1759b198cc3d",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.795,
+     "source": "city3"
+    },
+    {
+     "score": 0.687,
+     "source": "city1"
+    },
+    {
+     "score": 0.685,
+     "source": "co3"
+    },
+    {
+     "score": 0.666,
+     "source": "city2"
+    },
+    {
+     "score": 0.586,
+     "source": "co1"
+    },
+    {
+     "score": 0.521,
+     "source": "co2"
+    }
+   ],
+   "parent": "b902cd919cd34d87af3c6894a87839aa",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2854,
+   "error": null,
+   "id": "9b2bc35eaec44f9bb4c71ef8bd221926",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "b902cd919cd34d87af3c6894a87839aa",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

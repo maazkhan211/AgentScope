@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 50,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The stock ticker symbol of Markamere Works is not available in the provided sources.",
+ "id": "1e9a495270e74b8a8cf5136b67a84ede",
+ "input_tokens": 0,
+ "latency_ms": 5590,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "abstention_correct": 1.0,
+  "hallucinated": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "8d47c7530d4543a6817def8f2fa2e366",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2245,
+   "error": null,
+   "id": "2d3123a79d2c4a2e838c269a2850cc5e",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "8d47c7530d4543a6817def8f2fa2e366",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 48,
+   "error": null,
+   "id": "afec0cb9449b4405a77a364a4a542ce1",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.692,
+     "source": "co2"
+    },
+    {
+     "score": 0.575,
+     "source": "city2"
+    },
+    {
+     "score": 0.543,
+     "source": "co3"
+    },
+    {
+     "score": 0.528,
+     "source": "co1"
+    },
+    {
+     "score": 0.499,
+     "source": "city3"
+    },
+    {
+     "score": 0.48,
+     "source": "city1"
+    }
+   ],
+   "parent": "8d47c7530d4543a6817def8f2fa2e366",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3294,
+   "error": null,
+   "id": "8f0b1d3af0ec44e38a64f40dae692978",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "8d47c7530d4543a6817def8f2fa2e366",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

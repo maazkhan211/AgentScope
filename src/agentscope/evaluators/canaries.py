@@ -54,6 +54,8 @@ def canary_output(
     if task_type == TaskType.RESEARCH.value:
         answer = " and ".join(expected["key_facts"])
         return json.dumps({"answer": answer, "sources": expected["supporting"]}), []
+    if task_type == TaskType.TRIAGE.value:
+        return json.dumps(expected), []
     raise ValueError(f"no oracle for task type {task_type!r}")
 
 

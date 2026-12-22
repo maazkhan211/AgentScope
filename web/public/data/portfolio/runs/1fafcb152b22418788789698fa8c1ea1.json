@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 48,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Tolloton Works was founded in 2014 by Idris Pryce.",
+ "id": "1fafcb152b22418788789698fa8c1ea1",
+ "input_tokens": 280,
+ "latency_ms": 3921,
+ "model": "ollama/llama3.1",
+ "output_tokens": 18,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.363636
+ },
+ "spans": [
+  {
+   "duration_ms": 3921,
+   "error": null,
+   "id": "831787945ec2480a974548632d71d895",
+   "input": {
+    "documents": [
+     {
+      "id": "city1",
+      "text": "Martox is a coastal city with a population of 26,815. It is home to the headquarters of Zorveden Corp."
+     },
+     {
+      "id": "co3",
+      "text": "Velmivik Labs was founded in 1972 by Nila Tolland. Its headquarters are in Lumriton. Its flagship product is the router."
+     },
+     {
+      "id": "city2",
+      "text": "Zorkara is a coastal city with a population of 34,725. It is home to the headquarters of Tolloton Works."
+     },
+     {
+      "id": "city3",
+      "text": "Lumriton is a coastal city with a population of 33,209. It is home to the headquarters of Velmivik Labs."
+     },
+     {
+      "id": "co1",
+      "text": "Zorveden Corp was founded in 1961 by Nila Okafor. Its headquarters are in Martox. Its flagship product is the drill."
+     },
+     {
+      "id": "co2",
+      "text": "Tolloton Works was founded in 2014 by Idris Pryce. Its headquarters are in Zorkara. Its flagship product is the kettle."
+     }
+    ],
+    "prompt": "Who founded Tolloton Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3921,
+   "error": null,
+   "id": "f67f8e45d4994885be2d0f3315f1bab6",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city1] Martox is a coastal city with a population of 26,815. It is home to the headquarters of Zorveden Corp.\n[co3] Velmivik Labs was founded in 1972 by Nila Tolland. Its headquarters are in Lumriton. Its flagship product is the router.\n[city2] Zorkara is a coastal city with a population of 34,725. It is home to the headquarters of Tolloton Works.\n[city3] Lumriton is a coastal city with a population of 33,209. It is home to the headquarters of Velmivik Labs.\n[co1] Zorveden Corp was founded in 1961 by Nila Okafor. Its headquarters are in Martox. Its flagship product is the drill.\n[co2] Tolloton Works was founded in 2014 by Idris Pryce. Its headquarters are in Zorkara. Its flagship product is the kettle.\n\nWho founded Tolloton Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "Tolloton Works was founded in 2014 by Idris Pryce."
+   },
+   "parent": "831787945ec2480a974548632d71d895",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 280,
+   "tokens_out": 18
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

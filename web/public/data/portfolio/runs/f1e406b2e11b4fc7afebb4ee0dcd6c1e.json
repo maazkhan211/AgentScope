@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 49,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Marlolin Corp was founded in 1999 [Source 1].",
+ "id": "f1e406b2e11b4fc7afebb4ee0dcd6c1e",
+ "input_tokens": 0,
+ "latency_ms": 8244,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.222222
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "6859ef49ba4444d8ad45de145ae641b3",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2148,
+   "error": null,
+   "id": "d3f25dfe78f2480f864ff8064620dce4",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "6859ef49ba4444d8ad45de145ae641b3",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 25,
+   "error": null,
+   "id": "3292ca1cadaf41dd81ddf11d31898f18",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.731,
+     "source": "co3"
+    },
+    {
+     "score": 0.632,
+     "source": "city3"
+    },
+    {
+     "score": 0.629,
+     "source": "co2"
+    },
+    {
+     "score": 0.611,
+     "source": "co1"
+    },
+    {
+     "score": 0.604,
+     "source": "city1"
+    },
+    {
+     "score": 0.546,
+     "source": "city2"
+    }
+   ],
+   "parent": "6859ef49ba4444d8ad45de145ae641b3",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6069,
+   "error": null,
+   "id": "cf8bbca53ea24ad288c04cb232a0592f",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "6859ef49ba4444d8ad45de145ae641b3",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

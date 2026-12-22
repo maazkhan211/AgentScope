@@ -183,6 +183,45 @@ def score_research(expected: dict[str, Any], output: str) -> Scored:
     )
 
 
+# -- triage: classify an incident log ------------------------------------------------------------
+
+SEVERITY_LEVELS = ("low", "medium", "high", "critical")
+SEVERITY_WEIGHT = 0.7  # triage_score = 0.7 * severity_score + 0.3 * layer_match
+
+
+def score_triage(expected: dict[str, Any], output: str) -> Scored:
+    """Severity is ordinal, so one level off earns partial credit; the layer is exact."""
+    obj = extract_json_object(output)
+    json_valid = float(obj is not None)
+    pred = obj or {}
+    sev = str(pred.get("severity", "")).strip().lower()
+    layer = str(pred.get("layer", "")).strip().lower()
+    gold_sev = SEVERITY_LEVELS.index(expected["severity"])
+    sev_score = (
+        1 - abs(SEVERITY_LEVELS.index(sev) - gold_sev) / (len(SEVERITY_LEVELS) - 1)
+        if sev in SEVERITY_LEVELS
+        else 0.0
+    )
+    layer_ok = float(layer == expected["layer"])
+    primary = SEVERITY_WEIGHT * sev_score + (1 - SEVERITY_WEIGHT) * layer_ok
+    notes = {}
+    if primary < 1:
+        notes["triage"] = (
+            f"severity {sev or '?'} (expected {expected['severity']}), "
+            f"layer {layer or '?'} (expected {expected['layer']})"
+        )
+    return Scored(
+        primary=primary,
+        metrics={
+            "json_valid": json_valid,
+            "severity_score": sev_score,
+            "severity_exact": float(sev == expected["severity"]),
+            "layer_match": layer_ok,
+        },
+        notes=notes,
+    )
+
+
 def score(
     task_type: str,
     cfg: dict[str, Any],
@@ -200,4 +239,6 @@ def score(
         return score_summary(expected, output)
     if task_type == TaskType.RESEARCH.value:
         return score_research(expected, output)
+    if task_type == TaskType.TRIAGE.value:
+        return score_triage(expected, output)
     raise ValueError(f"no scorer for task type {task_type!r}")

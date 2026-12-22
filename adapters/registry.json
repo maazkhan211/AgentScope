@@ -1,0 +1,53 @@
+{
+  "triagent": {
+    "repo": "https://github.com/maazkhan211/triagent",
+    "commit": "2da8aef",
+    "requirements": "requirements.txt",
+    "extra_requirements": [],
+    "tasks": [
+      "triage-log"
+    ],
+    "fixed_model": null,
+    "needs_models": [
+      "llama3.1",
+      "nomic-embed-text"
+    ],
+    "post_install": {
+      "cmd": [
+        "scripts/build_index.py",
+        "--reset"
+      ],
+      "env": {
+        "CHROMA_DB_DIR": "chroma_db_agentscope",
+        "OLLAMA_EMBED_MODEL": "nomic-embed-text"
+      }
+    }
+  },
+  "agentic-rag": {
+    "repo": "https://github.com/maazkhan211/Agentic-RAG",
+    "commit": "cf79366",
+    "requirements": "backend/requirements.txt",
+    "extra_requirements": [],
+    "tasks": [
+      "qa-knowledge-base"
+    ],
+    "fixed_model": "ollama/llama3.1",
+    "needs_models": [
+      "llama3.1"
+    ]
+  },
+  "multimodal-rag": {
+    "repo": "https://github.com/maazkhan211/Multimodal-RAG",
+    "commit": "39f3fb3",
+    "requirements": "requirements.txt",
+    "extra_requirements": [],
+    "tasks": [
+      "qa-knowledge-base"
+    ],
+    "fixed_model": null,
+    "needs_models": [
+      "llama3.1",
+      "nomic-embed-text"
+    ]
+  }
+}

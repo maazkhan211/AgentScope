@@ -104,6 +104,41 @@ Rules that keep the numbers honest:
 Read it as "under these perturbations, on these tasks, for this model", not as a general
 robustness rating.
 
+## Portfolio agents (the maker's own work)
+
+AgentScope can run third-party agent applications as black boxes through small **adapters**. The
+first three are the repository owner's own projects, so they are labelled **own work** everywhere
+they appear and should be read with that bias in mind.
+
+| Adapter | Project | Pinned commit | Tasks |
+|---|---|---|---|
+| `triagent` | triagent | `2da8aef` | `triage-log` |
+| `agentic-rag` | Agentic-RAG | `cf79366` | `qa-knowledge-base` |
+| `multimodal-rag` | Multimodal-RAG | `39f3fb3` | `qa-knowledge-base` |
+
+**How it works.** Each project is checked out at the pinned commit under `external/` (not
+modified) with its own virtualenv. An adapter script starts the app once as a worker subprocess
+and answers one JSON request per line. The subprocess gets an allowlisted environment (no
+secrets). A timeout or crash kills the worker and the next run restarts it. Set everything up
+with `python scripts/setup_adapters.py`.
+
+**Fairness rules.**
+- **Same model for everyone.** The apps ship with `llama3.1`, so every agent in this benchmark
+  uses `ollama/llama3.1`, including the ordinary baselines.
+- **Silent fallbacks count as failures.** Agentic-RAG has a hard 10 s limit on its LLM call and,
+  on timeout, returns an extractive answer without saying so. The adapter reports that as a failed
+  run, because scoring it as a real answer would hide what happened. This makes Agentic-RAG look
+  worse on a slow CPU than it would on a GPU.
+- **Only some tasks.** Each adapter covers only the tasks it was built for, so these agents are
+  never ranked overall.
+- **Multimodal-RAG** is exercised on its text path only. Its image path is not tested.
+- **Adapter step timings** are reported by the adapter, not measured by AgentScope.
+
+**Known bias.** The `triage-log` task's layer labels (database, network, application, cache,
+external-api, infrastructure) mirror triagent's own taxonomy, because that is the only taxonomy
+triagent can output. That favours triagent against baselines that must infer the labels from the
+prompt. The prompt does list the allowed labels.
+
 ## Comparability
 
 An agent is ranked in the **overall** table only if it ran every task in the benchmark.

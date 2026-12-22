@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 47,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Based on the context provided, it is stated that:\n\n\"Halkax Labs was founded in 1997 by Idris Tolland.\" (Source: [co2])\n\nTherefore, the founder of Halkax Labs is Idris Tolland.",
+ "id": "314aa675491b4bc8bf70058c9950c490",
+ "input_tokens": 0,
+ "latency_ms": 13335,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.137931
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "345d3d15df97459086f1dc3a5102b1f2",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1902,
+   "error": null,
+   "id": "0250287c8de04fb89f1df96ce51bcaf5",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "345d3d15df97459086f1dc3a5102b1f2",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 10846,
+   "error": null,
+   "id": "ccb706a2518d4c5fa2b47b6abe48b350",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     10.84
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "345d3d15df97459086f1dc3a5102b1f2",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

@@ -1,0 +1,83 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 200,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"database\"}",
+ "id": "9b4f973105ec476c904be70796914d6e",
+ "input_tokens": 0,
+ "latency_ms": 24393,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 1.0,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "6ca8c57cb1c94dc3bfdabeb90d44e543",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 24392,
+   "error": null,
+   "id": "a627e23abe0846e7b61a148f67f188b3",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "database",
+    "reasoning": "The error occurred in staging, a non-customer-facing environment, and was self-recovered after two attempts.",
+    "root_cause": "A deadlock occurred in the database, likely due to concurrent transactions on the invoices table.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "DeadlockDetected",
+      "id": "INC-0006",
+      "similarity": 0.891
+     },
+     {
+      "error_type": "DeadlockDetected",
+      "id": "INC-0005",
+      "similarity": 0.863
+     },
+     {
+      "error_type": "TimeoutError",
+      "id": "INC-0055",
+      "similarity": 0.839
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "6ca8c57cb1c94dc3bfdabeb90d44e543",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

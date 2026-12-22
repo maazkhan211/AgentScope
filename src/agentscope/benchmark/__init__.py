@@ -4,10 +4,18 @@ from agentscope.benchmark.consistency import agreement, compute_consistency
 from agentscope.benchmark.execute import BenchmarkOutcome, run_benchmark
 from agentscope.benchmark.export import build_export, write_export
 from agentscope.benchmark.plan import PlannedJob, plan_jobs
+from agentscope.benchmark.portfolio_export import (
+    PORTFOLIO_DIRS,
+    PORTFOLIO_FILES,
+    build_portfolio_export,
+)
 from agentscope.benchmark.reliability import DEFAULT_WEIGHTS, reliability_score
 from agentscope.benchmark.stats import bootstrap_ci, percentile
 
 __all__ = [
+    "PORTFOLIO_DIRS",
+    "PORTFOLIO_FILES",
+    "build_portfolio_export",
     "BREAK_FILES",
     "build_break_export",
     "DEFAULT_WEIGHTS",

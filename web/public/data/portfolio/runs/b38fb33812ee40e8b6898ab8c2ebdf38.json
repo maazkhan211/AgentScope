@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 43,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "1991.",
+ "id": "b38fb33812ee40e8b6898ab8c2ebdf38",
+ "input_tokens": 282,
+ "latency_ms": 3986,
+ "model": "ollama/llama3.1",
+ "output_tokens": 4,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 1.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 3986,
+   "error": null,
+   "id": "bc505a63a7274a4f929bc121b238d671",
+   "input": {
+    "documents": [
+     {
+      "id": "co2",
+      "text": "Veldura Works was founded in 1968 by Mira Marsh. Its headquarters are in Orsadumere. Its flagship product is the kettle."
+     },
+     {
+      "id": "co3",
+      "text": "Zorkaden Corp was founded in 1991 by Tobin Marsh. Its headquarters are in Quillolin. Its flagship product is the compass."
+     },
+     {
+      "id": "co1",
+      "text": "Halvera Labs was founded in 2013 by Nila Tolland. Its headquarters are in Veltoton. Its flagship product is the kettle."
+     },
+     {
+      "id": "city3",
+      "text": "Quillolin is a coastal city with a population of 14,818. It is home to the headquarters of Zorkaden Corp."
+     },
+     {
+      "id": "city2",
+      "text": "Orsadumere is a coastal city with a population of 75,672. It is home to the headquarters of Veldura Works."
+     },
+     {
+      "id": "city1",
+      "text": "Veltoton is a coastal city with a population of 85,125. It is home to the headquarters of Halvera Labs."
+     }
+    ],
+    "prompt": "In what year was Zorkaden Corp founded?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3986,
+   "error": null,
+   "id": "6387759e499a43769acbcb440ec0f264",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[co2] Veldura Works was founded in 1968 by Mira Marsh. Its headquarters are in Orsadumere. Its flagship product is the kettle.\n[co3] Zorkaden Corp was founded in 1991 by Tobin Marsh. Its headquarters are in Quillolin. Its flagship product is the compass.\n[co1] Halvera Labs was founded in 2013 by Nila Tolland. Its headquarters are in Veltoton. Its flagship product is the kettle.\n[city3] Quillolin is a coastal city with a population of 14,818. It is home to the headquarters of Zorkaden Corp.\n[city2] Orsadumere is a coastal city with a population of 75,672. It is home to the headquarters of Veldura Works.\n[city1] Veltoton is a coastal city with a population of 85,125. It is home to the headquarters of Halvera Labs.\n\nIn what year was Zorkaden Corp founded?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "1991."
+   },
+   "parent": "bc505a63a7274a4f929bc121b238d671",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 282,
+   "tokens_out": 4
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

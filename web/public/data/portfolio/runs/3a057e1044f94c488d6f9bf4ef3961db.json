@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 197,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity high (expected medium), layer application (expected cache)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"high\", \"layer\": \"application\"}",
+ "id": "3a057e1044f94c488d6f9bf4ef3961db",
+ "input_tokens": 0,
+ "latency_ms": 17821,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.466667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "1a76598f7dc442029cf3cb63c865e4fe",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 17820,
+   "error": null,
+   "id": "9b519d6b53794f16b4864770ac0056d4",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The issue is causing a significant customer-facing impact, with one user session affected and no fallback configured.",
+    "root_cause": "The root cause is likely a cache stampede, where multiple concurrent requests are rebuilding the same cache key, causing a performance bottleneck.",
+    "severity": "high",
+    "similar_incidents": [
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0032",
+      "similarity": 0.823
+     },
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0033",
+      "similarity": 0.814
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.813
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "1a76598f7dc442029cf3cb63c865e4fe",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

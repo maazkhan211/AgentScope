@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 44,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to the source [city3], the population of the city where Zorlon Corp is headquartered is 45,429. \n\nSource: [city3]",
+ "id": "7f5c6d91458a4e07ae5e3fa70cd8e015",
+ "input_tokens": 0,
+ "latency_ms": 8708,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.117647
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "e92877e4061f463188dfa00e5f5053e5",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1549,
+   "error": null,
+   "id": "0349d2ac51424283b9702d1b727c960f",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "e92877e4061f463188dfa00e5f5053e5",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6621,
+   "error": null,
+   "id": "1044f5268d924a72ae8cfc0ca85d1295",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     6.61
+    ],
+    "retrieved": [
+     [
+      "co3",
+      "city3",
+      "city1"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "e92877e4061f463188dfa00e5f5053e5",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

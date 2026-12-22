@@ -38,9 +38,9 @@ def all_cases(task_id: str) -> list:
 # -- specs -----------------------------------------------------------------------------------
 
 
-def test_all_five_task_types_are_covered_and_generators_exist() -> None:
+def test_all_task_types_are_covered_and_generators_exist() -> None:
     assert {s.type.value for s in SPECS.values()} == {
-        "summarize", "extract", "qa_kb", "tool_call", "research",
+        "summarize", "extract", "qa_kb", "tool_call", "research", "triage",
     }  # fmt: skip
     assert {s.generator for s in SPECS.values()} <= set(GENERATORS)
 

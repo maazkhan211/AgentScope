@@ -114,6 +114,45 @@ class TraceBuilder:
         )
         return cost
 
+    def record_external(
+        self,
+        *,
+        kind: SpanKind,
+        name: str,
+        input: Any,  # noqa: A002
+        output: Any | None,
+        started_at: datetime,
+        duration_ms: int,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
+        error: str | None = None,
+    ) -> None:
+        """Record a step reported by an external agent (we did not observe it directly)."""
+        self.input_tokens += input_tokens or 0
+        self.output_tokens += output_tokens or 0
+        cost = compute_cost_usd(
+            input_tokens or 0, output_tokens or 0, self.price_in_per_mtok, self.price_out_per_mtok
+        )
+        self.cost_usd += cost
+        self._spans.append(
+            SpanRecord(
+                id=uuid.uuid4().hex,
+                parent_id=self._parent,
+                seq=self._take_seq(),
+                kind=kind,
+                name=name,
+                input=input,
+                output=output,
+                started_at=started_at,
+                duration_ms=duration_ms,
+                input_tokens=input_tokens,
+                output_tokens=output_tokens,
+                cost_usd=cost,
+                status=SpanStatus.ERROR if error else SpanStatus.OK,
+                error=error,
+            )
+        )
+
     def record_tool_call(self, result: ToolResult) -> None:
         """Record one tool invocation as a span carrying a structured ToolCallRecord."""
         self._spans.append(

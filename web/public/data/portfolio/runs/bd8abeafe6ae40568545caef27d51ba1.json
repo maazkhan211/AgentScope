@@ -1,0 +1,75 @@
+{
+ "agent": "direct",
+ "agent_config": {
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 195,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity high (expected low), layer application (expected external-api)",
+   "step": null
+  }
+ ],
+ "final_output": "{\n  \"severity\": \"high\",\n  \"layer\": \"application\"\n}",
+ "id": "bd8abeafe6ae40568545caef27d51ba1",
+ "input_tokens": 171,
+ "latency_ms": 3002,
+ "model": "ollama/llama3.1",
+ "output_tokens": 17,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.233333,
+  "severity_exact": 0.0,
+  "severity_score": 0.333333
+ },
+ "spans": [
+  {
+   "duration_ms": 3002,
+   "error": null,
+   "id": "7f42b8ad328146c58ebf0f79d1084678",
+   "input": {
+    "prompt": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-12T16:50:44Z ERROR [order-worker] env=dev HTTP 503 Service Unavailable from catalog-sync\nAffected: roughly a quarter of requests in region us-east.\nNot recovered: manual action is needed."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3001,
+   "error": null,
+   "id": "d77661f0854e41b5956b50d9fd8221b7",
+   "input": [
+    {
+     "content": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+     "role": "system"
+    },
+    {
+     "content": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-12T16:50:44Z ERROR [order-worker] env=dev HTTP 503 Service Unavailable from catalog-sync\nAffected: roughly a quarter of requests in region us-east.\nNot recovered: manual action is needed.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "{\n  \"severity\": \"high\",\n  \"layer\": \"application\"\n}"
+   },
+   "parent": "7f42b8ad328146c58ebf0f79d1084678",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 171,
+   "tokens_out": 17
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

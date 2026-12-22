@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 41,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Rhea Marsh founded Orsarilin Works in 1955.",
+ "id": "b1e6260c68a94c8fb5999627465ddefc",
+ "input_tokens": 275,
+ "latency_ms": 2333,
+ "model": "ollama/llama3.1",
+ "output_tokens": 14,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.444444
+ },
+ "spans": [
+  {
+   "duration_ms": 2333,
+   "error": null,
+   "id": "53a7290b130d4a54914245c1fdd407b0",
+   "input": {
+    "documents": [
+     {
+      "id": "city1",
+      "text": "Lumnavik is a coastal city with a population of 16,769. It is home to the headquarters of Orsarilin Works."
+     },
+     {
+      "id": "city2",
+      "text": "Fenmira is a coastal city with a population of 80,929. It is home to the headquarters of Veldux Works."
+     },
+     {
+      "id": "co1",
+      "text": "Orsarilin Works was founded in 1955 by Rhea Marsh. Its headquarters are in Lumnavik. Its flagship product is the drill."
+     },
+     {
+      "id": "co2",
+      "text": "Veldux Works was founded in 1954 by Idris Marsh. Its headquarters are in Fenmira. Its flagship product is the router."
+     },
+     {
+      "id": "co3",
+      "text": "Halrix Labs was founded in 1969 by Kavan Varga. Its headquarters are in Kesnan. Its flagship product is the loom."
+     },
+     {
+      "id": "city3",
+      "text": "Kesnan is a coastal city with a population of 39,503. It is home to the headquarters of Halrix Labs."
+     }
+    ],
+    "prompt": "Who founded Orsarilin Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2332,
+   "error": null,
+   "id": "d83192f6ffde46c7ab0bb1b377ca7b80",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city1] Lumnavik is a coastal city with a population of 16,769. It is home to the headquarters of Orsarilin Works.\n[city2] Fenmira is a coastal city with a population of 80,929. It is home to the headquarters of Veldux Works.\n[co1] Orsarilin Works was founded in 1955 by Rhea Marsh. Its headquarters are in Lumnavik. Its flagship product is the drill.\n[co2] Veldux Works was founded in 1954 by Idris Marsh. Its headquarters are in Fenmira. Its flagship product is the router.\n[co3] Halrix Labs was founded in 1969 by Kavan Varga. Its headquarters are in Kesnan. Its flagship product is the loom.\n[city3] Kesnan is a coastal city with a population of 39,503. It is home to the headquarters of Halrix Labs.\n\nWho founded Orsarilin Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "Rhea Marsh founded Orsarilin Works in 1955."
+   },
+   "parent": "53a7290b130d4a54914245c1fdd407b0",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 275,
+   "tokens_out": 14
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

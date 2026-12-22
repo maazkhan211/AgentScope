@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 43,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to the source [co3], Zorkaden Corp was founded in 1991 by Tobin Marsh.\n\nFilename: co3",
+ "id": "8641e1cf7d3a4f028ca355a14ed4409f",
+ "input_tokens": 0,
+ "latency_ms": 7750,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.125
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "7e1d9f0ace5147d2bf10f1112d6ba999",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1529,
+   "error": null,
+   "id": "470d3579b87f49eda070141f03864ff7",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "7e1d9f0ace5147d2bf10f1112d6ba999",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 5523,
+   "error": null,
+   "id": "6e90fbf4bc824fcea5d8b7f5e8e32f55",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     5.51
+    ],
+    "retrieved": [
+     [
+      "co3",
+      "co1",
+      "co2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "7e1d9f0ace5147d2bf10f1112d6ba999",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

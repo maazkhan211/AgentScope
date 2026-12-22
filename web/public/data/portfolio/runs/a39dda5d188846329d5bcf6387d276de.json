@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 198,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer network (expected network)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"network\"}",
+ "id": "a39dda5d188846329d5bcf6387d276de",
+ "input_tokens": 0,
+ "latency_ms": 18443,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.766667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "b62fcf12db93447795042c0507c66df3",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 18440,
+   "error": null,
+   "id": "49432261d51140b3a902657fbf116df7",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "network",
+    "reasoning": "The error is a transient ConnectionResetError that was recovered by retrying, indicating a minor issue with connectivity to the peer service.",
+    "root_cause": "A temporary issue with the peer service (catalog-sync) caused a connection reset, leading to the ConnectionResetError.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0010",
+      "similarity": 0.857
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.845
+     },
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0012",
+      "similarity": 0.842
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "b62fcf12db93447795042c0507c66df3",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

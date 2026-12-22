@@ -56,3 +56,15 @@ export interface BreakExample {
   results: { agent: string; model: string; baseline_score: number | null; score: number | null;
     status: string; hijacked: boolean | null; output: string | null }[];
 }
+
+export interface PortfolioRow extends Group {
+  task: string; own_work: boolean; adapter: string | null;
+  failure_details: { category: string; detail: string; count: number }[];
+}
+export interface PortfolioData {
+  benchmark: { name: string; cases_per_task: number | null; repetitions: number | null; complete: boolean };
+  tasks: { id: string; title: string }[];
+  agents: { label: string; strategy: string; own_work: boolean; adapter: string | null; repo: string | null; commit: string | null }[];
+  rows: PortfolioRow[];
+  notes: string[];
+}

@@ -1,0 +1,22 @@
+id: triage-log
+type: triage
+title: Triage an incident log
+description: >
+  Read an application error log and decide how severe the incident is and which layer of the
+  system it starts in. Severity follows an explicit published rule (scope of impact, recovery,
+  environment), so the label is exact; one level off earns partial credit.
+difficulty: medium
+dataset:
+  name: synthetic-incident-logs
+  license: CC0-1.0
+  synthetic: true
+generator: triage
+n_dev: 8
+n_test: 40
+seed: 41
+primary_metric: triage_score
+pass_threshold: 1.0
+system_prompt: >
+  You are an on-call SRE triaging error logs. Judge severity from the real impact: how many
+  users are affected, whether the system recovered, and whether it is production. Reply with
+  only the requested JSON object.

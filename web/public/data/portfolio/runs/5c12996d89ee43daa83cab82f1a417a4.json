@@ -1,0 +1,83 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 196,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"application\"}",
+ "id": "5c12996d89ee43daa83cab82f1a417a4",
+ "input_tokens": 0,
+ "latency_ms": 16530,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 1.0,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "f55a2bf1803b45b6b7b9635134332b1f",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 16529,
+   "error": null,
+   "id": "6fd4c42b9cf9465a92dee8c2f0a9facd",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The error is a warning, and automatic failover took over, limiting the impact to a single user session.",
+    "root_cause": "A required field in the exporter was unexpectedly null, causing a ValueError.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "SerializationError",
+      "id": "INC-0040",
+      "similarity": 0.834
+     },
+     {
+      "error_type": "SerializationError",
+      "id": "INC-0039",
+      "similarity": 0.832
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.83
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "f55a2bf1803b45b6b7b9635134332b1f",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

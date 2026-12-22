@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 43,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [Source 1], Zorkaden Corp was founded in 1991 by Tobin Marsh.",
+ "id": "7a4b4ecca6d749c5aa4916286ea384c3",
+ "input_tokens": 0,
+ "latency_ms": 8414,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.142857
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "71b3c75de7e041808bb69c61cf965155",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2153,
+   "error": null,
+   "id": "25bf5308b3ad43efa70b7435a8629aa2",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "71b3c75de7e041808bb69c61cf965155",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 25,
+   "error": null,
+   "id": "4226bb3286d440ddb491cf7da16f74a4",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.757,
+     "source": "co3"
+    },
+    {
+     "score": 0.624,
+     "source": "city3"
+    },
+    {
+     "score": 0.579,
+     "source": "co2"
+    },
+    {
+     "score": 0.551,
+     "source": "city2"
+    },
+    {
+     "score": 0.526,
+     "source": "city1"
+    },
+    {
+     "score": 0.523,
+     "source": "co1"
+    }
+   ],
+   "parent": "71b3c75de7e041808bb69c61cf965155",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6233,
+   "error": null,
+   "id": "fd9c05c22b13422bbbb2b8a032137ddb",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "71b3c75de7e041808bb69c61cf965155",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

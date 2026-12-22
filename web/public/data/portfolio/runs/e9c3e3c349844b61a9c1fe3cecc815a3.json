@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 194,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected low), layer application (expected database)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"application\"}",
+ "id": "e9c3e3c349844b61a9c1fe3cecc815a3",
+ "input_tokens": 0,
+ "latency_ms": 18564,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.7,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "6c7f239f6f6e4448b5351b91dc69b0a0",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 18563,
+   "error": null,
+   "id": "484dfa9667564d52b1de9764315192a6",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The log indicates a warn-level issue in dev environment, which is not customer-facing, and was self-recovered after two retries.",
+    "root_cause": "Insufficient connection pool size in the media-proxy service, leading to exhaustion.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0031",
+      "similarity": 0.846
+     },
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0033",
+      "similarity": 0.837
+     },
+     {
+      "error_type": "RetryExhausted",
+      "id": "INC-0026",
+      "similarity": 0.834
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "6c7f239f6f6e4448b5351b91dc69b0a0",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

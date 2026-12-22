@@ -102,6 +102,31 @@ async def run_benchmark(
         cassette_mode=cassette_mode,
     )
 
+    from agentscope.adapters import prewarm, shutdown_workers
+
+    adapter_of = {a.label: a.adapter for a in cfg.agents if a.adapter is not None}
+    wanted = {
+        (adapter_of[pj.agent_label], pj.model_id) for pj in plan if pj.agent_label in adapter_of
+    }
+    try:
+        for name, model in sorted(wanted):
+            progress(f"starting adapter {name} (loads its models once; can take a minute)")
+            await prewarm(name, model.split("/", 1)[1])
+        return await _loop(factory, cfg, plan, bench_id, outcome, runner, max_minutes, progress)
+    finally:
+        await shutdown_workers()
+
+
+async def _loop(
+    factory: sessionmaker[Session],
+    cfg: BenchmarkConfig,
+    plan: list[PlannedJob],
+    bench_id: int,
+    outcome: BenchmarkOutcome,
+    runner: Runner,
+    max_minutes: float | None,
+    progress: Callable[[str], None],
+) -> BenchmarkOutcome:
     started = time.monotonic()
     deadline = started + max_minutes * 60 if max_minutes else None
     unreachable_in_a_row = 0

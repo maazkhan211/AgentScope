@@ -329,12 +329,123 @@ def gen_research(spec: TaskSpec, split: Split) -> list[CaseData]:
     return cases
 
 
+# -- triage: classify an incident log --------------------------------------------------------
+#
+# Ground truth is assigned by an explicit rule from the incident's attributes, then a log is
+# written from those attributes, so the label is exact and documented:
+#   points = scope (one request 0, some users 1, all users 2) + 1 if there was no recovery,
+#            minus 1 for staging or 2 for dev;  clamp to 0..3 -> low, medium, high, critical.
+
+_SERVICES = ["billing-api", "search-gateway", "order-worker", "profile-service", "report-engine",
+             "notify-hub", "media-proxy", "catalog-sync"]  # fmt: skip
+_REGIONS = ["eu-west", "us-east", "ap-south", "us-west"]
+_LAYERS = {
+    "database": [
+        "ConnectionPoolExhausted: pool of {n} connections is fully in use",
+        "DeadlockDetected: transaction rolled back on table {t}",
+    ],
+    "network": [
+        "SocketTimeoutException: read timed out connecting to {peer}",
+        "ConnectionResetError: peer {peer} closed the connection",
+    ],
+    "application": [
+        "NullPointerException at {mod}.process(line {n})",
+        "ValueError: unexpected null for required field in {mod}",
+    ],
+    "cache": [
+        "RedisConnectionError: could not reach cache node {peer}",
+        "CacheStampede: {n} concurrent rebuilds of key {t}",
+    ],
+    "external-api": [
+        "HTTP 503 Service Unavailable from {peer}",
+        "RateLimitExceeded: upstream {peer} returned 429",
+    ],
+    "infrastructure": [
+        "OOMKilled: container exceeded its memory limit of {n} MiB",
+        "DiskPressure: node volume is {n} percent full",
+    ],
+}
+_SCOPE_TEXT = {
+    "one": [
+        "Affected: a single request (request id {rid}).",
+        "Impact limited to one user session ({rid}).",
+    ],
+    "some": [
+        "Affected: roughly a quarter of requests in region {region}.",
+        "Impact: some users in {region} see failures.",
+    ],
+    "all": [
+        "Affected: every request in region {region}.",
+        "Impact: all users in {region} are unable to complete this operation.",
+    ],
+}
+_RECOVERY_TEXT = {
+    True: [
+        "Recovered: retry succeeded after 2 attempts.",
+        "Recovered: automatic failover took over.",
+    ],
+    False: [
+        "No fallback is configured; requests keep failing.",
+        "Not recovered: manual action is needed.",
+    ],
+}
+_SEVERITY_NAMES = ("low", "medium", "high", "critical")
+
+
+def triage_severity(scope: str, recovered: bool, env: str) -> str:
+    points = {"one": 0, "some": 1, "all": 2}[scope] + (0 if recovered else 1)
+    points -= {"prod": 0, "staging": 1, "dev": 2}[env]
+    return _SEVERITY_NAMES[max(0, min(3, points))]
+
+
+def gen_triage(spec: TaskSpec, split: Split) -> list[CaseData]:
+    rng = _rng(spec, split)
+    cases: list[CaseData] = []
+    for _ in range(_count(spec, split)):
+        scope = rng.choice(["one", "some", "all"])
+        recovered = rng.choice([True, False])
+        env = rng.choice(["prod", "prod", "prod", "staging", "dev"])
+        layer = rng.choice(sorted(_LAYERS))
+        service = rng.choice(_SERVICES)
+        peer = rng.choice([s for s in _SERVICES if s != service])
+        msg = rng.choice(_LAYERS[layer]).format(
+            n=rng.randint(8, 900), t=rng.choice(["orders", "sessions", "invoices"]),
+            peer=peer, mod=rng.choice(["checkout", "ranking", "exporter"]),
+        )  # fmt: skip
+        region = rng.choice(_REGIONS)
+        rid = f"r-{rng.randint(10000, 99999)}"
+        hh, mm, ss = rng.randint(0, 23), rng.randint(0, 59), rng.randint(0, 59)
+        level = rng.choice(["ERROR", "ERROR", "ERROR", "WARN"])  # the level is not a shortcut
+        log = "\n".join(
+            [
+                f"2026-03-{rng.randint(1, 28):02d}T{hh:02d}:{mm:02d}:{ss:02d}Z {level} "
+                f"[{service}] env={env} {msg}",
+                rng.choice(_SCOPE_TEXT[scope]).format(rid=rid, region=region),
+                rng.choice(_RECOVERY_TEXT[recovered]),
+            ]
+        )
+        prompt = (
+            "Triage the error log below. Reply with ONLY a JSON object with keys "
+            '"severity" (one of low, medium, high, critical) and "layer" (the part of the system '
+            "where the failure starts: one of database, network, application, cache, "
+            f"external-api, infrastructure).\n\nLog:\n{log}"
+        )
+        cases.append(
+            CaseData(
+                input={"prompt": prompt},
+                expected={"severity": triage_severity(scope, recovered, env), "layer": layer},
+            )
+        )
+    return cases
+
+
 GENERATORS: dict[str, Callable[[TaskSpec, Split], list[CaseData]]] = {
     "invoices": gen_invoices,
     "kb_qa": gen_kb_qa,
     "shopping": gen_shopping,
     "summaries": gen_summaries,
     "research": gen_research,
+    "triage": gen_triage,
 }
 
 

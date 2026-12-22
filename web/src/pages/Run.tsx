@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useData } from "../data";
 import type { RunDetail } from "../types";
 import { Card, Loading, PageTitle, StatusPill } from "../components/ui";
@@ -7,8 +7,10 @@ import { SpanList } from "../components/SpanList";
 
 export default function RunPage() {
   const { id = "" } = useParams();
+  const [params] = useSearchParams();
+  const dir = params.get("src") === "portfolio" ? "portfolio/runs" : "runs";
   const ok = /^[0-9a-f]{32}$/.test(id);
-  const { data: r, error } = useData<RunDetail>(ok ? `runs/${id}.json` : null);
+  const { data: r, error } = useData<RunDetail>(ok ? `${dir}/${id}.json` : null);
   if (!ok) return <p className="text-bad">That is not a valid run id.</p>;
   if (!r) return <Loading error={error} />;
   return (
@@ -32,7 +34,7 @@ export default function RunPage() {
       </Card>
       <h2 className="mb-3 font-medium">Trace</h2>
       <SpanList spans={r.spans} />
-      <p className="mt-6 text-sm"><Link className="text-accent underline" to={`/arena?case=${r.case}`}>Compare this case across agents</Link></p>
+      {dir === "runs" && <p className="mt-6 text-sm"><Link className="text-accent underline" to={`/arena?case=${r.case}`}>Compare this case across agents</Link></p>}
     </>
   );
 }

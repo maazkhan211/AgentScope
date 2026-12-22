@@ -1,0 +1,91 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 47,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "other",
+   "detail": "the app's LLM call failed or timed out (its 10 s limit) and it returned an extractive fallback instead of a generated answer",
+   "step": null
+  }
+ ],
+ "final_output": null,
+ "id": "575d484ce6f548ec87b2befdad8d3592",
+ "input_tokens": 0,
+ "latency_ms": 14972,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "primary": 0.0,
+  "qa_correct": 0.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "7101ced7e71649eeb8b1359bc7278b38",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2273,
+   "error": null,
+   "id": "94cb9e57412d4afbae607890dcd29d21",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "7101ced7e71649eeb8b1359bc7278b38",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 12086,
+   "error": null,
+   "id": "3f1a2377fafa44239a6f9d813a6548ce",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     12.07
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "7101ced7e71649eeb8b1359bc7278b38",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "failed",
+ "task": "qa-knowledge-base"
+}

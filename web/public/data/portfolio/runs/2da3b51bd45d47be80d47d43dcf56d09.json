@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 49,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to source [co3], Marlolin Corp was founded in 1999 by Mira Tolland. \n\nSource: [co3]",
+ "id": "2da3b51bd45d47be80d47d43dcf56d09",
+ "input_tokens": 0,
+ "latency_ms": 10545,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.125
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "0326c6f4af244a35b9c1238e01bb3e8b",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2326,
+   "error": null,
+   "id": "288d6fa779b84b6fb4515ea266ac2d97",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "0326c6f4af244a35b9c1238e01bb3e8b",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7463,
+   "error": null,
+   "id": "d1145e6fedf944cd98b5123d3c35b908",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     7.45
+    ],
+    "retrieved": [
+     [
+      "co3",
+      "co1",
+      "co2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "0326c6f4af244a35b9c1238e01bb3e8b",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

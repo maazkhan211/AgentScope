@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 42,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The population of the city where Kesloton Labs is headquartered is 76,944. This information is available in the source document [city3].",
+ "id": "a64fc7413b6c41d298f226184ddc3e92",
+ "input_tokens": 0,
+ "latency_ms": 11056,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.105263
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "59cb11888b9e48c0bbad6981c208b132",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2566,
+   "error": null,
+   "id": "410f41f3c971437098fb673c6ab093c2",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "59cb11888b9e48c0bbad6981c208b132",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7773,
+   "error": null,
+   "id": "14c50961d8dc4cf6832a56b5816e612f",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     7.76
+    ],
+    "retrieved": [
+     [
+      "city3",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "59cb11888b9e48c0bbad6981c208b132",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

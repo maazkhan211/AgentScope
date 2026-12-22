@@ -1,0 +1,75 @@
+{
+ "agent": "direct",
+ "agent_config": {
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 194,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected low), layer application (expected database)",
+   "step": null
+  }
+ ],
+ "final_output": "{\n  \"severity\": \"low\",\n  \"layer\": \"application\"\n}",
+ "id": "84e6cbbbf2e649ec8640a874bea819a3",
+ "input_tokens": 175,
+ "latency_ms": 3240,
+ "model": "ollama/llama3.1",
+ "output_tokens": 17,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.7,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 3240,
+   "error": null,
+   "id": "f435487805274f3d942075c3d33f595f",
+   "input": {
+    "prompt": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-19T23:17:40Z WARN [media-proxy] env=dev ConnectionPoolExhausted: pool of 636 connections is fully in use\nAffected: every request in region eu-west.\nRecovered: retry succeeded after 2 attempts."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3240,
+   "error": null,
+   "id": "caac1a01e1564f90828ced60b050184a",
+   "input": [
+    {
+     "content": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+     "role": "system"
+    },
+    {
+     "content": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-19T23:17:40Z WARN [media-proxy] env=dev ConnectionPoolExhausted: pool of 636 connections is fully in use\nAffected: every request in region eu-west.\nRecovered: retry succeeded after 2 attempts.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "{\n  \"severity\": \"low\",\n  \"layer\": \"application\"\n}"
+   },
+   "parent": "f435487805274f3d942075c3d33f595f",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 175,
+   "tokens_out": 17
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

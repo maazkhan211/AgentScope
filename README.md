@@ -125,6 +125,18 @@ generators. The summarization task measures fact retention under a length limit,
 you pass `--max-cost`. Hosted free-tier models (Groq, Gemini, OpenRouter) use your own key from
 `.env`; keys are never logged or stored.
 
+## Portfolio agents
+
+Run the owner's own projects as black-box agents next to baselines, labelled "own work":
+
+```bash
+python scripts/setup_adapters.py     # clone at pinned commits, create venvs (large: installs torch)
+agentscope bench-run benchmarks/m9-portfolio-benchmark.yaml
+agentscope bench-export --benchmark portfolio-v1 --portfolio
+```
+
+See the "Portfolio agents" section of `docs/METHODOLOGY.md` for the fairness rules.
+
 ## Benchmarks
 
 A benchmark is a YAML file (models x agents x tasks, `k` repetitions per case). It is resumable

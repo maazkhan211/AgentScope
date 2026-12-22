@@ -34,3 +34,7 @@ web/.vite/
 Thumbs.db
 .idea/
 .vscode/
+
+# Portfolio-agent adapters: third-party checkouts and their private virtualenvs
+external/
+.adapter-venvs/

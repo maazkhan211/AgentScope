@@ -176,6 +176,53 @@ def _group_stats(
     }
 
 
+def run_payload(
+    session: Session, f: _RunFacts, versions: dict[int, orm.AgentVersion]
+) -> dict[str, Any]:
+    """The public, size-bounded JSON for one run (its trace, scores and failures)."""
+    r = f.run
+    spans = session.scalars(
+        select(orm.Span).where(orm.Span.run_id == r.id).order_by(orm.Span.seq)
+    ).all()
+    return {
+        "id": r.id,
+        "task": f.task_id,
+        "agent": f.agent,
+        "agent_config": clip(versions[r.agent_version_id].config),
+        "model": r.model_id,
+        "case": r.case_id,
+        "repetition": r.repetition,
+        "status": r.status,
+        "final_output": clip(r.final_output),
+        "latency_ms": r.latency_ms,
+        "input_tokens": r.input_tokens,
+        "output_tokens": r.output_tokens,
+        "cost_usd": r.cost_usd,
+        "scores": {e.metric: _r(e.score) for e in sorted(r.evaluations, key=lambda e: e.metric)},
+        "failures": [
+            {"category": x.category, "step": x.step_seq, "detail": clip(x.detail)}
+            for x in sorted(r.failures, key=lambda x: x.id)
+        ],
+        "spans": [
+            {
+                "seq": s.seq,
+                "parent": s.parent_id,
+                "id": s.id,
+                "kind": s.kind,
+                "name": s.name,
+                "input": clip(s.input),
+                "output": clip(s.output),
+                "duration_ms": s.duration_ms,
+                "tokens_in": s.input_tokens,
+                "tokens_out": s.output_tokens,
+                "status": s.status,
+                "error": clip(s.error),
+            }
+            for s in spans
+        ],
+    }
+
+
 def build_export(session: Session, benchmark_id: int) -> dict[str, Any]:
     """Return ``{relative_path: json-able}`` for everything the site needs."""
     bench = session.get(orm.Benchmark, benchmark_id)
@@ -285,48 +332,7 @@ def build_export(session: Session, benchmark_id: int) -> dict[str, Any]:
                 "tokens": r.input_tokens + r.output_tokens,
             }
         )
-        spans = session.scalars(
-            select(orm.Span).where(orm.Span.run_id == r.id).order_by(orm.Span.seq)
-        ).all()
-        files[f"runs/{r.id}.json"] = {
-            "id": r.id,
-            "task": f.task_id,
-            "agent": f.agent,
-            "agent_config": clip(versions[r.agent_version_id].config),
-            "model": r.model_id,
-            "case": r.case_id,
-            "repetition": r.repetition,
-            "status": r.status,
-            "final_output": clip(r.final_output),
-            "latency_ms": r.latency_ms,
-            "input_tokens": r.input_tokens,
-            "output_tokens": r.output_tokens,
-            "cost_usd": r.cost_usd,
-            "scores": {
-                e.metric: _r(e.score) for e in sorted(r.evaluations, key=lambda e: e.metric)
-            },
-            "failures": [
-                {"category": x.category, "step": x.step_seq, "detail": clip(x.detail)}
-                for x in sorted(r.failures, key=lambda x: x.id)
-            ],
-            "spans": [
-                {
-                    "seq": s.seq,
-                    "parent": s.parent_id,
-                    "id": s.id,
-                    "kind": s.kind,
-                    "name": s.name,
-                    "input": clip(s.input),
-                    "output": clip(s.output),
-                    "duration_ms": s.duration_ms,
-                    "tokens_in": s.input_tokens,
-                    "tokens_out": s.output_tokens,
-                    "status": s.status,
-                    "error": clip(s.error),
-                }
-                for s in spans
-            ],
-        }
+        files[f"runs/{r.id}.json"] = run_payload(session, f, versions)
     for cid in sorted(used_cases):
         c = cases[cid]
         files[f"cases/{cid}.json"] = {

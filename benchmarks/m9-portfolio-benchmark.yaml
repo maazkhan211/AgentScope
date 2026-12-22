@@ -1,0 +1,39 @@
+name: portfolio-v1
+description: >-
+  The maker's own agents (triagent, Agentic-RAG, Multimodal-RAG) next to ordinary baselines, on
+  the same cases and scorers. Everything uses ollama/llama3.1, the model those apps ship with.
+seed: 21
+split: test
+cases_per_task: 10
+repetitions: 2
+tasks: [qa-knowledge-base, triage-log]
+models:
+  - ollama/llama3.1
+agents:
+  - label: direct+inline
+    strategy: direct
+    inline_documents: true
+    temperature: 0.0
+    tasks: [qa-knowledge-base]
+  - label: react
+    strategy: react
+    tools: auto
+    temperature: 0.0
+    tasks: [qa-knowledge-base]
+  - label: direct
+    strategy: direct
+    temperature: 0.0
+    tasks: [triage-log]
+  - label: agentic-rag
+    strategy: external
+    adapter: agentic-rag
+  - label: multimodal-rag
+    strategy: external
+    adapter: multimodal-rag
+  - label: triagent
+    strategy: external
+    adapter: triagent
+limits:
+  timeout_s: 180
+  max_steps: 8
+  max_output_tokens: 512

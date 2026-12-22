@@ -1,0 +1,83 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 201,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"application\"}",
+ "id": "9643a7f8df6143e6a915115cc77fa411",
+ "input_tokens": 0,
+ "latency_ms": 25065,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 1.0,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "49938f90105343258bf1bc9b5bfba735",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 25063,
+   "error": null,
+   "id": "cc5ad0d08dbc4253a0a8ef2f0b55c592",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The error occurred in staging, and automatic failover took over, minimizing customer impact.",
+    "root_cause": "A required field in the checkout process was unexpectedly null, likely due to a data inconsistency or a bug in the catalog-sync service.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "OutOfMemoryError",
+      "id": "INC-0019",
+      "similarity": 0.836
+     },
+     {
+      "error_type": "SerializationError",
+      "id": "INC-0039",
+      "similarity": 0.832
+     },
+     {
+      "error_type": "StackOverflowError",
+      "id": "INC-0035",
+      "similarity": 0.832
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "49938f90105343258bf1bc9b5bfba735",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 44,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [Source 1], the city where Zorlon Corp is headquartered is Marnax, with a population of 45,429.",
+ "id": "5ca032f2b272459f9de7b655fb42251c",
+ "input_tokens": 0,
+ "latency_ms": 9511,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.117647
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "4565da8ae52241ffa2a34f409e402443",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2162,
+   "error": null,
+   "id": "a8d54131a84849cc8db6a183db71be47",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "4565da8ae52241ffa2a34f409e402443",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 23,
+   "error": null,
+   "id": "cfa8863a4564490da00b91bdaf0c8183",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.732,
+     "source": "city3"
+    },
+    {
+     "score": 0.679,
+     "source": "co3"
+    },
+    {
+     "score": 0.668,
+     "source": "city2"
+    },
+    {
+     "score": 0.641,
+     "source": "city1"
+    },
+    {
+     "score": 0.57,
+     "source": "co2"
+    },
+    {
+     "score": 0.534,
+     "source": "co1"
+    }
+   ],
+   "parent": "4565da8ae52241ffa2a34f409e402443",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7324,
+   "error": null,
+   "id": "d8ce44cefd3d45ea877d2f1ef9573c03",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "4565da8ae52241ffa2a34f409e402443",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

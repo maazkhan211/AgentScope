@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 203,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer network (expected network)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"network\"}",
+ "id": "cf7b181a843c4b2e8e16c9b8d2ee2913",
+ "input_tokens": 0,
+ "latency_ms": 22887,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.766667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "fc8d09760b7d4ede99e090dd18982b22",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 22886,
+   "error": null,
+   "id": "3717b7712f4e43539992f13f17dcdcd7",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "network",
+    "reasoning": "Automatic failover took over, limiting the impact to some users in us-west.",
+    "root_cause": "The billing-api service closed the connection, likely due to a temporary issue or overload.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0012",
+      "similarity": 0.847
+     },
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0009",
+      "similarity": 0.847
+     },
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0010",
+      "similarity": 0.844
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "fc8d09760b7d4ede99e090dd18982b22",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

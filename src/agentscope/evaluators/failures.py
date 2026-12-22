@@ -106,4 +106,13 @@ def classify(
             category=FailureCategory.OTHER, detail="correct answer but wrong or missing citations"
         )
 
+    if task_type == TaskType.TRIAGE.value:
+        if m["json_valid"] == 0:
+            return FailureRecord(
+                category=FailureCategory.INVALID_JSON, detail="reply was not the requested JSON"
+            )
+        return FailureRecord(
+            category=FailureCategory.WRONG_ANSWER, detail=scored.notes.get("triage")
+        )
+
     return None

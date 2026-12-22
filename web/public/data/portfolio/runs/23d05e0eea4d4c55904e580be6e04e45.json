@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 199,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected high), layer cache (expected cache)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"cache\"}",
+ "id": "23d05e0eea4d4c55904e580be6e04e45",
+ "input_tokens": 0,
+ "latency_ms": 21355,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.533333,
+  "severity_exact": 0.0,
+  "severity_score": 0.333333
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "240929f4f6ff49859c1fc7580fcd9849",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 21354,
+   "error": null,
+   "id": "ec566d6e0b8d4d81b2d0cff24b4bd419",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "cache",
+    "reasoning": "The error is automatically recovered by failover, and only affects a specific region (eu-west), with no indication of data loss or widespread customer impact.",
+    "root_cause": "A cache stampede occurred due to 774 concurrent rebuilds of key orders, likely caused by a sudden increase in traffic or a misconfigured cache eviction policy.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "KeyError",
+      "id": "INC-0051",
+      "similarity": 0.832
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.828
+     },
+     {
+      "error_type": "RateLimitExceeded",
+      "id": "INC-0032",
+      "similarity": 0.807
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "240929f4f6ff49859c1fc7580fcd9849",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

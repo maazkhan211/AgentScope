@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 45,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [city3], Kesnaton is a coastal city with a population of 68,840. It is home to the headquarters of Orsavesk Labs. Therefore, the population of the city where Orsavesk Labs is headquartered is 68,840.",
+ "id": "af38b9a29e87495db9ae6b29f269fab2",
+ "input_tokens": 292,
+ "latency_ms": 7906,
+ "model": "ollama/llama3.1",
+ "output_tokens": 57,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.064516
+ },
+ "spans": [
+  {
+   "duration_ms": 7906,
+   "error": null,
+   "id": "3e127d3fcbe94d5c9044b6f660d1e6af",
+   "input": {
+    "documents": [
+     {
+      "id": "city2",
+      "text": "Quilnaden is a coastal city with a population of 80,328. It is home to the headquarters of Marnalin Works."
+     },
+     {
+      "id": "city1",
+      "text": "Branamere is a coastal city with a population of 39,469. It is home to the headquarters of Kesriden Works."
+     },
+     {
+      "id": "city3",
+      "text": "Kesnaton is a coastal city with a population of 68,840. It is home to the headquarters of Orsavesk Labs."
+     },
+     {
+      "id": "co3",
+      "text": "Orsavesk Labs was founded in 2008 by Nila Lindqvist. Its headquarters are in Kesnaton. Its flagship product is the scanner."
+     },
+     {
+      "id": "co2",
+      "text": "Marnalin Works was founded in 1984 by Elsa Halloran. Its headquarters are in Quilnaden. Its flagship product is the loom."
+     },
+     {
+      "id": "co1",
+      "text": "Kesriden Works was founded in 2012 by Sabine Marsh. Its headquarters are in Branamere. Its flagship product is the router."
+     }
+    ],
+    "prompt": "What is the population of the city where Orsavesk Labs is headquartered?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7906,
+   "error": null,
+   "id": "4698de25524f444f82a315f7decde129",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city2] Quilnaden is a coastal city with a population of 80,328. It is home to the headquarters of Marnalin Works.\n[city1] Branamere is a coastal city with a population of 39,469. It is home to the headquarters of Kesriden Works.\n[city3] Kesnaton is a coastal city with a population of 68,840. It is home to the headquarters of Orsavesk Labs.\n[co3] Orsavesk Labs was founded in 2008 by Nila Lindqvist. Its headquarters are in Kesnaton. Its flagship product is the scanner.\n[co2] Marnalin Works was founded in 1984 by Elsa Halloran. Its headquarters are in Quilnaden. Its flagship product is the loom.\n[co1] Kesriden Works was founded in 2012 by Sabine Marsh. Its headquarters are in Branamere. Its flagship product is the router.\n\nWhat is the population of the city where Orsavesk Labs is headquartered?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "According to [city3], Kesnaton is a coastal city with a population of 68,840. It is home to the headquarters of Orsavesk Labs. Therefore, the population of the city where Orsavesk Labs is headquartered is 68,840."
+   },
+   "parent": "3e127d3fcbe94d5c9044b6f660d1e6af",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 292,
+   "tokens_out": 57
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

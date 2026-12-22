@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 44,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The population of the city where Zorlon Corp is headquartered is 45,429. [Source 1]",
+ "id": "8e1b19cc5657481b9baf530110d5785c",
+ "input_tokens": 0,
+ "latency_ms": 5485,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.153846
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "fbe63b4b171440eaa245563cc263f7ac",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2155,
+   "error": null,
+   "id": "611f304746684fc7af49c9779896cae2",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "fbe63b4b171440eaa245563cc263f7ac",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 28,
+   "error": null,
+   "id": "60c8b6b3062e475ea16c007923bda602",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.732,
+     "source": "city3"
+    },
+    {
+     "score": 0.679,
+     "source": "co3"
+    },
+    {
+     "score": 0.668,
+     "source": "city2"
+    },
+    {
+     "score": 0.641,
+     "source": "city1"
+    },
+    {
+     "score": 0.57,
+     "source": "co2"
+    },
+    {
+     "score": 0.534,
+     "source": "co1"
+    }
+   ],
+   "parent": "fbe63b4b171440eaa245563cc263f7ac",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3300,
+   "error": null,
+   "id": "47cf2bd3ee2f431ca75d793af15f5018",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "fbe63b4b171440eaa245563cc263f7ac",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

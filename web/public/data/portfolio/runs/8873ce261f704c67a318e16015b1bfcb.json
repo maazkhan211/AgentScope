@@ -1,0 +1,75 @@
+{
+ "agent": "direct",
+ "agent_config": {
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 197,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer cache (expected cache)",
+   "step": null
+  }
+ ],
+ "final_output": "{\n  \"severity\": \"low\",\n  \"layer\": \"cache\"\n}",
+ "id": "8873ce261f704c67a318e16015b1bfcb",
+ "input_tokens": 175,
+ "latency_ms": 3174,
+ "model": "ollama/llama3.1",
+ "output_tokens": 17,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.766667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 3174,
+   "error": null,
+   "id": "009285f7ac024bf298d5be3a9dfc5592",
+   "input": {
+    "prompt": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-27T14:07:04Z WARN [order-worker] env=prod CacheStampede: 573 concurrent rebuilds of key sessions\nImpact limited to one user session (r-13097).\nNo fallback is configured; requests keep failing."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3174,
+   "error": null,
+   "id": "a95428427e924039b0a8df5a7b75c3d4",
+   "input": [
+    {
+     "content": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+     "role": "system"
+    },
+    {
+     "content": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-27T14:07:04Z WARN [order-worker] env=prod CacheStampede: 573 concurrent rebuilds of key sessions\nImpact limited to one user session (r-13097).\nNo fallback is configured; requests keep failing.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "{\n  \"severity\": \"low\",\n  \"layer\": \"cache\"\n}"
+   },
+   "parent": "009285f7ac024bf298d5be3a9dfc5592",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 175,
+   "tokens_out": 17
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

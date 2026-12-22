@@ -1,0 +1,83 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 201,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"application\"}",
+ "id": "52040c4b151344caadf4e7b77a415610",
+ "input_tokens": 0,
+ "latency_ms": 20798,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 1.0,
+  "severity_exact": 1.0,
+  "severity_score": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "51fc6a37470b4f57b530be53b9d8c21e",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 20797,
+   "error": null,
+   "id": "be516430795148bcb504f870d8154c17",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "application",
+    "reasoning": "The error occurred in staging, had automatic failover, and affected only a quarter of requests in a specific region, indicating minimal customer impact.",
+    "root_cause": "A required field in the checkout process was unexpectedly null, likely due to a data inconsistency or a bug in the catalog-sync service.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "OutOfMemoryError",
+      "id": "INC-0019",
+      "similarity": 0.836
+     },
+     {
+      "error_type": "SerializationError",
+      "id": "INC-0039",
+      "similarity": 0.832
+     },
+     {
+      "error_type": "StackOverflowError",
+      "id": "INC-0035",
+      "similarity": 0.832
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "51fc6a37470b4f57b530be53b9d8c21e",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

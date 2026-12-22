@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 41,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [Source 1], Orsarilin Works was founded by Rhea Marsh in 1955.",
+ "id": "10db578457e2464c9f85dc78f04b903c",
+ "input_tokens": 0,
+ "latency_ms": 5277,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.266667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "d880e994dce146a4babe152a1118baad",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2197,
+   "error": null,
+   "id": "43188e7dfd55421abb5cfedb7c59dcc4",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "d880e994dce146a4babe152a1118baad",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 35,
+   "error": null,
+   "id": "47dc87d5b22e413e8a7d4e99d54181d9",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.753,
+     "source": "co1"
+    },
+    {
+     "score": 0.615,
+     "source": "city1"
+    },
+    {
+     "score": 0.611,
+     "source": "co3"
+    },
+    {
+     "score": 0.564,
+     "source": "co2"
+    },
+    {
+     "score": 0.544,
+     "source": "city3"
+    },
+    {
+     "score": 0.517,
+     "source": "city2"
+    }
+   ],
+   "parent": "d880e994dce146a4babe152a1118baad",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3041,
+   "error": null,
+   "id": "e4ee2d641c3c4c4ab256eba5e661e3c7",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "d880e994dce146a4babe152a1118baad",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

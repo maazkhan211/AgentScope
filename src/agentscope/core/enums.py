@@ -11,6 +11,7 @@ class TaskType(StrEnum):
     QA_KB = "qa_kb"
     TOOL_CALL = "tool_call"
     RESEARCH = "research"
+    TRIAGE = "triage"
 
 
 class Difficulty(StrEnum):
@@ -29,6 +30,7 @@ class Strategy(StrEnum):
     REACT = "react"
     PLAN_EXECUTE = "plan_execute"
     GRAPH = "graph"
+    EXTERNAL = "external"  # someone else's agent, wrapped by an adapter
 
 
 class RunStatus(StrEnum):

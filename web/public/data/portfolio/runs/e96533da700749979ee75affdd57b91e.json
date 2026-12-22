@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 48,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The founder of Tolloton Works is Idris Pryce. [Source 1]",
+ "id": "e96533da700749979ee75affdd57b91e",
+ "input_tokens": 0,
+ "latency_ms": 8553,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.363636
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "1267614754f0445b812d3f95ec9fe715",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2139,
+   "error": null,
+   "id": "5c52d6750a8549458121b02b14e3207c",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "1267614754f0445b812d3f95ec9fe715",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 23,
+   "error": null,
+   "id": "9a2d7c703c2c4d558abd21bec4a2d232",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.716,
+     "source": "co2"
+    },
+    {
+     "score": 0.589,
+     "source": "co3"
+    },
+    {
+     "score": 0.581,
+     "source": "city2"
+    },
+    {
+     "score": 0.575,
+     "source": "co1"
+    },
+    {
+     "score": 0.508,
+     "source": "city3"
+    },
+    {
+     "score": 0.484,
+     "source": "city1"
+    }
+   ],
+   "parent": "1267614754f0445b812d3f95ec9fe715",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6388,
+   "error": null,
+   "id": "b15e6e6405604c2d91bca9679e489cee",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "1267614754f0445b812d3f95ec9fe715",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

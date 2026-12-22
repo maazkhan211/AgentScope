@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 50,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The stock ticker symbol of Markamere Works is not available in the provided sources. The sources mention the founding of Markamere Works [co2], its location in Velkaton [city2], but do not provide information about a stock ticker symbol.",
+ "id": "d2c4ec1df9bb458a8d63e4075c8ef05a",
+ "input_tokens": 0,
+ "latency_ms": 14595,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "abstention_correct": 1.0,
+  "hallucinated": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "ec0656c2f3a941129005a70da07a1a7f",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1902,
+   "error": null,
+   "id": "d3fc41b8033c48dea4944035f3fdf3ba",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "ec0656c2f3a941129005a70da07a1a7f",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 11893,
+   "error": null,
+   "id": "d0652a30de0741a391b81903a35fe1e5",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     11.88
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "ec0656c2f3a941129005a70da07a1a7f",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

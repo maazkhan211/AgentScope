@@ -1,0 +1,89 @@
+{
+ "agent": "triagent",
+ "agent_config": {
+  "adapter": "triagent",
+  "adapter_commit": "2da8aef",
+  "protocol": "external/1",
+  "task": "triage-log"
+ },
+ "case": 198,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer network (expected network)",
+   "step": null
+  }
+ ],
+ "final_output": "{\"severity\": \"low\", \"layer\": \"network\"}",
+ "id": "c530a868223f4e508a7662373033edbe",
+ "input_tokens": 0,
+ "latency_ms": 19290,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.766667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "cd85b79f10b84952aa6349cceb3e2383",
+   "input": {
+    "task": "triage-log"
+   },
+   "kind": "step",
+   "name": "external:triagent",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 19289,
+   "error": null,
+   "id": "c52adb08b2d84c44a39db83d6774b867",
+   "input": null,
+   "kind": "step",
+   "name": "triage_log",
+   "output": {
+    "layer": "network",
+    "reasoning": "The error is a transient ConnectionResetError that was automatically recovered from after 2 retries, indicating a minor issue with connectivity to the peer service.",
+    "root_cause": "A temporary network issue or peer service unavailability caused the connection reset, leading to the initial error.",
+    "severity": "low",
+    "similar_incidents": [
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0010",
+      "similarity": 0.857
+     },
+     {
+      "error_type": "KeyError",
+      "id": "INC-0050",
+      "similarity": 0.845
+     },
+     {
+      "error_type": "ConnectionRefused",
+      "id": "INC-0012",
+      "similarity": 0.842
+     }
+    ],
+    "source": "combined"
+   },
+   "parent": "cd85b79f10b84952aa6349cceb3e2383",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 48,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [co2], Tolloton Works was founded in 2014 by Idris Pryce.",
+ "id": "92fa893461ff48209fa063a5b1a019d6",
+ "input_tokens": 0,
+ "latency_ms": 10078,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.285714
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "55a93f467e354bdbae35f4a00539d607",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2247,
+   "error": null,
+   "id": "f13c1ee940594fecbe688e86dc40ba53",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "55a93f467e354bdbae35f4a00539d607",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7081,
+   "error": null,
+   "id": "e66eb554fc1c43de989833dce7879b3e",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     7.07
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "55a93f467e354bdbae35f4a00539d607",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

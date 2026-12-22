@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 46,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Rhea Tolland founded Hallovik Works.",
+ "id": "dd050de17fff418ebe4bfb714d93bcd5",
+ "input_tokens": 279,
+ "latency_ms": 2616,
+ "model": "ollama/llama3.1",
+ "output_tokens": 11,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.571429
+ },
+ "spans": [
+  {
+   "duration_ms": 2615,
+   "error": null,
+   "id": "9de1eb4514e441eba4c9dca67f865b2b",
+   "input": {
+    "documents": [
+     {
+      "id": "city3",
+      "text": "Dunlon is a coastal city with a population of 53,199. It is home to the headquarters of Hallovik Works."
+     },
+     {
+      "id": "city2",
+      "text": "Zortoden is a coastal city with a population of 80,962. It is home to the headquarters of Marmimere Labs."
+     },
+     {
+      "id": "co2",
+      "text": "Marmimere Labs was founded in 1950 by Idris Halloran. Its headquarters are in Zortoden. Its flagship product is the drill."
+     },
+     {
+      "id": "co3",
+      "text": "Hallovik Works was founded in 2014 by Rhea Tolland. Its headquarters are in Dunlon. Its flagship product is the loom."
+     },
+     {
+      "id": "co1",
+      "text": "Marnan Corp was founded in 2011 by Elsa Marsh. Its headquarters are in Orsakaden. Its flagship product is the drill."
+     },
+     {
+      "id": "city1",
+      "text": "Orsakaden is a coastal city with a population of 69,889. It is home to the headquarters of Marnan Corp."
+     }
+    ],
+    "prompt": "Who founded Hallovik Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2615,
+   "error": null,
+   "id": "c36d4d9380e2434097d55aea9ae4f93c",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city3] Dunlon is a coastal city with a population of 53,199. It is home to the headquarters of Hallovik Works.\n[city2] Zortoden is a coastal city with a population of 80,962. It is home to the headquarters of Marmimere Labs.\n[co2] Marmimere Labs was founded in 1950 by Idris Halloran. Its headquarters are in Zortoden. Its flagship product is the drill.\n[co3] Hallovik Works was founded in 2014 by Rhea Tolland. Its headquarters are in Dunlon. Its flagship product is the loom.\n[co1] Marnan Corp was founded in 2011 by Elsa Marsh. Its headquarters are in Orsakaden. Its flagship product is the drill.\n[city1] Orsakaden is a coastal city with a population of 69,889. It is home to the headquarters of Marnan Corp.\n\nWho founded Hallovik Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "Rhea Tolland founded Hallovik Works."
+   },
+   "parent": "9de1eb4514e441eba4c9dca67f865b2b",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 279,
+   "tokens_out": 11
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 44,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The information is available. The city where Zorlon Corp is headquartered is Marnax, and its population is 45,429.",
+ "id": "c60d8e9e95a9496581d1218a3bd24778",
+ "input_tokens": 288,
+ "latency_ms": 6881,
+ "model": "ollama/llama3.1",
+ "output_tokens": 29,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.117647
+ },
+ "spans": [
+  {
+   "duration_ms": 6881,
+   "error": null,
+   "id": "c1253d56347641aab8f5baf91f0c7274",
+   "input": {
+    "documents": [
+     {
+      "id": "co2",
+      "text": "Markara Labs was founded in 1994 by Tobin Okafor. Its headquarters are in Duntox. Its flagship product is the compass."
+     },
+     {
+      "id": "city3",
+      "text": "Marnax is a coastal city with a population of 45,429. It is home to the headquarters of Zorlon Corp."
+     },
+     {
+      "id": "city2",
+      "text": "Duntox is a coastal city with a population of 29,554. It is home to the headquarters of Markara Labs."
+     },
+     {
+      "id": "co1",
+      "text": "Prikax Works was founded in 1985 by Joran Okafor. Its headquarters are in Lumkalin. Its flagship product is the compass."
+     },
+     {
+      "id": "co3",
+      "text": "Zorlon Corp was founded in 2001 by Idris Tolland. Its headquarters are in Marnax. Its flagship product is the lantern."
+     },
+     {
+      "id": "city1",
+      "text": "Lumkalin is a coastal city with a population of 66,718. It is home to the headquarters of Prikax Works."
+     }
+    ],
+    "prompt": "What is the population of the city where Zorlon Corp is headquartered?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6881,
+   "error": null,
+   "id": "f4cb66f634ce478f97592869e3ee4977",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[co2] Markara Labs was founded in 1994 by Tobin Okafor. Its headquarters are in Duntox. Its flagship product is the compass.\n[city3] Marnax is a coastal city with a population of 45,429. It is home to the headquarters of Zorlon Corp.\n[city2] Duntox is a coastal city with a population of 29,554. It is home to the headquarters of Markara Labs.\n[co1] Prikax Works was founded in 1985 by Joran Okafor. Its headquarters are in Lumkalin. Its flagship product is the compass.\n[co3] Zorlon Corp was founded in 2001 by Idris Tolland. Its headquarters are in Marnax. Its flagship product is the lantern.\n[city1] Lumkalin is a coastal city with a population of 66,718. It is home to the headquarters of Prikax Works.\n\nWhat is the population of the city where Zorlon Corp is headquartered?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "The information is available. The city where Zorlon Corp is headquartered is Marnax, and its population is 45,429."
+   },
+   "parent": "c1253d56347641aab8f5baf91f0c7274",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 288,
+   "tokens_out": 29
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

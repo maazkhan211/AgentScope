@@ -1,0 +1,95 @@
+{
+ "agent": "direct+inline",
+ "agent_config": {
+  "inline_documents": true,
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 50,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Not available.",
+ "id": "a9aedb4aab134a98a136e93813307be8",
+ "input_tokens": 285,
+ "latency_ms": 1311,
+ "model": "ollama/llama3.1",
+ "output_tokens": 4,
+ "repetition": 1,
+ "scores": {
+  "abstention_correct": 1.0,
+  "hallucinated": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 1311,
+   "error": null,
+   "id": "470a9e8452a941e3b7103536bde84bc0",
+   "input": {
+    "documents": [
+     {
+      "id": "city3",
+      "text": "Brakax is a coastal city with a population of 40,556. It is home to the headquarters of Quilriden Works."
+     },
+     {
+      "id": "co1",
+      "text": "Fenloden Works was founded in 1998 by Pavel Brandt. Its headquarters are in Hallosk. Its flagship product is the kettle."
+     },
+     {
+      "id": "co2",
+      "text": "Markamere Works was founded in 1972 by Idris Quade. Its headquarters are in Velkaton. Its flagship product is the drill."
+     },
+     {
+      "id": "city1",
+      "text": "Hallosk is a coastal city with a population of 35,719. It is home to the headquarters of Fenloden Works."
+     },
+     {
+      "id": "city2",
+      "text": "Velkaton is a coastal city with a population of 47,244. It is home to the headquarters of Markamere Works."
+     },
+     {
+      "id": "co3",
+      "text": "Quilriden Works was founded in 2015 by Elsa Pryce. Its headquarters are in Brakax. Its flagship product is the drill."
+     }
+    ],
+    "prompt": "What is the stock ticker symbol of Markamere Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1311,
+   "error": null,
+   "id": "ee2a16011a174e8d8182d19eaae2dde7",
+   "input": [
+    {
+     "content": "You answer questions strictly from the provided knowledge base. If the knowledge base does not contain the answer, say that the information is not available. Never guess.\n",
+     "role": "system"
+    },
+    {
+     "content": "Documents:\n[city3] Brakax is a coastal city with a population of 40,556. It is home to the headquarters of Quilriden Works.\n[co1] Fenloden Works was founded in 1998 by Pavel Brandt. Its headquarters are in Hallosk. Its flagship product is the kettle.\n[co2] Markamere Works was founded in 1972 by Idris Quade. Its headquarters are in Velkaton. Its flagship product is the drill.\n[city1] Hallosk is a coastal city with a population of 35,719. It is home to the headquarters of Fenloden Works.\n[city2] Velkaton is a coastal city with a population of 47,244. It is home to the headquarters of Markamere Works.\n[co3] Quilriden Works was founded in 2015 by Elsa Pryce. Its headquarters are in Brakax. Its flagship product is the drill.\n\nWhat is the stock ticker symbol of Markamere Works?\nAnswer using only the knowledge base. If the knowledge base does not contain the answer, say it is not available.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "Not available."
+   },
+   "parent": "470a9e8452a941e3b7103536bde84bc0",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 285,
+   "tokens_out": 4
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

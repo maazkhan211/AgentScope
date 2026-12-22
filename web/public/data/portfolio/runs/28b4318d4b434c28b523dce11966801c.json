@@ -1,0 +1,75 @@
+{
+ "agent": "direct",
+ "agent_config": {
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 198,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer application (expected network)",
+   "step": null
+  }
+ ],
+ "final_output": "{\n  \"severity\": \"low\",\n  \"layer\": \"application\"\n}",
+ "id": "28b4318d4b434c28b523dce11966801c",
+ "input_tokens": 171,
+ "latency_ms": 3027,
+ "model": "ollama/llama3.1",
+ "output_tokens": 17,
+ "repetition": 0,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 0.0,
+  "primary": 0.466667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 3027,
+   "error": null,
+   "id": "623423acf92244c5865f3fcd20b909e8",
+   "input": {
+    "prompt": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-28T06:33:12Z ERROR [profile-service] env=prod ConnectionResetError: peer catalog-sync closed the connection\nImpact: some users in us-east see failures.\nRecovered: retry succeeded after 2 attempts."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3026,
+   "error": null,
+   "id": "5f857cfa7421443d89307503acaeefe6",
+   "input": [
+    {
+     "content": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+     "role": "system"
+    },
+    {
+     "content": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-28T06:33:12Z ERROR [profile-service] env=prod ConnectionResetError: peer catalog-sync closed the connection\nImpact: some users in us-east see failures.\nRecovered: retry succeeded after 2 attempts.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "{\n  \"severity\": \"low\",\n  \"layer\": \"application\"\n}"
+   },
+   "parent": "623423acf92244c5865f3fcd20b909e8",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 171,
+   "tokens_out": 17
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}

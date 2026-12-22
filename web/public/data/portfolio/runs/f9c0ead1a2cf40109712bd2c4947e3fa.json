@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 46,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Based on the context, the information about Hallovik Works is available in the source [co3].\n\nAccording to [co3], Hallovik Works was founded in 2014 by Rhea Tolland.\n\nTherefore, the answer is:\n\nRhea Tolland founded Hallovik Works. \n\nSource: [co3]",
+ "id": "f9c0ead1a2cf40109712bd2c4947e3fa",
+ "input_tokens": 0,
+ "latency_ms": 14048,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.111111
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "e0580b4a37a4447cae23061ace62d04e",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1559,
+   "error": null,
+   "id": "f1d2251e2a2342ee80b67e5188079466",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "e0580b4a37a4447cae23061ace62d04e",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 11924,
+   "error": null,
+   "id": "5b7c019623eb4c259d65b07c7b6cd7c5",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     11.92
+    ],
+    "retrieved": [
+     [
+      "co3",
+      "co2",
+      "co1"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "e0580b4a37a4447cae23061ace62d04e",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

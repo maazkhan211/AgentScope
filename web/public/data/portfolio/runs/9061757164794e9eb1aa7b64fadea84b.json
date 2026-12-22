@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 41,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Orsarilin Works was founded by Rhea Marsh in 1955. \n\nSource: [co1]",
+ "id": "9061757164794e9eb1aa7b64fadea84b",
+ "input_tokens": 0,
+ "latency_ms": 10076,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.307692
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "dab4077d4aaa458eae3acb900ea71308",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2585,
+   "error": null,
+   "id": "d358f82db17e4aa182b6257ce531eedc",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "dab4077d4aaa458eae3acb900ea71308",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 4977,
+   "error": null,
+   "id": "c021ea74e3304dd7819288a1c02a80be",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     4.97
+    ],
+    "retrieved": [
+     [
+      "co1",
+      "co2",
+      "co3"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "dab4077d4aaa458eae3acb900ea71308",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

@@ -1,0 +1,87 @@
+{
+ "agent": "agentic-rag",
+ "agent_config": {
+  "adapter": "agentic-rag",
+  "adapter_commit": "cf79366",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 50,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "It is not available. The sources provided do not mention the stock ticker symbol of Markamere Works.",
+ "id": "18cac752c2614bbd8d476e2eb75913ef",
+ "input_tokens": 0,
+ "latency_ms": 9400,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "abstention_correct": 1.0,
+  "hallucinated": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "35eedea62fa34ff387f413a12729fad4",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:agentic-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 1599,
+   "error": null,
+   "id": "78467a10f0d94946b74ecffa7a1cfd08",
+   "input": {
+    "n": 6
+   },
+   "kind": "step",
+   "name": "ingest_documents",
+   "output": null,
+   "parent": "35eedea62fa34ff387f413a12729fad4",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 6726,
+   "error": null,
+   "id": "fb8badf21b6d4e9fba5e8a4c5bb6dc16",
+   "input": null,
+   "kind": "step",
+   "name": "agent.answer",
+   "output": {
+    "llm_seconds": [
+     6.72
+    ],
+    "retrieved": [
+     [
+      "co2",
+      "co3",
+      "city2"
+     ]
+    ],
+    "used_retrieval": true
+   },
+   "parent": "35eedea62fa34ff387f413a12729fad4",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

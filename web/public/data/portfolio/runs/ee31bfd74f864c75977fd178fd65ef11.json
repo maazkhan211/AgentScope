@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 47,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Halkax Labs was founded in 1997 by Idris Tolland. [Source 1]",
+ "id": "ee31bfd74f864c75977fd178fd65ef11",
+ "input_tokens": 0,
+ "latency_ms": 9461,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 0,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.307692
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "38db9d19b36d496d9dea08158202c9ac",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2171,
+   "error": null,
+   "id": "df7eb0b2ee644ca09a7ad8fa4c71c49b",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "38db9d19b36d496d9dea08158202c9ac",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 24,
+   "error": null,
+   "id": "02572b1b40c941128ff080387181c0dc",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.729,
+     "source": "co2"
+    },
+    {
+     "score": 0.645,
+     "source": "co3"
+    },
+    {
+     "score": 0.629,
+     "source": "city2"
+    },
+    {
+     "score": 0.542,
+     "source": "city3"
+    },
+    {
+     "score": 0.538,
+     "source": "co1"
+    },
+    {
+     "score": 0.476,
+     "source": "city1"
+    }
+   ],
+   "parent": "38db9d19b36d496d9dea08158202c9ac",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 7264,
+   "error": null,
+   "id": "b26b67938613475c92fc445413ea8e49",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "38db9d19b36d496d9dea08158202c9ac",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

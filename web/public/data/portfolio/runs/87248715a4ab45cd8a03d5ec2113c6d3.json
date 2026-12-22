@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 49,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "The Marlolin Corp was founded in 1999 by Mira Tolland [Source 1].",
+ "id": "87248715a4ab45cd8a03d5ec2113c6d3",
+ "input_tokens": 0,
+ "latency_ms": 6333,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.166667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "03a2954c542f46edac88c34225350965",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2278,
+   "error": null,
+   "id": "d0611015b8ef426fa8be1ebf6259a8bd",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "03a2954c542f46edac88c34225350965",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 54,
+   "error": null,
+   "id": "ae3710c1baf9497e9478cafcae97efd6",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.731,
+     "source": "co3"
+    },
+    {
+     "score": 0.632,
+     "source": "city3"
+    },
+    {
+     "score": 0.629,
+     "source": "co2"
+    },
+    {
+     "score": 0.611,
+     "source": "co1"
+    },
+    {
+     "score": 0.604,
+     "source": "city1"
+    },
+    {
+     "score": 0.546,
+     "source": "city2"
+    }
+   ],
+   "parent": "03a2954c542f46edac88c34225350965",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 3999,
+   "error": null,
+   "id": "92b4b60ad1544a35b83a3aff56286e31",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "03a2954c542f46edac88c34225350965",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

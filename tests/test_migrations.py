@@ -54,3 +54,24 @@ def test_downgrade_removes_everything(tmp_path: Path) -> None:
             assert remaining == set()
     finally:
         engine.dispose()
+
+
+def test_upgrade_accepts_the_external_strategy(tmp_path: Path) -> None:
+    url = f"sqlite:///{(tmp_path / 'e.db').as_posix()}"
+    command.upgrade(_config(url), "head")
+    engine = create_engine(url, poolclass=NullPool)
+    try:
+        with engine.begin() as conn:
+            conn.execute(
+                text("INSERT INTO agent (id, name, strategy) VALUES ('x', 'x', 'external')")
+            )
+            try:
+                conn.execute(
+                    text("INSERT INTO agent (id, name, strategy) VALUES ('y', 'y', 'bogus')")
+                )
+            except Exception as exc:
+                assert "CHECK" in str(exc).upper()
+            else:  # pragma: no cover
+                raise AssertionError("the strategy constraint must still reject unknown values")
+    finally:
+        engine.dispose()

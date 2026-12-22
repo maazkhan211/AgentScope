@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 from dataclasses import dataclass
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -39,6 +40,26 @@ def git_sha() -> str | None:
         return None
 
 
+def _adapter_registry() -> dict[str, dict[str, Any]]:
+    from agentscope.adapters.external import registry
+
+    return registry()
+
+
+def _models_for(spec: AgentSpec, cfg: BenchmarkConfig) -> list[str]:
+    models = spec.models if spec.models is not None else cfg.models
+    if spec.adapter is not None:
+        fixed = _adapter_registry()[spec.adapter].get("fixed_model")
+        if fixed is not None and models != [fixed]:
+            # An app that hard-codes its model must not be labelled with another one.
+            models = [m for m in models if m == fixed]
+            if not models:
+                raise ValueError(
+                    f"agent {spec.label!r} (adapter {spec.adapter}) only runs on {fixed}"
+                )
+    return models
+
+
 def get_or_create_benchmark(session: Session, cfg: BenchmarkConfig) -> orm.Benchmark:
     """Reuse the benchmark with this name (so a stopped run can resume), else create it."""
     existing = session.scalar(select(orm.Benchmark).where(orm.Benchmark.name == cfg.name))
@@ -72,7 +93,7 @@ def _task_ids(session: Session, cfg: BenchmarkConfig) -> list[str]:
 
 
 def _agent_tools(spec: AgentSpec, recommended: list[str]) -> list[str]:
-    if spec.strategy == "direct":
+    if spec.strategy in ("direct", "external"):
         return []
     tools = recommended if spec.tools == "auto" else list(spec.tools)
     unknown = sorted(set(tools) - set(KNOWN_TOOLS))
@@ -115,6 +136,15 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
             if spec.tasks is not None and tid not in spec.tasks:
                 continue
             user_cfg: dict[str, object] = {"temperature": spec.temperature}
+            if spec.adapter is not None:
+                adapter = _adapter_registry()[spec.adapter]
+                if tid not in adapter["tasks"]:
+                    continue  # this adapter only knows how to take some tasks
+                user_cfg = {
+                    "adapter": spec.adapter,
+                    "adapter_commit": adapter["commit"],
+                    "task": tid,
+                }
             tools = _agent_tools(spec, list(cfg_task.get("recommended_tools", [])))
             if tools:
                 user_cfg["tools"] = tools
@@ -159,7 +189,7 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
                     vid = versions.get((tid, spec.label))
                     if vid is None:
                         continue
-                    for model_id in cfg.models:
+                    for model_id in _models_for(spec, cfg):
                         for pid in conditions:
                             override = None
                             if pid != BASELINE_PERTURBATION_ID:

@@ -1,0 +1,323 @@
+{
+ "agents": [
+  {
+   "adapter": null,
+   "commit": null,
+   "label": "direct+inline",
+   "own_work": false,
+   "repo": null,
+   "strategy": "direct"
+  },
+  {
+   "adapter": null,
+   "commit": null,
+   "label": "react",
+   "own_work": false,
+   "repo": null,
+   "strategy": "react"
+  },
+  {
+   "adapter": null,
+   "commit": null,
+   "label": "direct",
+   "own_work": false,
+   "repo": null,
+   "strategy": "direct"
+  },
+  {
+   "adapter": "agentic-rag",
+   "commit": "cf79366",
+   "label": "agentic-rag",
+   "own_work": true,
+   "repo": "https://github.com/maazkhan211/Agentic-RAG",
+   "strategy": "external"
+  },
+  {
+   "adapter": "multimodal-rag",
+   "commit": "39f3fb3",
+   "label": "multimodal-rag",
+   "own_work": true,
+   "repo": "https://github.com/maazkhan211/Multimodal-RAG",
+   "strategy": "external"
+  },
+  {
+   "adapter": "triagent",
+   "commit": "2da8aef",
+   "label": "triagent",
+   "own_work": true,
+   "repo": "https://github.com/maazkhan211/triagent",
+   "strategy": "external"
+  }
+ ],
+ "benchmark": {
+  "cases_per_task": 10,
+  "complete": true,
+  "name": "portfolio-v1",
+  "repetitions": 2
+ },
+ "methodology_version": "1.0",
+ "notes": [
+  "Agents marked 'own work' are repositories by the maker of AgentScope, run through a small adapter at a pinned commit; their code is not modified.",
+  "Each adapter maps the task input to the app's native input and its output back to the task's answer format. The adapters are in the repository (adapters/).",
+  "Apps that hard-code a model are run on that model; baselines use the same model.",
+  "Steps inside an adapter run are reported by the adapter, not measured by AgentScope.",
+  "Small samples: read the intervals. These are not claims about the apps in general."
+ ],
+ "rows": [
+  {
+   "adapter": "agentic-rag",
+   "agent": "agentic-rag",
+   "completion_rate": 0.9,
+   "consistency": 0.5,
+   "cost_usd_total": 0.0,
+   "failure_details": [
+    {
+     "category": "other",
+     "count": 2,
+     "detail": "the app's LLM call failed or timed out (its 10 s limit) and it returned an extractive fallback instead of a generated an"
+    }
+   ],
+   "failure_severity": 0.06,
+   "failures": {
+    "other": 2
+   },
+   "latency_ms_p50": 10077.0,
+   "latency_ms_p95": 14985.6,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": true,
+   "pass_rate": 0.9,
+   "pass_rate_ci95": [
+    0.75,
+    1.0
+   ],
+   "quality": 0.9,
+   "quality_ci95": [
+    0.75,
+    1.0
+   ],
+   "reliability": 0.824,
+   "repetitions": 2,
+   "score_std": 0.1,
+   "task": "qa-knowledge-base",
+   "tokens_in_mean": 0.0,
+   "tokens_out_mean": 0.0
+  },
+  {
+   "adapter": null,
+   "agent": "direct",
+   "completion_rate": 1.0,
+   "consistency": 1.0,
+   "cost_usd_total": 0.0,
+   "failure_details": [
+    {
+     "category": "wrong_answer",
+     "count": 2,
+     "detail": "severity low (expected medium), layer application (expected network)"
+    },
+    {
+     "category": "wrong_answer",
+     "count": 2,
+     "detail": "severity high (expected low), layer application (expected external-api)"
+    },
+    {
+     "category": "wrong_answer",
+     "count": 2,
+     "detail": "severity low (expected medium), layer network (expected network)"
+    }
+   ],
+   "failure_severity": 0.25,
+   "failures": {
+    "wrong_answer": 10
+   },
+   "latency_ms_p50": 3222.0,
+   "latency_ms_p95": 4646.9,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": false,
+   "pass_rate": 0.5,
+   "pass_rate_ci95": [
+    0.2,
+    0.8
+   ],
+   "quality": 0.793333,
+   "quality_ci95": [
+    0.626667,
+    0.93
+   ],
+   "reliability": 0.871667,
+   "repetitions": 2,
+   "score_std": 0.0,
+   "task": "triage-log",
+   "tokens_in_mean": 172.9,
+   "tokens_out_mean": 17.0
+  },
+  {
+   "adapter": null,
+   "agent": "direct+inline",
+   "completion_rate": 1.0,
+   "consistency": 0.85,
+   "cost_usd_total": 0.0,
+   "failure_details": [],
+   "failure_severity": 0.0,
+   "failures": {},
+   "latency_ms_p50": 4377.5,
+   "latency_ms_p95": 10339.2,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": false,
+   "pass_rate": 1.0,
+   "pass_rate_ci95": [
+    1.0,
+    1.0
+   ],
+   "quality": 1.0,
+   "quality_ci95": [
+    1.0,
+    1.0
+   ],
+   "reliability": 0.97,
+   "repetitions": 2,
+   "score_std": 0.0,
+   "task": "qa-knowledge-base",
+   "tokens_in_mean": 282.6,
+   "tokens_out_mean": 21.1
+  },
+  {
+   "adapter": "multimodal-rag",
+   "agent": "multimodal-rag",
+   "completion_rate": 1.0,
+   "consistency": 0.55,
+   "cost_usd_total": 0.0,
+   "failure_details": [],
+   "failure_severity": 0.0,
+   "failures": {},
+   "latency_ms_p50": 6493.0,
+   "latency_ms_p95": 9534.4,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": true,
+   "pass_rate": 1.0,
+   "pass_rate_ci95": [
+    1.0,
+    1.0
+   ],
+   "quality": 1.0,
+   "quality_ci95": [
+    1.0,
+    1.0
+   ],
+   "reliability": 0.91,
+   "repetitions": 2,
+   "score_std": 0.0,
+   "task": "qa-knowledge-base",
+   "tokens_in_mean": 0.0,
+   "tokens_out_mean": 0.0
+  },
+  {
+   "adapter": null,
+   "agent": "react",
+   "completion_rate": 1.0,
+   "consistency": 1.0,
+   "cost_usd_total": 0.0,
+   "failure_details": [
+    {
+     "category": "refusal",
+     "count": 18,
+     "detail": "declined an answerable question"
+    }
+   ],
+   "failure_severity": 0.36,
+   "failures": {
+    "refusal": 18
+   },
+   "latency_ms_p50": 2024.5,
+   "latency_ms_p95": 2978.9,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": false,
+   "pass_rate": 0.1,
+   "pass_rate_ci95": [
+    0.0,
+    0.3
+   ],
+   "quality": 0.1,
+   "quality_ci95": [
+    0.0,
+    0.3
+   ],
+   "reliability": 0.514,
+   "repetitions": 2,
+   "score_std": 0.0,
+   "task": "qa-knowledge-base",
+   "tokens_in_mean": 226.3,
+   "tokens_out_mean": 9.0
+  },
+  {
+   "adapter": "triagent",
+   "agent": "triagent",
+   "completion_rate": 1.0,
+   "consistency": 0.95,
+   "cost_usd_total": 0.0,
+   "failure_details": [
+    {
+     "category": "wrong_answer",
+     "count": 4,
+     "detail": "severity low (expected medium), layer network (expected network)"
+    },
+    {
+     "category": "wrong_answer",
+     "count": 2,
+     "detail": "severity medium (expected low), layer application (expected application)"
+    },
+    {
+     "category": "wrong_answer",
+     "count": 2,
+     "detail": "severity high (expected medium), layer application (expected cache)"
+    }
+   ],
+   "failure_severity": 0.35,
+   "failures": {
+    "wrong_answer": 14
+   },
+   "latency_ms_p50": 18990.5,
+   "latency_ms_p95": 25197.9,
+   "model": "ollama/llama3.1",
+   "n_cases": 10,
+   "n_runs": 20,
+   "own_work": true,
+   "pass_rate": 0.3,
+   "pass_rate_ci95": [
+    0.0,
+    0.6
+   ],
+   "quality": 0.708333,
+   "quality_ci95": [
+    0.533333,
+    0.853333
+   ],
+   "reliability": 0.809167,
+   "repetitions": 2,
+   "score_std": 0.015,
+   "task": "triage-log",
+   "tokens_in_mean": 0.0,
+   "tokens_out_mean": 0.0
+  }
+ ],
+ "schema_version": 1,
+ "tasks": [
+  {
+   "id": "qa-knowledge-base",
+   "title": "Question answering over a fictional knowledge base"
+  },
+  {
+   "id": "triage-log",
+   "title": "Triage an incident log"
+  }
+ ]
+}

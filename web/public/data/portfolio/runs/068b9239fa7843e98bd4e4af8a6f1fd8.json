@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 46,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "Hallovik Works was founded by Rhea Tolland [Source 1].",
+ "id": "068b9239fa7843e98bd4e4af8a6f1fd8",
+ "input_tokens": 0,
+ "latency_ms": 4299,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.363636
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "58cb147b6d9444d885275811573bd038",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2144,
+   "error": null,
+   "id": "0a182f7f861c46ca8e31dab4b61acc44",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "58cb147b6d9444d885275811573bd038",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 22,
+   "error": null,
+   "id": "07368fb82e884805aa66f63d7b9e7336",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.729,
+     "source": "co3"
+    },
+    {
+     "score": 0.636,
+     "source": "city3"
+    },
+    {
+     "score": 0.628,
+     "source": "co2"
+    },
+    {
+     "score": 0.568,
+     "source": "co1"
+    },
+    {
+     "score": 0.528,
+     "source": "city2"
+    },
+    {
+     "score": 0.483,
+     "source": "city1"
+    }
+   ],
+   "parent": "58cb147b6d9444d885275811573bd038",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2130,
+   "error": null,
+   "id": "d9b61c51b2e2438fa4c82c7072ae869b",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "58cb147b6d9444d885275811573bd038",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

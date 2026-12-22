@@ -1,0 +1,114 @@
+{
+ "agent": "multimodal-rag",
+ "agent_config": {
+  "adapter": "multimodal-rag",
+  "adapter_commit": "39f3fb3",
+  "protocol": "external/1",
+  "task": "qa-knowledge-base"
+ },
+ "case": 48,
+ "cost_usd": 0.0,
+ "failures": [],
+ "final_output": "According to [Source 1], Tolloton Works was founded in 2014 by Idris Pryce.",
+ "id": "109caeee56f545038db73348ff284b1e",
+ "input_tokens": 0,
+ "latency_ms": 6653,
+ "model": "ollama/llama3.1",
+ "output_tokens": 0,
+ "repetition": 1,
+ "scores": {
+  "exact_match": 0.0,
+  "primary": 1.0,
+  "qa_correct": 1.0,
+  "token_f1": 0.266667
+ },
+ "spans": [
+  {
+   "duration_ms": 0,
+   "error": null,
+   "id": "930db818e897416987da84e9b6608bf6",
+   "input": {
+    "task": "qa-knowledge-base"
+   },
+   "kind": "step",
+   "name": "external:multimodal-rag",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 2209,
+   "error": null,
+   "id": "5cc93883d66d463589b4724bb4151708",
+   "input": {
+    "records": 6
+   },
+   "kind": "step",
+   "name": "embed_documents",
+   "output": null,
+   "parent": "930db818e897416987da84e9b6608bf6",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 36,
+   "error": null,
+   "id": "27fea22c5e75464e8808c60f05f55873",
+   "input": null,
+   "kind": "retrieval",
+   "name": "retrieve",
+   "output": [
+    {
+     "score": 0.716,
+     "source": "co2"
+    },
+    {
+     "score": 0.589,
+     "source": "co3"
+    },
+    {
+     "score": 0.581,
+     "source": "city2"
+    },
+    {
+     "score": 0.575,
+     "source": "co1"
+    },
+    {
+     "score": 0.508,
+     "source": "city3"
+    },
+    {
+     "score": 0.484,
+     "source": "city1"
+    }
+   ],
+   "parent": "930db818e897416987da84e9b6608bf6",
+   "seq": 2,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 4405,
+   "error": null,
+   "id": "09ed8c315db24f459a09eb95ec8fd6d1",
+   "input": null,
+   "kind": "llm_call",
+   "name": "generate_answer",
+   "output": null,
+   "parent": "930db818e897416987da84e9b6608bf6",
+   "seq": 3,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  }
+ ],
+ "status": "success",
+ "task": "qa-knowledge-base"
+}

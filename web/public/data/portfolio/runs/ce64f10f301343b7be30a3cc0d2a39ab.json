@@ -1,0 +1,75 @@
+{
+ "agent": "direct",
+ "agent_config": {
+  "protocol": "direct/1",
+  "temperature": 0.0
+ },
+ "case": 203,
+ "cost_usd": 0.0,
+ "failures": [
+  {
+   "category": "wrong_answer",
+   "detail": "severity low (expected medium), layer network (expected network)",
+   "step": null
+  }
+ ],
+ "final_output": "{\n  \"severity\": \"low\",\n  \"layer\": \"network\"\n}",
+ "id": "ce64f10f301343b7be30a3cc0d2a39ab",
+ "input_tokens": 171,
+ "latency_ms": 4701,
+ "model": "ollama/llama3.1",
+ "output_tokens": 17,
+ "repetition": 1,
+ "scores": {
+  "json_valid": 1.0,
+  "layer_match": 1.0,
+  "primary": 0.766667,
+  "severity_exact": 0.0,
+  "severity_score": 0.666667
+ },
+ "spans": [
+  {
+   "duration_ms": 4701,
+   "error": null,
+   "id": "3a03e51786be4386bc4b14e383493246",
+   "input": {
+    "prompt": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-26T13:25:35Z WARN [notify-hub] env=prod ConnectionResetError: peer billing-api closed the connection\nImpact: some users in us-west see failures.\nRecovered: automatic failover took over."
+   },
+   "kind": "step",
+   "name": "answer",
+   "output": null,
+   "parent": null,
+   "seq": 0,
+   "status": "ok",
+   "tokens_in": null,
+   "tokens_out": null
+  },
+  {
+   "duration_ms": 4701,
+   "error": null,
+   "id": "29dadc58671b41b8ab69e9bdf1a5b099",
+   "input": [
+    {
+     "content": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+     "role": "system"
+    },
+    {
+     "content": "Triage the error log below. Reply with ONLY a JSON object with keys \"severity\" (one of low, medium, high, critical) and \"layer\" (the part of the system where the failure starts: one of database, network, application, cache, external-api, infrastructure).\n\nLog:\n2026-03-26T13:25:35Z WARN [notify-hub] env=prod ConnectionResetError: peer billing-api closed the connection\nImpact: some users in us-west see failures.\nRecovered: automatic failover took over.",
+     "role": "user"
+    }
+   ],
+   "kind": "llm_call",
+   "name": "llm_call",
+   "output": {
+    "text": "{\n  \"severity\": \"low\",\n  \"layer\": \"network\"\n}"
+   },
+   "parent": "3a03e51786be4386bc4b14e383493246",
+   "seq": 1,
+   "status": "ok",
+   "tokens_in": 171,
+   "tokens_out": 17
+  }
+ ],
+ "status": "success",
+ "task": "triage-log"
+}
