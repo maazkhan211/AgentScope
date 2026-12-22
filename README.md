@@ -10,6 +10,8 @@ plan and roadmap.
 
 ## The website
 
+**Live:** https://agentscope.maazrehman368.workers.dev
+
 `web/` is a static React site (dark and light themes, keyboard accessible) that reads the exported
 JSON: a leaderboard with confidence intervals, an Arena that replays the same case through every
 agent, a step-by-step run inspector, and the methodology.

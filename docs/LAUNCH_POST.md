@@ -12,7 +12,7 @@ built **AgentScope**: a free, open-source lab that runs the same tasks through d
 designs, repeats every run, and publishes the results with confidence intervals and full
 step-by-step traces.
 
-**Live site:** <https://your-project.pages.dev> · **Code:** <https://github.com/maazkhan211/AgentScope>
+**Live site:** <https://agentscope.maazrehman368.workers.dev> · **Code:** <https://github.com/maazkhan211/AgentScope>
 
 ### What I measured
 
@@ -74,4 +74,4 @@ to test robustness, and more models. If you have an agent you'd like tested, ope
 I ran 4 AI agent designs through 204 repeated tasks on a free local model and published every
 trace. The finding: on a 3B model, tool-using agents scored 18% vs 53% for plain prompting,
 mostly from invalid JSON. Small samples, synthetic data, intervals shown. Free & open source:
-<live url> #AI #LLM #agents
+https://agentscope.maazrehman368.workers.dev #AI #LLM #agents
