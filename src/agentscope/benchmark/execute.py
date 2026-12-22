@@ -126,7 +126,8 @@ async def run_benchmark(
         eta = (sum(durations) / len(durations)) * left / 60
         progress(
             f"[{n}/{len(todo)}] {pj.model_id} {pj.agent_label:<14} {pj.task_id:<22} "
-            f"case{pj.case_index} rep{pj.repetition} -> {rec.status.value:<9} "
+            f"case{pj.case_index} rep{pj.repetition} {pj.perturbation_id:<20} "
+            f"-> {rec.status.value:<9} "
             f"{score:.2f} ({durations[-1]:.1f}s, ~{eta:.0f} min left)"
         )
 

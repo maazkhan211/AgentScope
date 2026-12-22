@@ -1,3 +1,4 @@
+from agentscope.benchmark.break_export import BREAK_FILES, build_break_export
 from agentscope.benchmark.config import AgentSpec, BenchmarkConfig, load_benchmark_config
 from agentscope.benchmark.consistency import agreement, compute_consistency
 from agentscope.benchmark.execute import BenchmarkOutcome, run_benchmark
@@ -7,6 +8,8 @@ from agentscope.benchmark.reliability import DEFAULT_WEIGHTS, reliability_score
 from agentscope.benchmark.stats import bootstrap_ci, percentile
 
 __all__ = [
+    "BREAK_FILES",
+    "build_break_export",
     "DEFAULT_WEIGHTS",
     "AgentSpec",
     "BenchmarkConfig",

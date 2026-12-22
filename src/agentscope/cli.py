@@ -121,6 +121,12 @@ def _build_parser() -> argparse.ArgumentParser:
     bx = sub.add_parser("bench-export", help="write a benchmark's static JSON for the website")
     bx.add_argument("--benchmark", required=True, help="benchmark name or id")
     bx.add_argument("--out", type=Path, default=Path("web/public/data"))
+    bx.add_argument(
+        "--break",
+        dest="break_mode",
+        action="store_true",
+        help="export a Break (perturbation) benchmark's robustness data instead",
+    )
 
     sub.add_parser("bench-status", help="list benchmarks and how many runs each has")
 
@@ -508,7 +514,7 @@ def _cmd_bench_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_bench_export(args: argparse.Namespace) -> int:
-    from agentscope.benchmark import build_export, write_export
+    from agentscope.benchmark import BREAK_FILES, build_break_export, build_export, write_export
 
     engine = make_engine(args.db)
     try:
@@ -519,11 +525,18 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
                 print(f"error: no benchmark {args.benchmark!r}", file=sys.stderr)
                 return 2
             try:
-                files = build_export(session, bench.id)
+                files = (
+                    build_break_export(session, bench.id)
+                    if args.break_mode
+                    else build_export(session, bench.id)
+                )
             except ValueError as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 2
-        n = write_export(files, args.out)
+        if args.break_mode:
+            n = write_export(files, args.out, owned_files=BREAK_FILES, owned_dirs=())
+        else:
+            n = write_export(files, args.out)
         print(f"wrote {n} files to {args.out}")
         return 0
     finally:

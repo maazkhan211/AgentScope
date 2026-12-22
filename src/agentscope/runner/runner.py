@@ -46,6 +46,9 @@ class RunJob:
     repetition: int = 0
     perturbation_id: str = BASELINE_PERTURBATION_ID
     is_public: bool = True
+    # Perturbed input to use instead of the stored case input (Break mode). Scoring still uses
+    # the case's expected answer, which perturbations are designed not to change.
+    input_override: dict[str, Any] | None = None
 
 
 class Runner:
@@ -115,7 +118,9 @@ class Runner:
                     f"agent_version={version is not None} model={model is not None}"
                 )
             agent = build_agent(version.agent.strategy, version.system_prompt, version.config)
-            case_input: dict[str, Any] = dict(case.input)
+            case_input: dict[str, Any] = dict(
+                job.input_override if job.input_override is not None else case.input
+            )
             tool_names: list[str] = list((version.config or {}).get("tools", []))
             cassette_name = case.content_hash[:16]
             prices = (model.price_in_per_mtok, model.price_out_per_mtok)

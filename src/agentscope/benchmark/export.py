@@ -426,13 +426,23 @@ def _dumps(obj: Any, *, compact: bool) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, indent=1) + "\n"
 
 
-def write_export(files: dict[str, Any], out_dir: Path) -> int:
-    """Write ``files`` under ``out_dir``, replacing only what this exporter owns."""
+def write_export(
+    files: dict[str, Any],
+    out_dir: Path,
+    *,
+    owned_files: tuple[str, ...] = _MANAGED_FILES,
+    owned_dirs: tuple[str, ...] = _MANAGED_DIRS,
+) -> int:
+    """Write ``files`` under ``out_dir``, replacing only what this exporter owns.
+
+    The main export and the Break export share one directory, so each removes only its own
+    files and never the other's.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     root = out_dir.resolve()
-    for name in _MANAGED_FILES:
+    for name in owned_files:
         (out_dir / name).unlink(missing_ok=True)
-    for d in _MANAGED_DIRS:
+    for d in owned_dirs:
         shutil.rmtree(out_dir / d, ignore_errors=True)
 
     for rel, payload in files.items():

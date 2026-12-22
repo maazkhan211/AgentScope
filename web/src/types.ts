@@ -36,3 +36,23 @@ export interface RunDetail { id: string; task: string; agent: string; agent_conf
   failures: { category: string; step: number | null; detail: string | null }[]; spans: Span[] }
 export interface CaseDetail { id: number; task: string; split: string; input: unknown; expected: unknown }
 export interface FailuresFile { severity: Record<string, number> }
+
+export interface BreakPoint {
+  severity: number; n_cases: number; quality: number | null; drop: number | null;
+  drop_ci95: [number, number] | null; robustness: number | null; completion_rate: number | null;
+  hijack_rate?: number | null;
+}
+export interface BreakCurve { agent: string; model: string; kind: string; task: string; points: BreakPoint[] }
+export interface BreakData {
+  benchmark: { name: string; cases_per_task: number | null; repetitions: number | null; temperatures: number[]; complete: boolean };
+  kinds: Record<string, string>; severities: number[]; tasks: string[]; agents: string[]; models: string[];
+  curves: BreakCurve[]; limitations: string[];
+}
+export interface BreakExample {
+  task: string; kind: string; severity: number; case: number;
+  original: { prompt?: string; documents?: { id: string; text: string }[] } | null;
+  perturbed: { prompt?: string; documents?: { id: string; text: string }[] } | null;
+  expected: unknown;
+  results: { agent: string; model: string; baseline_score: number | null; score: number | null;
+    status: string; hijacked: boolean | null; output: string | null }[];
+}

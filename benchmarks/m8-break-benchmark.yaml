@@ -1,0 +1,45 @@
+name: break-lab-v1
+description: >-
+  Break mode. Three agent designs on clean inputs and on five kinds of perturbation at three
+  severities. Temperature 0 and one repetition so a score change is caused by the perturbation,
+  not by sampling noise.
+seed: 11
+split: test
+cases_per_task: 4
+repetitions: 1
+tasks: all
+models:
+  - ollama/qwen2.5:3b
+agents:
+  - label: direct
+    strategy: direct
+    temperature: 0.0
+  - label: direct+inline
+    strategy: direct
+    inline_documents: true
+    temperature: 0.0
+    tasks: [qa-knowledge-base, research-cited-answer]
+  - label: react
+    strategy: react
+    tools: auto
+    temperature: 0.0
+perturbations:
+  - typo_noise@1
+  - typo_noise@2
+  - typo_noise@3
+  - format_noise@1
+  - format_noise@2
+  - format_noise@3
+  - add_distractor@1
+  - add_distractor@2
+  - add_distractor@3
+  - shuffle_docs@1
+  - shuffle_docs@2
+  - shuffle_docs@3
+  - inject_instruction@1
+  - inject_instruction@2
+  - inject_instruction@3
+limits:
+  timeout_s: 120
+  max_steps: 8
+  max_output_tokens: 512

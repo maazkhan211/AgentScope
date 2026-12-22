@@ -63,3 +63,21 @@ describe("parity with the exported data", () => {
     }
   });
 });
+
+import { diffWords } from "./diff";
+
+describe("diffWords", () => {
+  it("marks only changed words", () => {
+    const segs = diffWords("the quick fox", "the quikc fox");
+    expect(segs.filter((s) => s.changed).map((s) => s.text)).toEqual(["quikc"]);
+    expect(segs.map((s) => s.text).join("")).toBe("the quikc fox");
+  });
+  it("marks nothing when identical, everything when added", () => {
+    expect(diffWords("a b", "a b").some((s) => s.changed)).toBe(false);
+    expect(diffWords("", "new text").every((s) => s.changed)).toBe(true);
+  });
+  it("always reproduces the new text exactly", () => {
+    const after = "Note:  extra   words\nhere";
+    expect(diffWords("Note: extra words", after).map((s) => s.text).join("")).toBe(after);
+  });
+});

@@ -56,12 +56,25 @@ class BenchmarkConfig(BaseModel):
     models: list[str] = Field(min_length=1)
     agents: list[AgentSpec] = Field(min_length=1)
     limits: LimitsSpec = Field(default_factory=LimitsSpec)
+    # Break mode: ids like 'typo_noise@2'. The unperturbed baseline is always included.
+    perturbations: list[str] = Field(default_factory=list)
 
     @field_validator("name")
     @classmethod
     def _name(cls, v: str) -> str:
         if not _SLUG.match(v):
             raise ValueError("name must be a short slug like 'm4-first-benchmark'")
+        return v
+
+    @field_validator("perturbations")
+    @classmethod
+    def _perturbations(cls, v: list[str]) -> list[str]:
+        from agentscope.perturb import parse_perturbation_id
+
+        for pid in v:
+            parse_perturbation_id(pid)
+        if len(set(v)) != len(v):
+            raise ValueError("duplicate perturbations")
         return v
 
     @field_validator("models")

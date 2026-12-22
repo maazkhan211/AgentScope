@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 
 from agentscope.agents.registry import versioned_config
 from agentscope.benchmark.config import AgentSpec, BenchmarkConfig
+from agentscope.core.enums import BASELINE_PERTURBATION_ID
+from agentscope.perturb import apply_perturbation, parse_perturbation_id
 from agentscope.runner import RunJob
 from agentscope.store import orm
 from agentscope.store.catalog import content_hash, ensure_agent_version, ensure_model
@@ -24,6 +26,7 @@ class PlannedJob:
     model_id: str
     case_index: int  # position of the case within its task's selected cases
     repetition: int
+    perturbation_id: str = BASELINE_PERTURBATION_ID
 
 
 def git_sha() -> str | None:
@@ -81,9 +84,9 @@ def _agent_tools(spec: AgentSpec, recommended: list[str]) -> list[str]:
 def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list[PlannedJob]:
     """Build every (task, case, agent, model, repetition) job.
 
-    Order is repetition-major, then case, task, agent, model. A benchmark that is stopped
-    early therefore still covers every configuration evenly, only at a lower repetition count,
-    instead of finishing some agents completely and never starting others.
+    Order is repetition-major, then case, task, agent, model, perturbation. A benchmark that is
+    stopped early therefore still covers every configuration evenly, only at a lower
+    repetition count, instead of finishing some agents completely and never starting others.
     """
     for model_id in cfg.models:
         ensure_model(session, model_id)
@@ -129,6 +132,22 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
             )
             versions[(tid, spec.label)] = version.id
 
+    for pid in cfg.perturbations:
+        kind, severity = parse_perturbation_id(pid)
+        if session.get(orm.Perturbation, pid) is None:
+            session.add(orm.Perturbation(id=pid, kind=kind, severity=severity))
+    session.flush()
+    conditions = [BASELINE_PERTURBATION_ID, *cfg.perturbations]
+
+    # Perturbed inputs are a pure function of (case, perturbation), so compute them once.
+    perturbed: dict[tuple[int, str], dict[str, object] | None] = {}
+    for case_list in cases.values():
+        for case in case_list:
+            for pid in cfg.perturbations:
+                perturbed[(case.id, pid)] = apply_perturbation(
+                    pid, case.input, case.expected, seed_material=case.content_hash
+                )
+
     planned: list[PlannedJob] = []
     max_cases = max(len(c) for c in cases.values())
     for rep in range(cfg.repetitions):
@@ -141,13 +160,21 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
                     if vid is None:
                         continue
                     for model_id in cfg.models:
-                        job = RunJob(
-                            case_id=cases[tid][ci].id,
-                            agent_version_id=vid,
-                            model_id=model_id,
-                            benchmark_id=benchmark_id,
-                            repetition=rep,
-                            is_public=True,
-                        )
-                        planned.append(PlannedJob(job, tid, spec.label, model_id, ci, rep))
+                        for pid in conditions:
+                            override = None
+                            if pid != BASELINE_PERTURBATION_ID:
+                                override = perturbed[(cases[tid][ci].id, pid)]
+                                if override is None:
+                                    continue  # not applicable to this case: never count as robust
+                            job = RunJob(
+                                case_id=cases[tid][ci].id,
+                                agent_version_id=vid,
+                                model_id=model_id,
+                                benchmark_id=benchmark_id,
+                                repetition=rep,
+                                perturbation_id=pid,
+                                is_public=True,
+                                input_override=override,
+                            )
+                            planned.append(PlannedJob(job, tid, spec.label, model_id, ci, rep, pid))
     return planned

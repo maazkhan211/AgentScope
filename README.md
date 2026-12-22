@@ -5,7 +5,7 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-**Status:** early development (milestones M0 to M5 done, M6 polish in progress: foundations, runner, agents and tools, tasks and scoring, benchmarks, static export, web app). See [SPEC.md](SPEC.md) for the full
+**Status:** early development (milestones M0 to M5, M7 and M8 done, M6 polish in progress: foundations, runner, agents and tools, tasks and scoring, benchmarks, static export, web app). See [SPEC.md](SPEC.md) for the full
 plan and roadmap.
 
 ## The website
@@ -135,6 +135,8 @@ they cannot tell you, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 agentscope bench-run benchmarks/m4-first-benchmark.yaml --dry-run   # show the plan
 agentscope bench-run benchmarks/m4-first-benchmark.yaml --max-minutes 60   # stop cleanly, resume later
 agentscope bench-status
+agentscope bench-run benchmarks/m8-break-benchmark.yaml          # Break mode: perturbed inputs
+agentscope bench-export --benchmark break-lab-v1 --break --out web/public/data
 agentscope bench-export --benchmark first-local-benchmark --out web/public/data
 ```
 
@@ -151,6 +153,7 @@ src/agentscope/
   tracing.py  span tree, token and cost accounting
   tasks/      task specs, seeded dataset generators, loader
   evaluators/ deterministic scorers, failure classifier, canaries, persistence
+  perturb/    deterministic input perturbations for Break mode
   benchmark/  config, planner, resumable executor, consistency, bootstrap CIs, reliability, export
   cli.py      run, compare, show, tasks-load, tasks-list, run-task, eval, selfcheck, bench-run, bench-export, bench-status
 migrations/  Alembic migrations
