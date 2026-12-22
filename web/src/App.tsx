@@ -3,11 +3,13 @@ import { ThemeToggle } from "./components/ThemeToggle";
 import Home from "./pages/Home";
 import LeaderboardPage from "./pages/Leaderboard";
 import RunPage from "./pages/Run";
+import Pareto from "./pages/Pareto";
 import Arena from "./pages/Arena";
 import Methodology from "./pages/Methodology";
 
 const links = [
   ["/leaderboard", "Leaderboard"],
+  ["/frontier", "Frontier"],
   ["/arena", "Arena"],
   ["/methodology", "Methodology"],
 ] as const;
@@ -38,6 +40,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/run/:id" element={<RunPage />} />
+          <Route path="/frontier" element={<Pareto />} />
           <Route path="/arena" element={<Arena />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="*" element={<p className="text-mute">Page not found.</p>} />
