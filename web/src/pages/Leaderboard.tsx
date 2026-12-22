@@ -32,13 +32,13 @@ export default function LeaderboardPage() {
       />
       <div className="mb-4 flex flex-wrap gap-4">
         <label className="text-sm text-mute">Task{" "}
-          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-white" value={task} onChange={(e) => setTask(e.target.value)}>
+          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-fg" value={task} onChange={(e) => setTask(e.target.value)}>
             <option value="overall">Overall (all tasks)</option>
             {tasks.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </label>
         <label className="text-sm text-mute">Sort by{" "}
-          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-white" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-fg" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
             <option value="reliability">Reliability</option>
             <option value="quality">Quality</option>
             <option value="consistency">Consistency</option>

@@ -40,18 +40,18 @@ export default function Arena() {
       <PageTitle title="Arena" sub="The same case, run through every agent. Replay the traces step by step and watch where they diverge." />
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <label className="text-sm text-mute">Case{" "}
-          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-white" value={caseId} onChange={(e) => setParams({ case: e.target.value })}>
+          <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-fg" value={caseId} onChange={(e) => setParams({ case: e.target.value })}>
             {cases.map(([id, t]) => <option key={id} value={id}>{t} · #{id}</option>)}
           </select>
         </label>
         {models.length > 1 && (
           <label className="text-sm text-mute">Model{" "}
-            <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-white" value={model || models[0]} onChange={(e) => setModel(e.target.value)}>
+            <select className="ml-1 rounded-md border border-line bg-panel px-2 py-1 text-fg" value={model || models[0]} onChange={(e) => setModel(e.target.value)}>
               {models.map((m) => <option key={m}>{m}</option>)}
             </select>
           </label>
         )}
-        <button className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-black" onClick={() => { if (step >= maxSteps) setStep(0); setPlaying((p) => !p); }}>
+        <button className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-accent-fg" onClick={() => { if (step >= maxSteps) setStep(0); setPlaying((p) => !p); }}>
           {playing ? "Pause" : "Play"}
         </button>
         <label className="flex items-center gap-2 text-sm text-mute">Step
@@ -89,7 +89,7 @@ function Lane({ row, step, onSteps }: { row: RunIndexRow; step: number; onSteps:
       <ol className="space-y-1.5 text-xs">
         {events.slice(0, step).map((s) => (
           <li key={s.id} className="rounded border border-line px-2 py-1">
-            <span className={s.kind === "tool_call" ? "text-accent" : "text-sky-300"}>{s.kind === "tool_call" ? "tool" : "model"}</span>{" "}
+            <span className={s.kind === "tool_call" ? "text-accent" : "text-info"}>{s.kind === "tool_call" ? "tool" : "model"}</span>{" "}
             <span className="text-mute">{s.name} · {ms(s.duration_ms)}</span>
             <div className="mt-1 line-clamp-3 break-words font-mono text-mute">{pretty(s.output).slice(0, 220)}</div>
           </li>
@@ -99,7 +99,7 @@ function Lane({ row, step, onSteps }: { row: RunIndexRow; step: number; onSteps:
         <div className="mt-auto border-t border-line pt-2 text-sm">
           <div className="line-clamp-4 break-words font-mono text-xs">{run.final_output ?? "(no answer)"}</div>
           <div className="mt-1 flex items-center justify-between text-xs text-mute">
-            <span>score <b className="text-white">{num(run.scores.primary)}</b></span>
+            <span>score <b className="text-fg">{num(run.scores.primary)}</b></span>
             <Link className="text-accent underline" to={`/run/${run.id}`}>inspect</Link>
           </div>
         </div>

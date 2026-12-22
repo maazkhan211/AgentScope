@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import { ThemeToggle } from "./components/ThemeToggle";
 import Home from "./pages/Home";
 import LeaderboardPage from "./pages/Leaderboard";
 import RunPage from "./pages/Run";
@@ -14,21 +15,22 @@ const links = [
 export default function App() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-1 focus:text-black">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-1 focus:text-accent-fg">
         Skip to content
       </a>
       <nav className="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur" aria-label="Main">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
           <NavLink to="/" className="flex items-center gap-2 font-semibold">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-3 w-3 rounded-full border-2 border-black" /></span>
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-3 w-3 rounded-full border-2 border-accent-fg" /></span>
             AgentScope
           </NavLink>
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `text-sm ${isActive ? "text-white" : "text-mute hover:text-white"}`}>
+            <NavLink key={to} to={to} className={({ isActive }) => `text-sm ${isActive ? "text-fg" : "text-mute hover:text-fg"}`}>
               {label}
             </NavLink>
           ))}
-          <a className="ml-auto text-sm text-mute hover:text-white" href="https://github.com/maazkhan211/AgentScope">GitHub</a>
+          <a className="ml-auto text-sm text-mute hover:text-fg" href="https://github.com/maazkhan211/AgentScope">GitHub</a>
+          <ThemeToggle />
         </div>
       </nav>
       <main id="main" className="mx-auto max-w-6xl px-5 py-10">

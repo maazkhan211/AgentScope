@@ -20,7 +20,7 @@ export default function Home() {
           about its uncertainty.
         </p>
         <div className="mt-8 flex gap-3">
-          <Link to="/leaderboard" className="rounded-lg bg-accent px-5 py-2.5 font-medium text-black">See the leaderboard</Link>
+          <Link to="/leaderboard" className="rounded-lg bg-accent px-5 py-2.5 font-medium text-accent-fg">See the leaderboard</Link>
           <Link to="/arena" className="rounded-lg border border-line px-5 py-2.5">Watch agents race</Link>
         </div>
       </section>

@@ -5,8 +5,19 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-**Status:** early development (milestones M0 to M4 done: foundations, runner, agents and tools, tasks and scoring, benchmarks and static export). See [SPEC.md](SPEC.md) for the full
+**Status:** early development (milestones M0 to M5 done, M6 polish in progress: foundations, runner, agents and tools, tasks and scoring, benchmarks, static export, web app). See [SPEC.md](SPEC.md) for the full
 plan and roadmap.
+
+## The website
+
+`web/` is a static React site (dark and light themes, keyboard accessible) that reads the exported
+JSON: a leaderboard with confidence intervals, an Arena that replays the same case through every
+agent, a step-by-step run inspector, and the methodology.
+
+```bash
+cd web && npm ci && npm run dev      # http://localhost:5173
+npm run build                         # static output in web/dist, deployable anywhere
+```
 
 ## Why it is free
 

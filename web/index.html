@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AgentScope: a free, open lab that tests AI agents for reliability, with full traces." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
-    <title>AgentScope</title>
+    <meta name="theme-color" content="#0b0f14" />
+    <meta property="og:title" content="AgentScope: which AI agent is actually reliable?" />
+    <meta property="og:description" content="A free, open lab that runs AI agents through repeated tasks and shows accuracy, consistency, failures and full traces." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem("agentscope-theme");
+        if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>AgentScope: test AI agents for reliability</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>AgentScope is an interactive site and needs JavaScript. The raw results are in /data/leaderboard.json.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

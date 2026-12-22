@@ -2,7 +2,7 @@ import type { Span } from "../types";
 import { ms, pretty } from "../format";
 
 const KIND: Record<string, string> = {
-  llm_call: "text-sky-300", tool_call: "text-accent", step: "text-mute", retrieval: "text-violet-300", evaluation: "text-warn",
+  llm_call: "text-info", tool_call: "text-accent", step: "text-mute", retrieval: "text-violet", evaluation: "text-warn",
 };
 
 /** Renders spans as text only (React escapes everything), so model output can never inject markup. */

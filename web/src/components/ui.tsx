@@ -29,7 +29,7 @@ export function ScoreBar({ value, ci }: { value: number | null; ci: [number, num
         <div className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${value * 100}%` }} />
         {ci && (
           <div
-            className="absolute top-1/2 h-4 -translate-y-1/2 rounded-sm border-x-2 border-white/80 bg-white/20"
+            className="absolute top-1/2 h-4 -translate-y-1/2 rounded-sm border-x-2 border-fg/80 bg-fg/20"
             style={{ left: `${ci[0] * 100}%`, width: `${Math.max((ci[1] - ci[0]) * 100, 0.5)}%` }}
           />
         )}
