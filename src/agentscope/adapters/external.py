@@ -74,9 +74,15 @@ def clear_adhoc() -> None:
 
 
 def _bundled_registry() -> dict[str, dict[str, Any]]:
-    data: dict[str, dict[str, Any]] = json.loads(
-        (ROOT / "adapters" / "registry.json").read_text(encoding="utf-8")
-    )
+    """The portfolio adapters shipped in the repository checkout.
+
+    A pip-installed copy has no checkout beside it, so there are none: only adapters registered
+    at run time (``ci-run``) exist then.
+    """
+    path = ROOT / "adapters" / "registry.json"
+    if not path.is_file():
+        return {}
+    data: dict[str, dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
     return data
 
 

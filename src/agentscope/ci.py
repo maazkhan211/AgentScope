@@ -306,7 +306,7 @@ def render_markdown(report: dict[str, Any], verdict: dict[str, Any]) -> str:
     if verdict["baseline"] is not None:
         d = verdict["drop"]
         lines.append(
-            f"Baseline {verdict['baseline']:.1%}; change {-d:+.1%} "
+            f"Baseline {verdict['baseline']:.1%}; change {-d + 0.0:+.1%} "
             f"(fails if it falls by more than {verdict['max_drop']:.1%})."
         )
         if verdict["within_noise"] and d > 0:
@@ -319,7 +319,7 @@ def render_markdown(report: dict[str, Any], verdict: dict[str, Any]) -> str:
     lines += ["", "| Task | Quality | Change vs baseline |", "|---|---|---|"]
     for t, v in report["tasks"].items():
         d = verdict["task_drops"].get(t)
-        lines.append(f"| {t} | {v['quality']:.1%} | {'n/a' if d is None else f'{-d:+.1%}'} |")
+        lines.append(f"| {t} | {v['quality']:.1%} | {'n/a' if d is None else f'{-d + 0.0:+.1%}'} |")
     if o["failures"]:
         fails = ", ".join(f"{k.replace('_', ' ')} {n}" for k, n in o["failures"].items())
         lines += ["", f"Failures: {fails}."]

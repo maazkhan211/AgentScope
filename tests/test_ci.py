@@ -206,3 +206,24 @@ def test_bundled_names_cannot_be_shadowed() -> None:
     spec = external.AdapterSpec("triagent", ["x"], Path("."), ["t"], None, "c")
     with pytest.raises(ValueError, match="bundled adapter"):
         external.register_adhoc(spec)
+
+
+def test_works_when_installed_without_the_repository_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """pip install puts the package in site-packages, with no adapters/registry.json beside it.
+    The CI job caught this once; keep it caught locally too."""
+    monkeypatch.setattr(external, "ROOT", tmp_path / "site-packages-no-checkout")
+    assert external.registry() == {}
+    res = run_ci(settings(tmp_path, update_baseline=True), **quiet())
+    assert res.exit_code == 0
+    with pytest.raises(ValueError, match="unknown adapter"):
+        external.resolve_adapter("triagent")
+
+
+def test_no_change_prints_as_zero_not_negative_zero() -> None:
+    report = fake_report(0.9)
+    md = render_markdown(
+        report, compare(report, baseline_of(report), max_drop=0.05, min_score=None)
+    )
+    assert "-0.0%" not in md and "+0.0%" in md
