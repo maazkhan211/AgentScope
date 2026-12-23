@@ -1,0 +1,22 @@
+{
+  "agent": "example-agent",
+  "methodology_version": "1.0",
+  "overall": {
+    "quality": 1.0
+  },
+  "report_version": 1,
+  "settings": {
+    "cases_fingerprint": "f3c537ab9006ab7e",
+    "cases_per_task": 10,
+    "repetitions": 1,
+    "seed": 21,
+    "tasks": [
+      "extract-invoice"
+    ]
+  },
+  "tasks": {
+    "extract-invoice": {
+      "quality": 1.0
+    }
+  }
+}

@@ -86,3 +86,8 @@ export interface FailureExplorerData {
   severity: Record<string, number>;
   records: FailureRecord[];
 }
+
+export interface BadgeIndex {
+  metrics: Record<string, string>;
+  badges: { agent: string; model: string; metric: string; value: number; file: string }[];
+}

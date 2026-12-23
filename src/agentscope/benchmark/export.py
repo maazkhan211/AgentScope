@@ -22,6 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from agentscope import __version__
+from agentscope.badges import build_badge_files
 from agentscope.benchmark.reliability import (
     DEFAULT_WEIGHTS,
     FAILURE_SEVERITY,
@@ -51,7 +52,7 @@ _MANAGED_FILES = (
     "leaderboard.json",
     "failures.json",
 )
-_MANAGED_DIRS = ("runs", "cases")
+_MANAGED_DIRS = ("runs", "cases", "badges")
 
 
 def _r(x: float | None, digits: int = 6) -> float | None:
@@ -359,6 +360,7 @@ def build_export(session: Session, benchmark_id: int) -> dict[str, Any]:
         "by_task": by_task,
         "overall": overall,
     }
+    files.update(build_badge_files(overall))
     files["tasks.json"] = [
         {
             "id": t.id,
@@ -457,5 +459,6 @@ def write_export(
             raise ValueError(f"refusing to write outside the export directory: {rel}")
         target.parent.mkdir(parents=True, exist_ok=True)
         compact = rel.startswith(("runs/", "cases/"))
-        target.write_text(_dumps(payload, compact=compact), encoding="utf-8", newline="\n")
+        text = payload if isinstance(payload, str) else _dumps(payload, compact=compact)
+        target.write_text(text, encoding="utf-8", newline="\n")
     return len(files)

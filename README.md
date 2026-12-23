@@ -137,6 +137,12 @@ agentscope bench-export --benchmark portfolio-v1 --portfolio
 
 See the "Portfolio agents" section of `docs/METHODOLOGY.md` for the fairness rules.
 
+## Test your own agent in CI
+
+`agentscope ci-run` and the GitHub Action in `action/` run your agent on fixed test cases and fail
+the build if its quality drops below a committed baseline. See [docs/CI.md](docs/CI.md). Badges for
+benchmarked agents are generated at export time and listed on the site's Badges page.
+
 ## Failure dataset
 
 `dataset/failures.jsonl` holds 627 labelled agent failures (CC BY 4.0), with a dataset card in

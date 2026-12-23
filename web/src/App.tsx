@@ -5,6 +5,7 @@ import LeaderboardPage from "./pages/Leaderboard";
 import RunPage from "./pages/Run";
 import Pareto from "./pages/Pareto";
 import BreakLab from "./pages/BreakLab";
+import Badges from "./pages/Badges";
 import Failures from "./pages/Failures";
 import Portfolio from "./pages/Portfolio";
 import Arena from "./pages/Arena";
@@ -16,6 +17,7 @@ const links = [
   ["/break", "Break Lab"],
   ["/portfolio", "Portfolio"],
   ["/failures", "Failures"],
+  ["/badges", "Badges"],
   ["/arena", "Arena"],
   ["/methodology", "Methodology"],
 ] as const;
@@ -50,6 +52,7 @@ export default function App() {
           <Route path="/break" element={<BreakLab />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/failures" element={<Failures />} />
+          <Route path="/badges" element={<Badges />} />
           <Route path="/arena" element={<Arena />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="*" element={<p className="text-mute">Page not found.</p>} />

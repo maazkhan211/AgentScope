@@ -134,6 +134,35 @@ def _build_parser() -> argparse.ArgumentParser:
     fx.add_argument("--dataset-dir", type=Path, default=Path("dataset"))
     fx.add_argument("--out", type=Path, default=Path("web/public/data"))
 
+    ci = sub.add_parser(
+        "ci-run",
+        help="run YOUR agent on fixed cases and fail if its quality dropped (for CI)",
+    )
+    ci.add_argument("--agent-cmd", required=True, help="command that starts your agent worker")
+    ci.add_argument("--label", default="my-agent")
+    ci.add_argument("--cwd", type=Path, default=Path("."), help="directory to run the agent in")
+    ci.add_argument("--tasks", required=True, help="comma-separated task ids")
+    ci.add_argument("--tasks-dir", type=Path, default=Path("tasks"))
+    ci.add_argument("--cases", type=int, default=5, help="cases per task (1-50)")
+    ci.add_argument("--repetitions", type=int, default=1)
+    ci.add_argument("--model", default="external/agent", help="name passed to your agent")
+    ci.add_argument("--seed", type=int, default=21)
+    ci.add_argument("--timeout", type=float, default=60.0, help="seconds per case")
+    ci.add_argument("--baseline", type=Path, help="baseline JSON to compare with")
+    ci.add_argument("--max-drop", type=float, default=0.05, help="allowed fall in quality (0-1)")
+    ci.add_argument("--min-score", type=float, help="fail below this quality (0-1)")
+    ci.add_argument("--update-baseline", action="store_true", help="write the baseline and pass")
+    ci.add_argument("--require-baseline", action="store_true", help="fail if there is no baseline")
+    ci.add_argument(
+        "--pass-env",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="forward this environment variable to your agent (repeatable; none by default)",
+    )
+    ci.add_argument("--json-out", type=Path)
+    ci.add_argument("--badge-out", type=Path, help="write an SVG badge of the quality score")
+
     bx = sub.add_parser("bench-export", help="write a benchmark's static JSON for the website")
     bx.add_argument("--benchmark", required=True, help="benchmark name or id")
     bx.add_argument("--out", type=Path, default=Path("web/public/data"))
@@ -630,6 +659,39 @@ def _cmd_failures_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ci_run(args: argparse.Namespace) -> int:
+    from agentscope.ci import CiError, CiSettings, run_ci
+
+    settings = CiSettings(
+        command=args.agent_cmd,
+        label=args.label,
+        cwd=args.cwd,
+        tasks=[t.strip() for t in args.tasks.split(",") if t.strip()],
+        tasks_dir=args.tasks_dir,
+        cases=args.cases,
+        repetitions=args.repetitions,
+        model=args.model,
+        seed=args.seed,
+        timeout_s=args.timeout,
+        baseline=args.baseline,
+        max_drop=args.max_drop,
+        min_score=args.min_score,
+        update_baseline=args.update_baseline,
+        require_baseline=args.require_baseline,
+        pass_env=args.pass_env,
+    )
+    try:
+        result = run_ci(settings, json_out=args.json_out, badge_out=args.badge_out)
+    except CiError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print()
+    print(result.markdown)
+    if note := result.verdict.get("note"):
+        print(note)
+    return result.exit_code
+
+
 def _cmd_bench_status(args: argparse.Namespace) -> int:
     engine = make_engine(args.db)
     try:
@@ -680,6 +742,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "bench-run": _cmd_bench_run,
         "bench-export": _cmd_bench_export,
         "failures-export": _cmd_failures_export,
+        "ci-run": _cmd_ci_run,
         "bench-status": _cmd_bench_status,
     }
     return handlers[args.command](args)

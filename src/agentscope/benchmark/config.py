@@ -36,10 +36,9 @@ class AgentSpec(BaseModel):
                 "'adapter' is required for, and only allowed with, strategy 'external'"
             )
         if self.adapter is not None:
-            import json
+            from agentscope.adapters.external import registry
 
-            reg = Path(__file__).resolve().parents[3] / "adapters" / "registry.json"
-            known = json.loads(reg.read_text(encoding="utf-8"))
+            known = registry()
             if self.adapter not in known:
                 raise ValueError(f"unknown adapter {self.adapter!r}; known: {sorted(known)}")
         return self

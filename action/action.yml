@@ -1,0 +1,136 @@
+name: AgentScope check
+description: >-
+  Run your AI agent on fixed, seeded test cases and fail the build if its quality drops.
+  Uses local scoring only: no API keys and no network access are needed by the check itself.
+author: maazkhan211
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  agent-cmd:
+    description: Command that starts your agent as an AgentScope worker, for example "python agent.py".
+    required: true
+  tasks:
+    description: Comma-separated task ids, for example "extract-invoice,qa-knowledge-base".
+    required: true
+  working-directory:
+    description: Directory (relative to the workspace) to run your agent in.
+    default: "."
+  label:
+    description: Short name for your agent, used in reports and badges.
+    default: my-agent
+  cases:
+    description: Cases per task (1-50). More cases make the check less noisy.
+    default: "5"
+  repetitions:
+    description: Repetitions of each case (1-10). Useful if your agent is random.
+    default: "1"
+  model:
+    description: Model name passed to your agent, as "<provider>/<name>".
+    default: external/agent
+  seed:
+    description: Seed for the generated cases. Keep it fixed so runs are comparable.
+    default: "21"
+  timeout:
+    description: Seconds allowed per case.
+    default: "60"
+  baseline:
+    description: Path to the baseline JSON (relative to the workspace). Commit this file.
+    default: ""
+  max-drop:
+    description: The check fails if quality falls by more than this (0 to 1).
+    default: "0.05"
+  min-score:
+    description: Also fail if quality is below this (0 to 1). Empty to skip.
+    default: ""
+  update-baseline:
+    description: Write the baseline file instead of comparing (then commit it).
+    default: "false"
+  require-baseline:
+    description: Fail if the baseline file does not exist.
+    default: "false"
+  pass-env:
+    description: >-
+      Comma-separated names of environment variables to hand to your agent, for example an API
+      key. Nothing is passed by default. Only do this on trusted events, never for fork pull requests.
+    default: ""
+  badge-path:
+    description: If set, write an SVG badge of the quality score to this path.
+    default: ""
+  tasks-dir:
+    description: Directory of task YAML files. Default is the task pack bundled with AgentScope.
+    default: ""
+  python-version:
+    description: Python version to run AgentScope with (3.11 or newer).
+    default: "3.12"
+
+outputs:
+  score:
+    description: Overall quality, 0 to 1.
+    value: ${{ steps.check.outputs.score }}
+  baseline:
+    description: The baseline's quality, if one was used.
+    value: ${{ steps.check.outputs.baseline }}
+  drop:
+    description: Baseline minus score (positive means it got worse).
+    value: ${{ steps.check.outputs.drop }}
+  passed:
+    description: '"true" or "false".'
+    value: ${{ steps.check.outputs.passed }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install AgentScope
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install --quiet "$ACTION_PATH/.."
+
+    - name: Run the check
+      id: check
+      shell: bash
+      # Inputs go through the environment, never into the script text, so a crafted input
+      # cannot inject shell commands.
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        IN_AGENT_CMD: ${{ inputs.agent-cmd }}
+        IN_TASKS: ${{ inputs.tasks }}
+        IN_CWD: ${{ inputs.working-directory }}
+        IN_LABEL: ${{ inputs.label }}
+        IN_CASES: ${{ inputs.cases }}
+        IN_REPS: ${{ inputs.repetitions }}
+        IN_MODEL: ${{ inputs.model }}
+        IN_SEED: ${{ inputs.seed }}
+        IN_TIMEOUT: ${{ inputs.timeout }}
+        IN_BASELINE: ${{ inputs.baseline }}
+        IN_MAX_DROP: ${{ inputs.max-drop }}
+        IN_MIN_SCORE: ${{ inputs.min-score }}
+        IN_UPDATE: ${{ inputs.update-baseline }}
+        IN_REQUIRE: ${{ inputs.require-baseline }}
+        IN_PASS_ENV: ${{ inputs.pass-env }}
+        IN_BADGE: ${{ inputs.badge-path }}
+        IN_TASKS_DIR: ${{ inputs.tasks-dir }}
+      run: |
+        set -euo pipefail
+        args=(ci-run --agent-cmd "$IN_AGENT_CMD" --tasks "$IN_TASKS" --cwd "$IN_CWD"
+              --label "$IN_LABEL" --cases "$IN_CASES" --repetitions "$IN_REPS"
+              --model "$IN_MODEL" --seed "$IN_SEED" --timeout "$IN_TIMEOUT"
+              --max-drop "$IN_MAX_DROP"
+              --tasks-dir "${IN_TASKS_DIR:-$ACTION_PATH/../tasks}")
+        [ -n "$IN_BASELINE" ]  && args+=(--baseline "$IN_BASELINE")
+        [ -n "$IN_MIN_SCORE" ] && args+=(--min-score "$IN_MIN_SCORE")
+        [ -n "$IN_BADGE" ]     && args+=(--badge-out "$IN_BADGE")
+        [ "$IN_UPDATE" = "true" ]  && args+=(--update-baseline)
+        [ "$IN_REQUIRE" = "true" ] && args+=(--require-baseline)
+        IFS=',' read -ra names <<< "$IN_PASS_ENV"
+        for n in "${names[@]:-}"; do
+          n="${n// /}"
+          [ -n "$n" ] && args+=(--pass-env "$n")
+        done
+        agentscope "${args[@]}"

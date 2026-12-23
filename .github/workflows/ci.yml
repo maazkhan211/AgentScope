@@ -88,3 +88,40 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  action:
+    name: AgentScope Action works on a sample agent
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A healthy agent passes
+        id: good
+        uses: ./action
+        with:
+          agent-cmd: python agent.py
+          working-directory: examples/ci-agent
+          label: example-agent
+          tasks: extract-invoice
+          cases: "10"
+          baseline: examples/ci-agent/agentscope-baseline.json
+          require-baseline: "true"
+      - name: A degraded agent must fail the check
+        id: bad
+        continue-on-error: true
+        uses: ./action
+        with:
+          agent-cmd: python agent.py --degrade
+          working-directory: examples/ci-agent
+          label: example-agent
+          tasks: extract-invoice
+          cases: "10"
+          baseline: examples/ci-agent/agentscope-baseline.json
+      - name: Both outcomes are as expected
+        env:
+          GOOD_PASSED: ${{ steps.good.outputs.passed }}
+          BAD_OUTCOME: ${{ steps.bad.outcome }}
+          BAD_PASSED: ${{ steps.bad.outputs.passed }}
+        run: |
+          test "$GOOD_PASSED" = "true"
+          test "$BAD_OUTCOME" = "failure"
+          test "$BAD_PASSED" = "false"

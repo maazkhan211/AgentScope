@@ -53,12 +53,42 @@ class AdapterSpec:
     tasks: list[str]
     fixed_model: str | None  # the app hard-codes its model; anything else would be mislabelled
     commit: str
+    # Names of environment variables to forward to the worker. Empty for the bundled adapters
+    # (they get no secrets); set explicitly by `agentscope ci-run --pass-env`.
+    env_pass: tuple[str, ...] = ()
 
 
-def registry() -> dict[str, dict[str, Any]]:
+# Adapters registered at run time (the CI command), consulted before the bundled registry.
+_ADHOC: dict[str, AdapterSpec] = {}
+
+
+def register_adhoc(spec: AdapterSpec) -> None:
+    """Make ``spec`` usable by name in a benchmark config for the rest of this process."""
+    if spec.name in _bundled_registry():
+        raise ValueError(f"{spec.name!r} is the name of a bundled adapter; pick another name")
+    _ADHOC[spec.name] = spec
+
+
+def clear_adhoc() -> None:
+    _ADHOC.clear()
+
+
+def _bundled_registry() -> dict[str, dict[str, Any]]:
     data: dict[str, dict[str, Any]] = json.loads(
         (ROOT / "adapters" / "registry.json").read_text(encoding="utf-8")
     )
+    return data
+
+
+def registry() -> dict[str, dict[str, Any]]:
+    """Bundled adapters plus any registered at run time, in the registry.json entry shape."""
+    data = _bundled_registry()
+    for name, spec in _ADHOC.items():
+        data[name] = {
+            "tasks": list(spec.tasks),
+            "fixed_model": spec.fixed_model,
+            "commit": spec.commit,
+        }
     return data
 
 
@@ -68,6 +98,8 @@ def venv_python(name: str) -> Path:
 
 
 def resolve_adapter(name: str) -> AdapterSpec:
+    if name in _ADHOC:
+        return _ADHOC[name]
     try:
         spec = registry()[name]
     except KeyError:
@@ -119,7 +151,12 @@ class _Worker:
         self.proc = await asyncio.create_subprocess_exec(
             *self.spec.command,
             cwd=str(self.spec.cwd),
-            env=_safe_env({"AGENTSCOPE_MODEL": self.model}),
+            env=_safe_env(
+                {
+                    "AGENTSCOPE_MODEL": self.model,
+                    **{k: os.environ[k] for k in self.spec.env_pass if k in os.environ},
+                }
+            ),
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=self._log,
