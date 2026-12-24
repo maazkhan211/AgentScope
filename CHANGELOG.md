@@ -4,6 +4,12 @@ All notable changes to AgentScope. Versions follow [Semantic Versioning](https:/
 while the major version is 0, minor releases may change things that are not yet documented as
 stable. Benchmark results are versioned separately (the methodology version is in every export).
 
+## [Unreleased]
+
+### Added
+- `agentscope changelog`: diff two leaderboard exports (rank changes, regressions flagged only when
+  intervals do not overlap, new and removed agents) and a Changelog page on the site.
+
 ## [0.1.0] - 2026-12-24
 
 First public version.

@@ -91,3 +91,21 @@ export interface BadgeIndex {
   metrics: Record<string, string>;
   badges: { agent: string; model: string; metric: string; value: number; file: string }[];
 }
+
+export interface ChangelogChange {
+  agent: string; model: string; task?: string;
+  status: "new" | "removed" | "regression" | "improvement" | "within_noise" | "unchanged";
+  rank_old?: number | null; rank_new?: number | null; rank_delta?: number;
+  quality_old?: number | null; quality_new?: number | null; quality_delta?: number | null;
+  quality_ci95_old?: [number, number] | null; quality_ci95_new?: [number, number] | null;
+  reliability_old?: number | null; reliability_new?: number | null;
+  comparable?: boolean;
+}
+export interface ChangelogEntry {
+  id: string; kind: "baseline" | "diff";
+  from: { benchmark: string | null; as_of: string | null } | null;
+  to: { benchmark: string | null; as_of: string | null };
+  summary: { agents_added: number; agents_removed: number; rank_changes: number; regressions: number; improvements: number; within_noise: number };
+  agents: ChangelogChange[]; tasks: ChangelogChange[]; caveats: string[];
+}
+export interface ChangelogData { schema_version: number; entries: ChangelogEntry[] }

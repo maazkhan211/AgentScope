@@ -161,6 +161,24 @@ filed under `other`.
 a record containing a local file path or an e-mail address, because output from a wrapped app
 could leak one.
 
+## Changelog between runs
+
+`agentscope changelog` compares two exports of the leaderboard and appends an entry to
+`web/public/data/changelog.json`, shown on the site's Changelog page. Give it the earlier export as
+a directory (`--old-dir`) or a git revision (`--old-rev HEAD`); with neither, it records a baseline.
+
+- **Ranks** are by Reliability Score among agents that covered every task. Partial-coverage agents are
+  not ranked.
+- **Regression / improvement:** only when the two 95% quality intervals do not overlap. If they
+  overlap the change is reported as "within noise", however large the point estimate moved. A row with
+  no interval falls back to a 5 point threshold.
+- **Settings:** if cases per task, repetitions, seed, split or methodology version differ between the
+  runs, the entry carries a caveat that the comparison is only indicative.
+- **Safety:** it refuses to compare a run with itself, never overwrites a history file it cannot
+  parse, and re-running the same comparison replaces its entry rather than duplicating it.
+- **Not automatic:** benchmarks run by hand on a local machine, so entries appear when a new run is
+  exported. There is no scheduled run: hosted models would need keys and free-tier quota.
+
 ## Comparability
 
 An agent is ranked in the **overall** table only if it ran every task in the benchmark.

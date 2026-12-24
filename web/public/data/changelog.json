@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "agents": [
+        {
+          "agent": "direct",
+          "comparable": true,
+          "model": "ollama/qwen2.5:3b",
+          "quality_ci95_new": [
+            0.45,
+            0.6
+          ],
+          "quality_new": 0.533333,
+          "rank_new": 1,
+          "reliability_new": 0.665333,
+          "status": "new"
+        },
+        {
+          "agent": "graph",
+          "comparable": true,
+          "model": "ollama/qwen2.5:3b",
+          "quality_ci95_new": [
+            0.318333,
+            0.521667
+          ],
+          "quality_new": 0.418333,
+          "rank_new": 2,
+          "reliability_new": 0.584167,
+          "status": "new"
+        },
+        {
+          "agent": "react",
+          "comparable": true,
+          "model": "ollama/qwen2.5:3b",
+          "quality_ci95_new": [
+            0.1,
+            0.267083
+          ],
+          "quality_new": 0.183333,
+          "rank_new": 3,
+          "reliability_new": 0.4355,
+          "status": "new"
+        },
+        {
+          "agent": "direct+inline",
+          "comparable": false,
+          "model": "ollama/qwen2.5:3b",
+          "quality_ci95_new": [
+            0.694583,
+            0.964167
+          ],
+          "quality_new": 0.84875,
+          "rank_new": null,
+          "reliability_new": 0.836458,
+          "status": "new"
+        }
+      ],
+      "caveats": [],
+      "from": null,
+      "id": "first-local-benchmark@2026-12-21",
+      "kind": "baseline",
+      "summary": {
+        "agents_added": 4,
+        "agents_removed": 0,
+        "improvements": 0,
+        "rank_changes": 0,
+        "regressions": 0,
+        "within_noise": 0
+      },
+      "tasks": [],
+      "to": {
+        "as_of": "2026-12-21T11:19:59.342203+00:00",
+        "benchmark": "first-local-benchmark",
+        "id": 1
+      }
+    }
+  ],
+  "schema_version": 1
+}

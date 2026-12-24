@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
+import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -178,6 +180,26 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="export a Break (perturbation) benchmark's robustness data instead",
     )
+
+    cl = sub.add_parser(
+        "changelog",
+        help="record what changed between two exports (rank moves, regressions) for the site",
+    )
+    cl.add_argument("--new-dir", type=Path, default=Path("web/public/data"))
+    old = cl.add_mutually_exclusive_group()
+    old.add_argument("--old-dir", type=Path, help="directory holding the earlier export")
+    old.add_argument(
+        "--old-rev",
+        metavar="GIT_REV",
+        help="read the earlier export from this git revision (for example HEAD~1)",
+    )
+    cl.add_argument(
+        "--history",
+        type=Path,
+        default=Path("web/public/data/changelog.json"),
+        help="history file to update (newest entry first)",
+    )
+    cl.add_argument("--dry-run", action="store_true", help="print the entry without writing")
 
     sub.add_parser("bench-status", help="list benchmarks and how many runs each has")
 
@@ -607,6 +629,84 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
         engine.dispose()
 
 
+def _read_export_pair(directory: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    return (
+        json.loads((directory / "leaderboard.json").read_text(encoding="utf-8")),
+        json.loads((directory / "manifest.json").read_text(encoding="utf-8")),
+    )
+
+
+def _read_export_pair_from_git(rev: str, data_dir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+
+    def show(name: str) -> dict[str, Any]:
+        path = f"{data_dir.as_posix().rstrip('/')}/{name}"
+        out = subprocess.run(  # noqa: S603  (fixed argv, no shell)
+            ["git", "show", f"{rev}:{path}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        return json.loads(out.stdout)  # type: ignore[no-any-return]
+
+    return show("leaderboard.json"), show("manifest.json")
+
+
+def _cmd_changelog(args: argparse.Namespace) -> int:
+    from agentscope.changelog import baseline_entry, diff_entry, merge_history
+
+    try:
+        new_lb, new_m = _read_export_pair(args.new_dir)
+        if args.old_dir is not None:
+            old = _read_export_pair(args.old_dir)
+        elif args.old_rev is not None:
+            old = _read_export_pair_from_git(args.old_rev, args.new_dir)
+        else:
+            old = None
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"error: could not read the exports: {exc}", file=sys.stderr)
+        return 2
+    except subprocess.CalledProcessError as exc:
+        print(f"error: git could not read that revision: {exc.stderr.strip()}", file=sys.stderr)
+        return 2
+
+    entry = baseline_entry(new_lb, new_m) if old is None else diff_entry(*old, new_lb, new_m)
+    if old is not None and entry["from"] == entry["to"]:
+        print(
+            "error: the two exports are the same benchmark run; nothing to compare", file=sys.stderr
+        )
+        return 2
+
+    history = None
+    if args.history.exists():
+        try:
+            history = json.loads(args.history.read_text(encoding="utf-8"))
+        except ValueError:
+            print(
+                f"error: {args.history} is not valid JSON; refusing to overwrite", file=sys.stderr
+            )
+            return 2
+    merged = merge_history(history, entry)
+    s = entry["summary"]
+    print(
+        f"{entry['kind']} {entry['id']}: {s['regressions']} regressions, {s['improvements']} "
+        f"improvements, {s['within_noise']} within noise, {s['rank_changes']} rank changes, "
+        f"{s['agents_added']} added, {s['agents_removed']} removed"
+    )
+    for c in entry["caveats"]:
+        print(f"  note: {c}")
+    if args.dry_run:
+        return 0
+    args.history.parent.mkdir(parents=True, exist_ok=True)
+    args.history.write_text(
+        json.dumps(merged, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"wrote {args.history}")
+    return 0
+
+
 def _cmd_failures_export(args: argparse.Namespace) -> int:
     from agentscope.benchmark import (
         EXPLORER_FILES,
@@ -742,6 +842,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "bench-run": _cmd_bench_run,
         "bench-export": _cmd_bench_export,
         "failures-export": _cmd_failures_export,
+        "changelog": _cmd_changelog,
         "ci-run": _cmd_ci_run,
         "bench-status": _cmd_bench_status,
     }

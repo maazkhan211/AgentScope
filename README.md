@@ -8,8 +8,8 @@ reliability, accuracy, latency and cost side by side, with full step-by-step tra
 ![A tour of the AgentScope website: re-weighting the Reliability Score re-ranks the agents, the quality-versus-latency frontier, a side-by-side step replay of three agents on one case, Break Lab and the Failure Explorer](docs/demo.gif)
 
 **Status:** version 0.1.0, alpha. The harness, tasks and scoring, benchmarks, website, Break mode,
-portfolio agents, failure dataset, badges and the CI action are built (milestones M0 to M11). The
-weekly changelog, advanced features and the written findings are still planned; see
+portfolio agents, failure dataset, badges and the CI action are built (milestones M0 to M11), plus a
+changelog diff between runs (M12, without a scheduled run). Advanced features and the written findings are still planned; see
 [SPEC.md](SPEC.md) for the roadmap and [CHANGELOG.md](CHANGELOG.md) for what is in this release.
 
 ## The website
