@@ -101,8 +101,9 @@ the classifier's blind spots. For example, a correct answer with wrong citations
   degraded on purpose. Filter on `perturbation_kind == "none"` for clean-input failures.
 - **Synthetic tasks.** Inputs are generated, with fictional companies, people and documents, and
   have regular structure. Real workloads are messier.
-- **Unequal agents.** The react agent produced the most records (280). Most of them are malformed
-  tool-call JSON from a small model, which says more about the model than about the strategy.
+- **Unequal agents.** The react agent produced the most records (280). The largest share of them
+  (45%) is invalid JSON, a small model failing to follow the tool-call format, which says more
+  about the model than about the strategy.
 - **Not a count of how often agents fail.** It contains only failures, so it cannot give rates.
   The benchmark pages report rates with confidence intervals.
 - **Rule-based labels.** See above. Some categories are unused, and the subtype rules cover only
