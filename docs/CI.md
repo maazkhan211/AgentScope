@@ -45,7 +45,7 @@ fingerprint of the exact cases). It has no timestamps, so re-creating it gives t
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: maazkhan211/AgentScope/action@main   # pin a tag or commit once one exists
+- uses: maazkhan211/AgentScope/action@v0.1.0   # pin a release; @main is the moving development version
   with:
     agent-cmd: python agent.py
     tasks: extract-invoice,qa-knowledge-base

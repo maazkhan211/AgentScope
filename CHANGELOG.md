@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to AgentScope. Versions follow [Semantic Versioning](https://semver.org/);
+while the major version is 0, minor releases may change things that are not yet documented as
+stable. Benchmark results are versioned separately (the methodology version is in every export).
+
+## [0.1.0] - 2026-12-24
+
+First public version.
+
+### Harness
+- Agent strategies: `direct`, `react` and `graph` (LangGraph, optional), with a tool layer, limits
+  (steps, time, cost) and full run tracing.
+- Providers: local Ollama, plus bring-your-own-key hosted providers. Benchmarks are free-only by
+  construction.
+- SQLite storage with Alembic migrations.
+
+### Tasks and scoring
+- Six synthetic task types: extraction, Q&A over documents, tool use, summarisation, cited
+  research and incident-log triage. Deterministic scorers and a rule-based failure classifier, with
+  canary checks that the scorers score an oracle 1 and garbage 0. No model judges any score.
+
+### Benchmarks
+- Resumable benchmark runner with consistency across repetitions, case-clustered bootstrap
+  confidence intervals and an adjustable Reliability Score.
+- Break mode: five input perturbations at three severities, including prompt injection.
+- Portfolio agents: run third-party agent apps as black boxes through small adapters, labelled as
+  the maker's own work.
+
+### Website
+- Static React site (Cloudflare): leaderboard with shareable weight sliders, cost-vs-quality
+  frontier, side-by-side Arena replay, run inspector, Break Lab, Portfolio, Failure Explorer,
+  Badges and methodology. Light and dark themes.
+
+### Ecosystem
+- `dataset/failures.jsonl`: 627 labelled failures (CC BY 4.0) with a dataset card.
+- Static SVG badges generated on export.
+- `agentscope ci-run` and the `action/` GitHub Action: test your own agent on fixed cases and fail
+  the build when quality drops below a committed baseline (see `docs/CI.md`).
+
+### Known limits
+- Small local models, synthetic tasks and small samples. Read the intervals, and the Limitations
+  section of `docs/METHODOLOGY.md`, before quoting a number.
+- The Action (`maazkhan211/AgentScope/action@v0.1.0`) can be used by others only once the repository is public.
