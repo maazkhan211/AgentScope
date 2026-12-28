@@ -119,11 +119,32 @@ find something that looks personal, please open an issue.
 
 ## Licensing
 
-The labels, the task data (generated, CC0-1.0) and this card are released under
-**CC BY 4.0**. The `output` field contains text produced by language models. Their licenses
-(for example the Llama 3.1 Community License and the Qwen Research License) may attach terms to
-using model outputs, for example when training another model. Check them for your use case; the
-CC BY grant covers only what the dataset's author can license.
+The labels, the task data (generated, CC0-1.0) and this card are released under **CC BY 4.0**.
+
+The `output` field is different: it is text produced by two language models, each under its own
+licence, and the CC BY grant covers only what this dataset's author can license.
+
+| Model | Records | Licence | What to know |
+|---|---|---|---|
+| `qwen2.5:3b` | 583 (93%) | [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) | The licence grants the model for **non-commercial** use, meaning research or evaluation only; commercial use needs a licence from Alibaba Cloud. Section 4(b) asks that if you use the model or its outputs to create, train, fine-tune or improve an AI model that you distribute, you display "Built with Qwen" or "Improved using Qwen" in its documentation. |
+| `llama3.1` | 44 (7%) | [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE) | Section 1(b)(i) asks that if you use the model or its outputs to create, train, fine-tune or improve an AI model that you distribute, the new model's name begins with "Llama". |
+
+How we read this (not legal advice): the licences define the covered "materials" as the model
+weights, code and documentation, not the text a model generates, and this dataset does not contain
+any model weights. Both licences do mention outputs in the clauses above, and we have not tested
+whether those clauses reach people who never accepted the licences themselves. If you plan to train
+a model on these records, follow the clauses to be safe. If you plan any commercial use of the
+Qwen-derived records, check with Alibaba Cloud first. Every record has a `model` field, so you can
+filter either family out, for example `model != "ollama/qwen2.5:3b"`.
+
+Notices:
+
+- Built with Llama. Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright ©
+  Meta Platforms, Inc. All Rights Reserved.
+- Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All
+  Rights Reserved.
+
+AgentScope only evaluated these models. It did not copy, modify or redistribute them.
 
 ## Citation
 

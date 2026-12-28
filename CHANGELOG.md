@@ -10,6 +10,11 @@ stable. Benchmark results are versioned separately (the methodology version is i
 - The top navigation stays on one line: six main pages, the rest under "More", and a single "Menu"
   button on narrow screens (closes on Escape, on a click outside and on navigation).
 
+### Changed (docs)
+- Dataset card: the licensing section now states which models produced the outputs (Qwen2.5-3B 93%,
+  Llama 3.1 7%), the relevant clause of each licence, the required notices, and how to filter by
+  model.
+
 ### Fixed
 - "Skip to content" no longer sends keyboard users to a "Page not found" page; it moves focus to the
   main content.
