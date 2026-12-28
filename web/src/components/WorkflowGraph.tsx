@@ -13,11 +13,12 @@ function describe(n: GNode): string {
 }
 
 /** The agent's control flow for one run: steps left to right, tool calls under the step that made them. */
-export function WorkflowGraph({ spans }: { spans: Span[] }) {
+export function WorkflowGraph({ spans, upToSeq }: { spans: Span[]; upToSeq?: number }) {
   const g = useMemo(() => buildGraph(spans), [spans]);
   const [active, setActive] = useState<GNode | null>(null);
   if (!g.nodes.length) return <p className="text-sm text-mute">No steps recorded for this run.</p>;
   const byId = new Map(g.nodes.map((n) => [n.id, n]));
+  const later = (n: GNode) => upToSeq != null && n.seq > upToSeq; // not reached yet in a replay
 
   return (
     <div>
@@ -37,18 +38,18 @@ export function WorkflowGraph({ spans }: { spans: Span[] }) {
             const d = e.kind === "handoff"
               ? `M${a.x + a.w},${a.y + a.h / 2} L${b.x - 2},${b.y + b.h / 2}`
               : `M${a.x + a.w / 2},${a.y + a.h} L${b.x + b.w / 2},${b.y - 2}`;
-            return <path key={`${e.from}-${e.to}`} d={d} className="fill-none stroke-mute" strokeWidth={1.5} strokeDasharray={e.kind === "tool" ? "4 3" : undefined} markerEnd="url(#wf-arrow)" />;
+            return <path key={`${e.from}-${e.to}`} d={d} opacity={later(a) || later(b) ? 0.2 : 1} className="fill-none stroke-mute" strokeWidth={1.5} strokeDasharray={e.kind === "tool" ? "4 3" : undefined} markerEnd="url(#wf-arrow)" />;
           })}
           {g.nodes.map((n) => {
             const bad = n.status !== "ok";
             const on = active?.id === n.id;
             return (
               <g
-                key={n.id} tabIndex={0} role="img" aria-label={describe(n)}
+                key={n.id} tabIndex={0} role="img" aria-label={later(n) ? `${describe(n)} (not reached yet in the replay)` : describe(n)}
                 onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}
                 onMouseLeave={() => setActive((c) => (c?.id === n.id ? null : c))}
                 onBlur={() => setActive((c) => (c?.id === n.id ? null : c))}
-                className="cursor-default outline-none"
+                opacity={later(n) ? 0.25 : 1} className="cursor-default outline-none"
               >
                 <rect
                   x={n.x} y={n.y} width={n.w} height={n.h} rx={8}

@@ -7,6 +7,9 @@ stable. Benchmark results are versioned separately (the methodology version is i
 ## [Unreleased]
 
 ### Added
+- Replay scrubber on the run page: play, pause or drag back through a run's model and tool calls;
+  the trace and the workflow graph show only what had happened by that step. The Arena shares the
+  same replay logic.
 - Workflow graph on the run page: steps left to right with handoff arrows, tool calls hanging under
   the step that made them, per-node time, tokens and status on hover or focus.
 - Prompt Lab: prompt-variant agents (`variant_of`, `system_prompt_append`), a paired-effect export

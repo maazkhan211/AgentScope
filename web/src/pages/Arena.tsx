@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useReplay } from "../lib/replay";
 import { Link, useSearchParams } from "react-router-dom";
 import { useData } from "../data";
 import type { CaseDetail, RunDetail, RunIndexRow } from "../types";
@@ -23,16 +24,10 @@ export default function Arena() {
   const shown = rows.filter((r) => r.model === (model || models[0]));
   const caseData = useData<CaseDetail>(caseId ? `cases/${caseId}.json` : null);
 
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [maxSteps, setMaxSteps] = useState(1);
   const grow = useCallback((n: number) => setMaxSteps((m) => Math.max(m, n)), []);
-  useEffect(() => { setStep(0); setPlaying(false); }, [caseId, model]);
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => setStep((s) => { if (s >= maxSteps) { setPlaying(false); return s; } return s + 1; }), 900);
-    return () => clearInterval(t);
-  }, [playing, maxSteps]);
+  const rp = useReplay(maxSteps, `${caseId}|${model}`);
+  const step = rp.step;
 
   if (!idx.data) return <Loading error={idx.error} />;
   return (
@@ -51,11 +46,11 @@ export default function Arena() {
             </select>
           </label>
         )}
-        <button className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-accent-fg" onClick={() => { if (step >= maxSteps) setStep(0); setPlaying((p) => !p); }}>
-          {playing ? "Pause" : "Play"}
+        <button className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-accent-fg" onClick={rp.toggle}>
+          {rp.playing ? "Pause" : "Play"}
         </button>
         <label className="flex items-center gap-2 text-sm text-mute">Step
-          <input type="range" min={0} max={maxSteps} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} aria-label="Replay step" />
+          <input type="range" min={0} max={maxSteps} value={step} onChange={(e) => rp.setStep(Number(e.target.value))} aria-label="Replay step" />
           <span className="w-10 tabular-nums">{step}/{maxSteps}</span>
         </label>
       </div>
