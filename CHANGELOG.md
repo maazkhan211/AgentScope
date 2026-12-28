@@ -7,6 +7,9 @@ stable. Benchmark results are versioned separately (the methodology version is i
 ## [Unreleased]
 
 ### Added
+- Findings page: five findings with charts, each with a "what this does not show" line, plus method,
+  limitations and reproduce steps. Numbers and headline wording are computed from the exported data,
+  and a gap is called a gap only when the 95% intervals do not overlap.
 - Replay scrubber on the run page: play, pause or drag back through a run's model and tool calls;
   the trace and the workflow graph show only what had happened by that step. The Arena shares the
   same replay logic.

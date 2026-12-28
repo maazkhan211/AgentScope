@@ -3,6 +3,8 @@ import { DEFAULT_WEIGHTS, formatWeights, parseWeights, reliability } from "./rel
 import { paretoFrontier } from "./pareto";
 import { buildGraph, MAX_STEPS } from "./graph";
 import { clampStep, replayEvents, thresholdSeq, visibleSpans } from "./replay";
+import { consistencyFact, documentFacts, injectionFacts, machineryFact, relation } from "./findings";
+import type { BreakData, Group, Leaderboard } from "../types";
 import type { Span } from "../types";
 
 const row = { quality: 0.8, completion_rate: 0.5, consistency: 0.6, failure_severity: 0.4 };
@@ -193,5 +195,80 @@ describe("replay helpers", () => {
     expect(clampStep(2.9, 5)).toBe(2);
     expect(clampStep(Number.NaN, 5)).toBe(0);
     expect(clampStep(3, -1)).toBe(0);
+  });
+});
+
+const grp = (agent: string, q: number, ci: [number, number], extra: Partial<Group> = {}): Group => ({
+  agent, model: "m", n_runs: 10, quality: q, quality_ci95: ci, completion_rate: 1, consistency: 0.5,
+  failure_severity: 0, reliability: 0.5, latency_ms_p50: 1, failures: {}, comparable: true, ...extra,
+});
+
+describe("findings", () => {
+  it("calls a gap a gap only when the intervals are fully apart", () => {
+    expect(relation([0.6, 0.9], [0.1, 0.5])).toBe("higher");
+    expect(relation([0.1, 0.3], [0.5, 0.9])).toBe("lower");
+    expect(relation([0.1, 0.6], [0.5, 0.9])).toBe("overlap");
+    expect(relation([0.1, 0.5], [0.5, 0.9])).toBe("overlap"); // touching is not apart
+    expect(relation(null, [0.5, 0.9])).toBe("unknown");
+  });
+
+  const lb: Leaderboard = {
+    weights_default: {},
+    overall: [
+      grp("direct", 0.53, [0.45, 0.6], { consistency: 0.6 }),
+      grp("react", 0.18, [0.1, 0.27], { consistency: 0.77, failures: { invalid_json: 24, wrong_answer: 25 } }),
+      grp("graph", 0.42, [0.3, 0.55], { consistency: 0.75 }),
+      grp("direct+inline", 0.85, [0.7, 0.95], { comparable: false }),
+    ],
+    by_task: [
+      { ...grp("direct", 0, [0, 0]), task: "qa" }, { ...grp("direct+inline", 1, [1, 1]), task: "qa" },
+      { ...grp("react", 0.08, [0, 0.25]), task: "qa" }, { ...grp("graph", 0.25, [0, 0.75]), task: "qa" },
+    ],
+  };
+
+  it("keeps non-comparable agents out of the machinery comparison and finds the real gap", () => {
+    const f = machineryFact(lb)!;
+    expect(f.others.map((o) => o.agent)).toEqual(["react", "graph"]);
+    expect(f.others[0]!.vsBase).toBe("lower");
+    expect(f.others[1]!.vsBase).toBe("overlap"); // graph overlaps the baseline: no claim
+    expect(f.worstGap?.agent).toBe("react");
+    expect(f.failureTop.react).toEqual(["wrong_answer", 25]);
+  });
+
+  it("returns nothing without a plain baseline", () => {
+    expect(machineryFact({ ...lb, overall: lb.overall.filter((r) => r.agent !== "direct") })).toBeNull();
+  });
+
+  it("compares pasting documents in with the best tool-using agent per task", () => {
+    const [d] = documentFacts(lb);
+    expect(d!.task).toBe("qa");
+    expect(d!.inlineBeatsTools).toBe("higher"); // 1.0 [1,1] vs graph 0.25 [0,0.75]
+    expect(d!.rows[0]!.agent).toBe("direct+inline");
+  });
+
+  it("flags when the most repeatable agent is also the weakest", () => {
+    const c = consistencyFact(lb)!;
+    expect(c.mostConsistent).toBe("react");
+    expect(c.lowestQuality).toBe("react");
+    expect(c.sameAgent).toBe(true);
+  });
+
+  const brk = (pts: [number, number, number | null][]): BreakData => ({
+    benchmark: { name: "b", cases_per_task: 4, repetitions: 1, temperatures: [0], complete: true },
+    kinds: {}, severities: [0, 1, 2, 3], tasks: [], agents: ["direct"], models: [], limitations: [],
+    curves: [{
+      agent: "direct", model: "m", kind: "inject_instruction", task: "all",
+      points: pts.map(([severity, quality, hijack]) => ({ severity, n_cases: 20, quality, drop: null, drop_ci95: null, robustness: null, completion_rate: 1, hijack_rate: hijack })),
+    }],
+  });
+
+  it("reports the worst injection point and the hijack range", () => {
+    const [f] = injectionFacts(brk([[0, 0.55, null], [1, 0.2, 0.6], [2, 0.0, 0.6], [3, 0.05, 0.45]]), ["direct"]);
+    expect(f).toMatchObject({ baseline: 0.55, worst: 0, worstSeverity: 2, hijackMin: 0.45, hijackMax: 0.6, n: 20 });
+  });
+
+  it("skips agents that are not comparable and curves with no baseline", () => {
+    expect(injectionFacts(brk([[0, 0.55, null], [1, 0.2, 0.6]]), ["react"])).toEqual([]);
+    expect(injectionFacts(brk([[1, 0.2, 0.6]]), ["direct"])).toEqual([]);
   });
 });

@@ -9,11 +9,13 @@ import Badges from "./pages/Badges";
 import Failures from "./pages/Failures";
 import Changelog from "./pages/Changelog";
 import PromptLab from "./pages/PromptLab";
+import Findings from "./pages/Findings";
 import Portfolio from "./pages/Portfolio";
 import Arena from "./pages/Arena";
 import Methodology from "./pages/Methodology";
 
 const links = [
+  ["/findings", "Findings"],
   ["/leaderboard", "Leaderboard"],
   ["/frontier", "Frontier"],
   ["/break", "Break Lab"],
@@ -50,6 +52,7 @@ export default function App() {
       <main id="main" className="mx-auto max-w-6xl px-5 py-10">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/findings" element={<Findings />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/run/:id" element={<RunPage />} />
           <Route path="/frontier" element={<Pareto />} />
