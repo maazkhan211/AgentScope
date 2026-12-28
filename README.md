@@ -5,20 +5,23 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-![A tour of the AgentScope website: re-weighting the Reliability Score re-ranks the agents, the quality-versus-latency frontier, a side-by-side step replay of three agents on one case, Break Lab and the Failure Explorer](docs/demo.gif)
+![A tour of the AgentScope website: the Findings page with charts, re-weighting the Reliability Score to re-rank the agents, a run's workflow graph with a replay slider, Prompt Lab comparing two prompts, a side-by-side replay of three agents on one case, and Break Lab](docs/demo.gif)
 
-**Status:** version 0.1.0, alpha. The harness, tasks and scoring, benchmarks, website, Break mode,
-portfolio agents, failure dataset, badges and the CI action are built (milestones M0 to M11), plus a
-changelog diff between runs (M12, without a scheduled run). Advanced features and the written findings are still planned; see
-[SPEC.md](SPEC.md) for the roadmap and [CHANGELOG.md](CHANGELOG.md) for what is in this release.
+**Status:** alpha. Version 0.1.0 was tagged with the harness, tasks and scoring, benchmarks, website,
+Break mode, portfolio agents, failure dataset, badges and the CI action. `main` has since added a
+changelog between runs, Prompt Lab, a workflow graph and a replay slider on every run page, and a
+Findings page. Not built: a live "bring your own key" playground (it needs a server, which would end
+the free, static design) and a scheduled weekly benchmark run. See [SPEC.md](SPEC.md) for the
+roadmap and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## The website
 
 **Live:** https://agentscope.maazrehman368.workers.dev
 
 `web/` is a static React site (dark and light themes, keyboard accessible) that reads the exported
-JSON: a leaderboard with confidence intervals, an Arena that replays the same case through every
-agent, a step-by-step run inspector, and the methodology.
+JSON: a Findings page, a leaderboard with confidence intervals, an Arena that replays the same case
+through every agent, a run inspector with a workflow graph and replay slider, Break Lab, Prompt Lab,
+a failure explorer, a changelog between runs, and the methodology.
 
 ```bash
 cd web && npm ci && npm run dev      # http://localhost:5173
