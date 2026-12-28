@@ -1,0 +1,41 @@
+name: promptlab-v1
+description: >-
+  Prompt Lab. The same plain agent (no tools) with its task prompt unchanged, with a generic
+  "be careful" nudge, and with the task's scoring rule spelled out. Same model, temperature and
+  cases throughout, so any score difference is a prompt effect. The variant prompts were written
+  before the run and are published as written.
+seed: 13
+split: test
+cases_per_task: 20
+repetitions: 1
+tasks: [triage-log, tool-shopping-total]
+models:
+  - ollama/llama3.1
+agents:
+  - label: direct
+    strategy: direct
+    temperature: 0.0
+  - label: careful
+    strategy: direct
+    temperature: 0.0
+    variant_of: direct
+    system_prompt_append:
+      triage-log: >-
+        Before answering, weigh how many users are affected, whether the system recovered, and
+        which environment it ran in. Then reply with only the JSON object.
+      tool-shopping-total: >-
+        Work through the arithmetic step by step before stating the final number.
+  - label: rule
+    strategy: direct
+    temperature: 0.0
+    variant_of: direct
+    system_prompt_append:
+      triage-log: >-
+        Severity rule. Start from how many users were affected: a single request or session is 0
+        points, some users is 1, all users is 2. Add 1 if the system did not recover. Subtract 1
+        if the environment is staging, or 2 if it is dev (production subtracts nothing). Then 0
+        or less is low, 1 is medium, 2 is high, 3 or more is critical.
+limits:
+  timeout_s: 180
+  max_steps: 8
+  max_output_tokens: 512

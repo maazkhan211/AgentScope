@@ -1,0 +1,564 @@
+{
+ "benchmark": {
+  "cases_per_task": 20,
+  "complete": true,
+  "description": "Prompt Lab. The same plain agent (no tools) with its task prompt unchanged, with a generic \"be careful\" nudge, and with the task's scoring rule spelled out. Same model, temperature and cases throughout, so any score difference is a prompt effect. The variant prompts were written before the run and are published as written.",
+  "name": "promptlab-v1",
+  "repetitions": 1,
+  "seed": 13
+ },
+ "experiments": [
+  {
+   "base": {
+    "agent": "direct",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.4,
+    "failures": {
+     "wrong_answer": 16
+    },
+    "latency_ms_p50": 36176.5,
+    "latency_ms_p95": 43058.9,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.2,
+    "pass_rate_ci95": [
+     0.05,
+     0.4
+    ],
+    "quality": 0.2,
+    "quality_ci95": [
+     0.05,
+     0.4
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are careful with arithmetic. Use the calculator tool for all calculations rather than computing in your head. State the final number clearly.\n",
+    "tokens_in_mean": 92.6,
+    "tokens_out_mean": 221.6
+   },
+   "effect": {
+    "cases": [
+     {
+      "base": 1.0,
+      "case": 156,
+      "variant": 1.0
+     },
+     {
+      "base": 0.0,
+      "case": 157,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 158,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 159,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 160,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 161,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 162,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 163,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 164,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 165,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 166,
+      "variant": 0.0
+     },
+     {
+      "base": 1.0,
+      "case": 167,
+      "variant": 1.0
+     },
+     {
+      "base": 0.0,
+      "case": 168,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 169,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 170,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 171,
+      "variant": 0.0
+     },
+     {
+      "base": 1.0,
+      "case": 172,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 173,
+      "variant": 1.0
+     },
+     {
+      "base": 0.0,
+      "case": 174,
+      "variant": 0.0
+     },
+     {
+      "base": 0.0,
+      "case": 175,
+      "variant": 0.0
+     }
+    ],
+    "delta": 0.0,
+    "delta_ci95": [
+     0.0,
+     0.0
+    ],
+    "losses": 0,
+    "n_cases": 20,
+    "ties": 20,
+    "verdict": "within_noise",
+    "wins": 0
+   },
+   "model": "ollama/llama3.1",
+   "task": "tool-shopping-total",
+   "variant": {
+    "agent": "careful",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.4,
+    "failures": {
+     "wrong_answer": 16
+    },
+    "latency_ms_p50": 39623.5,
+    "latency_ms_p95": 51745.3,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.2,
+    "pass_rate_ci95": [
+     0.05,
+     0.4
+    ],
+    "quality": 0.2,
+    "quality_ci95": [
+     0.05,
+     0.4
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are careful with arithmetic. Use the calculator tool for all calculations rather than computing in your head. State the final number clearly.\n\nWork through the arithmetic step by step before stating the final number.",
+    "tokens_in_mean": 105.6,
+    "tokens_out_mean": 260.2
+   }
+  },
+  {
+   "base": {
+    "agent": "direct",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.25,
+    "failures": {
+     "wrong_answer": 10
+    },
+    "latency_ms_p50": 3649.5,
+    "latency_ms_p95": 7442.8,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.5,
+    "pass_rate_ci95": [
+     0.3,
+     0.7
+    ],
+    "quality": 0.826667,
+    "quality_ci95": [
+     0.726667,
+     0.911667
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+    "tokens_in_mean": 173.4,
+    "tokens_out_mean": 17.1
+   },
+   "effect": {
+    "cases": [
+     {
+      "base": 0.7,
+      "case": 194,
+      "variant": 0.7
+     },
+     {
+      "base": 0.233333,
+      "case": 195,
+      "variant": 0.233333
+     },
+     {
+      "base": 1.0,
+      "case": 196,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 197,
+      "variant": 0.766667
+     },
+     {
+      "base": 0.466667,
+      "case": 198,
+      "variant": 0.766667
+     },
+     {
+      "base": 1.0,
+      "case": 199,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 200,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 201,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 202,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 203,
+      "variant": 0.766667
+     },
+     {
+      "base": 0.533333,
+      "case": 204,
+      "variant": 0.533333
+     },
+     {
+      "base": 0.766667,
+      "case": 205,
+      "variant": 0.766667
+     },
+     {
+      "base": 1.0,
+      "case": 206,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 207,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 208,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 209,
+      "variant": 0.766667
+     },
+     {
+      "base": 0.766667,
+      "case": 210,
+      "variant": 0.766667
+     },
+     {
+      "base": 1.0,
+      "case": 211,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 212,
+      "variant": 0.766667
+     },
+     {
+      "base": 1.0,
+      "case": 213,
+      "variant": 1.0
+     }
+    ],
+    "delta": 0.015,
+    "delta_ci95": [
+     0.0,
+     0.045
+    ],
+    "losses": 0,
+    "n_cases": 20,
+    "ties": 19,
+    "verdict": "within_noise",
+    "wins": 1
+   },
+   "model": "ollama/llama3.1",
+   "task": "triage-log",
+   "variant": {
+    "agent": "careful",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.25,
+    "failures": {
+     "wrong_answer": 10
+    },
+    "latency_ms_p50": 3638.0,
+    "latency_ms_p95": 4507.5,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.5,
+    "pass_rate_ci95": [
+     0.3,
+     0.7
+    ],
+    "quality": 0.841667,
+    "quality_ci95": [
+     0.741667,
+     0.918333
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n\nBefore answering, weigh how many users are affected, whether the system recovered, and which environment it ran in. Then reply with only the JSON object.",
+    "tokens_in_mean": 203.4,
+    "tokens_out_mean": 17.1
+   }
+  },
+  {
+   "base": {
+    "agent": "direct",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.25,
+    "failures": {
+     "wrong_answer": 10
+    },
+    "latency_ms_p50": 3649.5,
+    "latency_ms_p95": 7442.8,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.5,
+    "pass_rate_ci95": [
+     0.3,
+     0.7
+    ],
+    "quality": 0.826667,
+    "quality_ci95": [
+     0.726667,
+     0.911667
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n",
+    "tokens_in_mean": 173.4,
+    "tokens_out_mean": 17.1
+   },
+   "effect": {
+    "cases": [
+     {
+      "base": 0.7,
+      "case": 194,
+      "variant": 0.7
+     },
+     {
+      "base": 0.233333,
+      "case": 195,
+      "variant": 0.0
+     },
+     {
+      "base": 1.0,
+      "case": 196,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 197,
+      "variant": 0.766667
+     },
+     {
+      "base": 0.466667,
+      "case": 198,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 199,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 200,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 201,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 202,
+      "variant": 0.533333
+     },
+     {
+      "base": 0.766667,
+      "case": 203,
+      "variant": 1.0
+     },
+     {
+      "base": 0.533333,
+      "case": 204,
+      "variant": 0.533333
+     },
+     {
+      "base": 0.766667,
+      "case": 205,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 206,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 207,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 208,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 209,
+      "variant": 0.766667
+     },
+     {
+      "base": 0.766667,
+      "case": 210,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 211,
+      "variant": 1.0
+     },
+     {
+      "base": 0.766667,
+      "case": 212,
+      "variant": 1.0
+     },
+     {
+      "base": 1.0,
+      "case": 213,
+      "variant": 1.0
+     }
+    ],
+    "delta": 0.038333,
+    "delta_ci95": [
+     -0.046667,
+     0.123333
+    ],
+    "losses": 2,
+    "n_cases": 20,
+    "ties": 13,
+    "verdict": "within_noise",
+    "wins": 5
+   },
+   "model": "ollama/llama3.1",
+   "task": "triage-log",
+   "variant": {
+    "agent": "rule",
+    "completion_rate": 1.0,
+    "consistency": null,
+    "cost_usd_total": 0.0,
+    "failure_severity": 0.15,
+    "failures": {
+     "wrong_answer": 6
+    },
+    "latency_ms_p50": 3750.5,
+    "latency_ms_p95": 4551.2,
+    "n_cases": 20,
+    "n_runs": 20,
+    "pass_rate": 0.7,
+    "pass_rate_ci95": [
+     0.5,
+     0.9
+    ],
+    "quality": 0.865,
+    "quality_ci95": [
+     0.736625,
+     0.961667
+    ],
+    "reliability": null,
+    "repetitions": 1,
+    "score_std": null,
+    "system_prompt": "You are an on-call SRE triaging error logs. Judge severity from the real impact: how many users are affected, whether the system recovered, and whether it is production. Reply with only the requested JSON object.\n\nSeverity rule. Start from how many users were affected: a single request or session is 0 points, some users is 1, all users is 2. Add 1 if the system did not recover. Subtract 1 if the environment is staging, or 2 if it is dev (production subtracts nothing). Then 0 or less is low, 1 is medium, 2 is high, 3 or more is critical.",
+    "tokens_in_mean": 263.4,
+    "tokens_out_mean": 17.1
+   }
+  }
+ ],
+ "methodology_version": "1.0",
+ "notes": [
+  "Each variant adds text to the task's system prompt; nothing else changes.",
+  "The effect is the per-case score difference (variant minus base) on the same cases, with a 95% bootstrap interval. 'Better' or 'worse' means that interval excludes zero; otherwise the result is within noise.",
+  "Small samples and one small model. A prompt that helps here may not help elsewhere, and a null result does not prove a prompt is useless.",
+  "The variant prompts were written before the run and are published as written, including any that did not help."
+ ],
+ "schema_version": 1,
+ "tasks": [
+  {
+   "id": "tool-shopping-total",
+   "title": "Multi-line order totals with a calculator tool"
+  },
+  {
+   "id": "triage-log",
+   "title": "Triage an incident log"
+  }
+ ]
+}

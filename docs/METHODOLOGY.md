@@ -161,6 +161,22 @@ filed under `other`.
 a record containing a local file path or an e-mail address, because output from a wrapped app
 could leak one.
 
+## Prompt Lab
+
+A prompt variant is an agent whose system prompt is the task's prompt plus added text
+(`variant_of` and `system_prompt_append` in the benchmark config). It must use the same strategy,
+temperature, model and cases as its base, so only the prompt differs. Variants are written before
+the run and published as written, including the ones that did not help.
+
+- **Effect:** the per-case score of the variant minus the base, on the cases both ran (a paired
+  comparison), with a 95% case-clustered bootstrap interval of the mean difference.
+- **Verdict:** "better" or "worse" only when that interval excludes zero; otherwise "within noise".
+  With fewer than two cases it refuses to judge.
+- **Limits:** one small model, one run per case at temperature 0, 20 cases per task. A prompt that
+  helps here may not help on another model, and a null result does not prove a prompt is useless.
+- **Reproduce:** `agentscope bench-run benchmarks/m13-promptlab-benchmark.yaml`, then
+  `agentscope bench-export --benchmark promptlab-v1 --prompt-lab`.
+
 ## Changelog between runs
 
 `agentscope changelog` compares two exports of the leaderboard and appends an entry to

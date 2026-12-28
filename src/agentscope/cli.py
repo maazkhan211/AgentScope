@@ -180,6 +180,12 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="export a Break (perturbation) benchmark's robustness data instead",
     )
+    bx.add_argument(
+        "--prompt-lab",
+        dest="promptlab_mode",
+        action="store_true",
+        help="export a prompt-variant benchmark for the Prompt Lab page instead",
+    )
 
     cl = sub.add_parser(
         "changelog",
@@ -591,9 +597,11 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
         BREAK_FILES,
         PORTFOLIO_DIRS,
         PORTFOLIO_FILES,
+        PROMPTLAB_FILES,
         build_break_export,
         build_export,
         build_portfolio_export,
+        build_promptlab_export,
         write_export,
     )
 
@@ -610,6 +618,8 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
                     files = build_break_export(session, bench.id)
                 elif args.portfolio_mode:
                     files = build_portfolio_export(session, bench.id)
+                elif args.promptlab_mode:
+                    files = build_promptlab_export(session, bench.id)
                 else:
                     files = build_export(session, bench.id)
             except ValueError as exc:
@@ -621,6 +631,8 @@ def _cmd_bench_export(args: argparse.Namespace) -> int:
             n = write_export(
                 files, args.out, owned_files=PORTFOLIO_FILES, owned_dirs=PORTFOLIO_DIRS
             )
+        elif args.promptlab_mode:
+            n = write_export(files, args.out, owned_files=PROMPTLAB_FILES, owned_dirs=())
         else:
             n = write_export(files, args.out)
         print(f"wrote {n} files to {args.out}")

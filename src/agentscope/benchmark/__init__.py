@@ -17,10 +17,20 @@ from agentscope.benchmark.portfolio_export import (
     PORTFOLIO_FILES,
     build_portfolio_export,
 )
+from agentscope.benchmark.promptlab_export import (
+    PROMPTLAB_FILES,
+    build_promptlab_export,
+    paired_effect,
+    verdict,
+)
 from agentscope.benchmark.reliability import DEFAULT_WEIGHTS, reliability_score
 from agentscope.benchmark.stats import bootstrap_ci, percentile
 
 __all__ = [
+    "PROMPTLAB_FILES",
+    "build_promptlab_export",
+    "paired_effect",
+    "verdict",
     "EXPLORER_FILES",
     "assemble",
     "build_explorer_files",

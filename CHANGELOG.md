@@ -7,6 +7,9 @@ stable. Benchmark results are versioned separately (the methodology version is i
 ## [Unreleased]
 
 ### Added
+- Prompt Lab: prompt-variant agents (`variant_of`, `system_prompt_append`), a paired-effect export
+  (`bench-export --prompt-lab`) and a Prompt Lab page that diffs the prompts and reports the score
+  change with an interval.
 - `agentscope changelog`: diff two leaderboard exports (rank changes, regressions flagged only when
   intervals do not overlap, new and removed agents) and a Changelog page on the site.
 

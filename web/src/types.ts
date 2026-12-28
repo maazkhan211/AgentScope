@@ -109,3 +109,26 @@ export interface ChangelogEntry {
   agents: ChangelogChange[]; tasks: ChangelogChange[]; caveats: string[];
 }
 export interface ChangelogData { schema_version: number; entries: ChangelogEntry[] }
+
+export interface PromptLabSide {
+  agent: string; system_prompt: string;
+  quality: number | null; quality_ci95: [number, number] | null;
+  pass_rate: number | null; n_cases: number; n_runs: number;
+  tokens_out_mean: number | null; latency_ms_p50: number | null;
+  failures: Record<string, number>;
+}
+export interface PromptLabExperiment {
+  task: string; model: string; base: PromptLabSide; variant: PromptLabSide;
+  effect: {
+    n_cases: number; delta: number | null; delta_ci95: [number, number] | null;
+    verdict: "better" | "worse" | "within_noise" | "too_few_cases";
+    wins: number; losses: number; ties: number;
+    cases: { case: number; base: number | null; variant: number | null }[];
+  };
+}
+export interface PromptLabData {
+  benchmark: { name: string; description: string; cases_per_task: number | null; repetitions: number | null; seed: number | null; complete: boolean };
+  tasks: { id: string; title: string }[];
+  experiments: PromptLabExperiment[];
+  notes: string[];
+}

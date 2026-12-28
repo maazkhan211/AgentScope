@@ -28,6 +28,35 @@ class AgentSpec(BaseModel):
     inline_documents: bool = False  # paste documents into the prompt (long-context baseline)
     temperature: float = Field(default=0.5, ge=0, le=2)
     tasks: list[str] | None = None  # restrict to some tasks; None = all benchmark tasks
+    # Prompt Lab: a variant adds text to the task's system prompt and is compared with the base
+    # agent it names. A mapping gives different text per task and limits the agent to those tasks.
+    variant_of: str | None = None
+    system_prompt_append: str | dict[str, str] | None = None
+
+    @model_validator(mode="after")
+    def _variant_fields_go_together(self) -> AgentSpec:
+        if (self.variant_of is None) != (self.system_prompt_append is None):
+            raise ValueError("'variant_of' and 'system_prompt_append' must be given together")
+        if self.variant_of == self.label:
+            raise ValueError("an agent cannot be a variant of itself")
+        if self.strategy == "external" and self.variant_of is not None:
+            raise ValueError("an external agent has its own prompt; it cannot be a prompt variant")
+        texts = (
+            self.system_prompt_append.values()
+            if isinstance(self.system_prompt_append, dict)
+            else [self.system_prompt_append]
+        )
+        if self.system_prompt_append is not None and not all(
+            isinstance(t, str) and t.strip() for t in texts
+        ):
+            raise ValueError("'system_prompt_append' text must not be empty")
+        return self
+
+    def appended_prompt(self, task_id: str) -> str | None:
+        """The text this variant adds for ``task_id`` (``None``: add nothing, or not a variant)."""
+        if isinstance(self.system_prompt_append, dict):
+            return self.system_prompt_append.get(task_id)
+        return self.system_prompt_append
 
     @model_validator(mode="after")
     def _adapter_matches_strategy(self) -> AgentSpec:
@@ -116,6 +145,28 @@ class BenchmarkConfig(BaseModel):
         labels = [a.label for a in self.agents]
         if len(set(labels)) != len(labels):
             raise ValueError("agent labels must be unique")
+        return self
+
+    @model_validator(mode="after")
+    def _variants_name_a_plain_base(self) -> BenchmarkConfig:
+        by_label = {a.label: a for a in self.agents}
+        for a in self.agents:
+            if a.variant_of is None:
+                continue
+            base = by_label.get(a.variant_of)
+            if base is None:
+                raise ValueError(
+                    f"agent {a.label!r} is a variant of unknown agent {a.variant_of!r}"
+                )
+            if base.variant_of is not None:
+                raise ValueError(
+                    f"{a.label!r}: a variant's base must be a plain agent, not a variant"
+                )
+            if base.strategy != a.strategy or base.temperature != a.temperature:
+                raise ValueError(
+                    f"{a.label!r} must use the same strategy and temperature as {base.label!r}, "
+                    "so that only the prompt differs"
+                )
         return self
 
 

@@ -135,7 +135,15 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
         for spec in cfg.agents:
             if spec.tasks is not None and tid not in spec.tasks:
                 continue
+            system_prompt = cfg_task["system_prompt"]
+            if spec.variant_of is not None:
+                extra = spec.appended_prompt(tid)
+                if extra is None:
+                    continue  # this variant says nothing about this task
+                system_prompt = f"{system_prompt.rstrip()}\n\n{extra.strip()}"
             user_cfg: dict[str, object] = {"temperature": spec.temperature}
+            if spec.variant_of is not None:
+                user_cfg["variant_of"] = spec.variant_of
             if spec.adapter is not None:
                 adapter = _adapter_registry()[spec.adapter]
                 if tid not in adapter["tasks"]:
@@ -151,13 +159,13 @@ def plan_jobs(session: Session, cfg: BenchmarkConfig, benchmark_id: int) -> list
             if spec.inline_documents:
                 user_cfg["inline_documents"] = True
             config = versioned_config(spec.strategy, user_cfg)
-            label = "p-" + content_hash({"prompt": cfg_task["system_prompt"], "config": config})[:8]
+            label = "p-" + content_hash({"prompt": system_prompt, "config": config})[:8]
             version = ensure_agent_version(
                 session,
                 agent_id=spec.label,
                 version=label,
                 strategy=spec.strategy,
-                system_prompt=cfg_task["system_prompt"],
+                system_prompt=system_prompt,
                 config=config,
             )
             versions[(tid, spec.label)] = version.id

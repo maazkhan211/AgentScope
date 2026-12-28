@@ -8,6 +8,7 @@ import BreakLab from "./pages/BreakLab";
 import Badges from "./pages/Badges";
 import Failures from "./pages/Failures";
 import Changelog from "./pages/Changelog";
+import PromptLab from "./pages/PromptLab";
 import Portfolio from "./pages/Portfolio";
 import Arena from "./pages/Arena";
 import Methodology from "./pages/Methodology";
@@ -18,6 +19,7 @@ const links = [
   ["/break", "Break Lab"],
   ["/portfolio", "Portfolio"],
   ["/failures", "Failures"],
+  ["/prompt-lab", "Prompt Lab"],
   ["/changelog", "Changelog"],
   ["/badges", "Badges"],
   ["/arena", "Arena"],
@@ -54,6 +56,7 @@ export default function App() {
           <Route path="/break" element={<BreakLab />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/failures" element={<Failures />} />
+          <Route path="/prompt-lab" element={<PromptLab />} />
           <Route path="/changelog" element={<Changelog />} />
           <Route path="/badges" element={<Badges />} />
           <Route path="/arena" element={<Arena />} />
