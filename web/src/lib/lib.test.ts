@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_WEIGHTS, formatWeights, parseWeights, reliability } from "./reliability";
 import { paretoFrontier } from "./pareto";
+import { buildGraph, MAX_STEPS } from "./graph";
+import type { Span } from "../types";
 
 const row = { quality: 0.8, completion_rate: 0.5, consistency: 0.6, failure_severity: 0.4 };
 
@@ -79,5 +81,74 @@ describe("diffWords", () => {
   it("always reproduces the new text exactly", () => {
     const after = "Note:  extra   words\nhere";
     expect(diffWords("Note: extra words", after).map((s) => s.text).join("")).toBe(after);
+  });
+});
+
+
+const sp = (seq: number, id: string, parent: string | null, kind: string, name: string, extra: Partial<Span> = {}): Span => ({
+  seq, id, parent, kind, name, input: null, output: null, duration_ms: 10, tokens_in: null, tokens_out: null, status: "ok", error: null, ...extra,
+});
+
+describe("buildGraph", () => {
+  it("is empty for no spans", () => {
+    const g = buildGraph([]);
+    expect(g.nodes).toEqual([]);
+    expect(g.edges).toEqual([]);
+    expect(g.hidden).toBe(0);
+  });
+
+  it("draws one node per step with handoff edges, folding LLM calls into metrics", () => {
+    const g = buildGraph([
+      sp(0, "s1", null, "step", "plan"),
+      sp(1, "l1", "s1", "llm_call", "plan", { tokens_in: 100, tokens_out: 20 }),
+      sp(2, "s2", null, "step", "answer"),
+      sp(3, "l2", "s2", "llm_call", "answer", { tokens_in: 50, tokens_out: 5 }),
+    ]);
+    expect(g.nodes.map((n) => n.id)).toEqual(["s1", "s2"]);
+    expect(g.edges).toEqual([{ from: "s1", to: "s2", kind: "handoff" }]);
+    expect(g.nodes[0]).toMatchObject({ tokensIn: 100, tokensOut: 20, llmCalls: 1 });
+  });
+
+  it("hangs tool calls under their step and keeps their status", () => {
+    const g = buildGraph([
+      sp(0, "s1", null, "step", "react_1"),
+      sp(1, "t1", "s1", "tool_call", "calculator", { status: "error", error: "bad expression" }),
+      sp(2, "t2", "s1", "tool_call", "search"),
+    ]);
+    const tools = g.nodes.filter((n) => n.kind === "tool");
+    expect(tools.map((t) => t.label)).toEqual(["calculator", "search"]);
+    expect(tools[0]).toMatchObject({ status: "error", error: "bad expression" });
+    expect(tools[1]!.y).toBeGreaterThan(tools[0]!.y);
+    expect(g.edges.filter((e) => e.kind === "tool").map((e) => e.from)).toEqual(["s1", "s1"]);
+    expect(g.height).toBeGreaterThan(buildGraph([sp(0, "s1", null, "step", "x")]).height);
+  });
+
+  it("treats a span with a missing or self parent as top level instead of dropping it", () => {
+    const g = buildGraph([sp(0, "a", "ghost", "step", "orphan"), sp(1, "b", "b", "step", "selfish")]);
+    expect(g.nodes.map((n) => n.id)).toEqual(["a", "b"]);
+  });
+
+  it("orders by seq even if the input is shuffled", () => {
+    const g = buildGraph([sp(2, "b", null, "step", "second"), sp(0, "a", null, "step", "first")]);
+    expect(g.nodes.map((n) => n.label)).toEqual(["first", "second"]);
+  });
+
+  it("caps the number of steps and reports how many were hidden", () => {
+    const spans = Array.from({ length: MAX_STEPS + 5 }, (_, i) => sp(i, `s${i}`, null, "step", `react_${i + 1}`));
+    const g = buildGraph(spans);
+    expect(g.nodes).toHaveLength(MAX_STEPS);
+    expect(g.hidden).toBe(5);
+  });
+
+  it("has no overlapping nodes", () => {
+    const g = buildGraph([
+      sp(0, "s1", null, "step", "a"), sp(1, "t1", "s1", "tool_call", "x"), sp(2, "t2", "s1", "tool_call", "y"),
+      sp(3, "s2", null, "step", "b"), sp(4, "t3", "s2", "tool_call", "z"),
+    ]);
+    for (const a of g.nodes) for (const b of g.nodes) {
+      if (a.id >= b.id) continue;
+      const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+      expect(apart).toBe(true);
+    }
   });
 });

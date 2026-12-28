@@ -7,6 +7,8 @@ stable. Benchmark results are versioned separately (the methodology version is i
 ## [Unreleased]
 
 ### Added
+- Workflow graph on the run page: steps left to right with handoff arrows, tool calls hanging under
+  the step that made them, per-node time, tokens and status on hover or focus.
 - Prompt Lab: prompt-variant agents (`variant_of`, `system_prompt_append`), a paired-effect export
   (`bench-export --prompt-lab`) and a Prompt Lab page that diffs the prompts and reports the score
   change with an interval.

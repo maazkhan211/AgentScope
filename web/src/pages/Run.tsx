@@ -4,6 +4,7 @@ import type { RunDetail } from "../types";
 import { Card, Loading, PageTitle, StatusPill } from "../components/ui";
 import { ms, num } from "../format";
 import { SpanList } from "../components/SpanList";
+import { WorkflowGraph } from "../components/WorkflowGraph";
 
 export default function RunPage() {
   const { id = "" } = useParams();
@@ -32,6 +33,8 @@ export default function RunPage() {
         <h2 className="mb-2 font-medium">Final output</h2>
         <pre className="whitespace-pre-wrap break-words font-mono text-sm text-mute">{r.final_output ?? "(none)"}</pre>
       </Card>
+      <h2 className="mb-3 font-medium">Workflow</h2>
+      <div className="mb-6"><WorkflowGraph spans={r.spans} /></div>
       <h2 className="mb-3 font-medium">Trace</h2>
       <SpanList spans={r.spans} />
       {dir === "runs" && <p className="mt-6 text-sm"><Link className="text-accent underline" to={`/arena?case=${r.case}`}>Compare this case across agents</Link></p>}
