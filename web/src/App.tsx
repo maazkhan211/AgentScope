@@ -1,5 +1,5 @@
-import { NavLink, Route, Routes } from "react-router-dom";
-import { ThemeToggle } from "./components/ThemeToggle";
+import { Route, Routes } from "react-router-dom";
+import { Nav } from "./components/Nav";
 import Home from "./pages/Home";
 import LeaderboardPage from "./pages/Leaderboard";
 import RunPage from "./pages/Run";
@@ -14,42 +14,23 @@ import Portfolio from "./pages/Portfolio";
 import Arena from "./pages/Arena";
 import Methodology from "./pages/Methodology";
 
-const links = [
-  ["/findings", "Findings"],
-  ["/leaderboard", "Leaderboard"],
-  ["/frontier", "Frontier"],
-  ["/break", "Break Lab"],
-  ["/portfolio", "Portfolio"],
-  ["/failures", "Failures"],
-  ["/prompt-lab", "Prompt Lab"],
-  ["/changelog", "Changelog"],
-  ["/badges", "Badges"],
-  ["/arena", "Arena"],
-  ["/methodology", "Methodology"],
-] as const;
-
 export default function App() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-1 focus:text-accent-fg">
+      <a
+        href="#main"
+        onClick={(e) => {
+          // The site uses hash routing, so a plain #main link would navigate to a page called "main".
+          e.preventDefault();
+          const m = document.getElementById("main");
+          m?.focus();
+          m?.scrollIntoView();
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-accent focus:px-3 focus:py-1 focus:text-accent-fg">
         Skip to content
       </a>
-      <nav className="sticky top-0 z-10 border-b border-line bg-ink/90 backdrop-blur" aria-label="Main">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <NavLink to="/" className="flex items-center gap-2 font-semibold">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-3 w-3 rounded-full border-2 border-accent-fg" /></span>
-            AgentScope
-          </NavLink>
-          {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `text-sm ${isActive ? "text-fg" : "text-mute hover:text-fg"}`}>
-              {label}
-            </NavLink>
-          ))}
-          <a className="ml-auto text-sm text-mute hover:text-fg" href="https://github.com/maazkhan211/AgentScope">GitHub</a>
-          <ThemeToggle />
-        </div>
-      </nav>
-      <main id="main" className="mx-auto max-w-6xl px-5 py-10">
+      <Nav />
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-10 focus:outline-none">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/findings" element={<Findings />} />

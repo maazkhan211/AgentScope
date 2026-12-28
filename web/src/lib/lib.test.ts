@@ -5,6 +5,7 @@ import { buildGraph, MAX_STEPS } from "./graph";
 import { clampStep, replayEvents, thresholdSeq, visibleSpans } from "./replay";
 import { consistencyFact, documentFacts, injectionFacts, machineryFact, relation } from "./findings";
 import type { BreakData, Group, Leaderboard } from "../types";
+import { ALL, MORE, PRIMARY, inMore } from "./nav";
 import type { Span } from "../types";
 
 const row = { quality: 0.8, completion_rate: 0.5, consistency: 0.6, failure_severity: 0.4 };
@@ -270,5 +271,23 @@ describe("findings", () => {
   it("skips agents that are not comparable and curves with no baseline", () => {
     expect(injectionFacts(brk([[0, 0.55, null], [1, 0.2, 0.6]]), ["react"])).toEqual([]);
     expect(injectionFacts(brk([[1, 0.2, 0.6]]), ["direct"])).toEqual([]);
+  });
+});
+
+describe("nav", () => {
+  it("lists every page exactly once, split between the bar and More", () => {
+    const paths = ALL.map(([p]) => p);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toHaveLength(PRIMARY.length + MORE.length);
+    expect(paths.every((p) => p.startsWith("/"))).toBe(true);
+    expect(PRIMARY.length).toBeLessThanOrEqual(6); // keeps the bar on one line
+  });
+
+  it("knows when the current page lives under More", () => {
+    expect(inMore("/changelog")).toBe(true);
+    expect(inMore("/portfolio")).toBe(true);
+    expect(inMore("/findings")).toBe(false);
+    expect(inMore("/")).toBe(false);
+    expect(inMore("/changelogs")).toBe(false); // not a prefix match on a different word
   });
 });

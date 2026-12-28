@@ -6,6 +6,14 @@ stable. Benchmark results are versioned separately (the methodology version is i
 
 ## [Unreleased]
 
+### Changed
+- The top navigation stays on one line: six main pages, the rest under "More", and a single "Menu"
+  button on narrow screens (closes on Escape, on a click outside and on navigation).
+
+### Fixed
+- "Skip to content" no longer sends keyboard users to a "Page not found" page; it moves focus to the
+  main content.
+
 ## [0.2.0] - 2026-12-28
 
 The website gains the pieces that make results easier to trust and explore. No change to how
