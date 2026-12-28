@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentscope"
-version = "0.1.0"
+version = "0.2.0"
 description = "Free, open-source lab for testing and benchmarking AI agents side by side."
 readme = "README.md"
 requires-python = ">=3.11"

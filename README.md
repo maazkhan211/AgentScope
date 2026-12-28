@@ -7,10 +7,9 @@ reliability, accuracy, latency and cost side by side, with full step-by-step tra
 
 ![A tour of the AgentScope website: the Findings page with charts, re-weighting the Reliability Score to re-rank the agents, a run's workflow graph with a replay slider, Prompt Lab comparing two prompts, a side-by-side replay of three agents on one case, and Break Lab](docs/demo.gif)
 
-**Status:** alpha. Version 0.1.0 was tagged with the harness, tasks and scoring, benchmarks, website,
-Break mode, portfolio agents, failure dataset, badges and the CI action. `main` has since added a
-changelog between runs, Prompt Lab, a workflow graph and a replay slider on every run page, and a
-Findings page. Not built: a live "bring your own key" playground (it needs a server, which would end
+**Status:** alpha, version 0.2.0. It has the harness, tasks and scoring, benchmarks, website, Break
+mode, Prompt Lab, portfolio agents, failure dataset, badges, the CI action, a changelog between runs,
+a workflow graph and replay slider on every run page, and a Findings page. Not built: a live "bring your own key" playground (it needs a server, which would end
 the free, static design) and a scheduled weekly benchmark run. See [SPEC.md](SPEC.md) for the
 roadmap and [CHANGELOG.md](CHANGELOG.md) for what changed.
 

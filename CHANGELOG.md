@@ -6,6 +6,11 @@ stable. Benchmark results are versioned separately (the methodology version is i
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+The website gains the pieces that make results easier to trust and explore. No change to how
+benchmarks are scored, so results from 0.1.0 remain comparable (methodology version 1.0).
+
 ### Added
 - Findings page: five findings with charts, each with a "what this does not show" line, plus method,
   limitations and reproduce steps. Numbers and headline wording are computed from the exported data,
@@ -20,6 +25,14 @@ stable. Benchmark results are versioned separately (the methodology version is i
   change with an interval.
 - `agentscope changelog`: diff two leaderboard exports (rank changes, regressions flagged only when
   intervals do not overlap, new and removed agents) and a Changelog page on the site.
+
+### Changed
+- Docs and the Badges page now pin the Action at `@v0.2.0`.
+- The README has a new demo GIF and an accurate status line.
+
+### Not included
+- A live "bring your own key" playground (it needs a server, which would end the free, static
+  design) and a scheduled weekly benchmark run (hosted models would need keys and quota).
 
 ## [0.1.0] - 2026-12-24
 
