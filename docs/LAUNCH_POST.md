@@ -1,7 +1,6 @@
 # Launch post (draft, last read 2026-12-28)
 
-Before posting: the repository is private, so the code link and the release download only work
-once it is public. The numbers below were re-checked on 2026-12-28 against `leaderboard.json`
+The numbers below were re-checked on 2026-12-28 against `leaderboard.json`
 (first benchmark), `break.json` (Break Lab), `promptlab.json` (Prompt Lab) and `portfolio.json` in
 `web/public/data`, and the 627-record failure dataset. They are the same numbers the site's
 Findings page computes from those files. If you re-run a benchmark, re-check them again.
