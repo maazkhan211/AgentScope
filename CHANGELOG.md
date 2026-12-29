@@ -7,6 +7,7 @@ stable. Benchmark results are versioned separately (the methodology version is i
 ## [Unreleased]
 
 ### Changed
+- The site moved to https://agentscope-lab.netlify.app. The previous Cloudflare Workers address failed to load in a real browser on at least one network, so the README, citation, package metadata and social tags now point to the new address.
 - The top navigation stays on one line: six main pages, the rest under "More", and a single "Menu"
   button on narrow screens (closes on Escape, on a click outside and on navigation).
 

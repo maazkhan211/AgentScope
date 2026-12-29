@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://agentscope.maazrehman368.workers.dev"
+Homepage = "https://agentscope-lab.netlify.app"
 Repository = "https://github.com/maazkhan211/AgentScope"
 Issues = "https://github.com/maazkhan211/AgentScope/issues"
 Changelog = "https://github.com/maazkhan211/AgentScope/blob/main/CHANGELOG.md"

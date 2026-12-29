@@ -6,5 +6,5 @@ authors:
   - family-names: Rehman
     given-names: Maaz
 repository-code: "https://github.com/maazkhan211/AgentScope"
-url: "https://agentscope.maazrehman368.workers.dev"
+url: "https://agentscope-lab.netlify.app"
 license: MIT

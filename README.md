@@ -5,7 +5,9 @@
 A free, open-source lab for running the same task through different AI agents and comparing
 reliability, accuracy, latency and cost side by side, with full step-by-step traces.
 
-![A tour of the AgentScope website: the Findings page with charts, re-weighting the Reliability Score to re-rank the agents, a run's workflow graph with a replay slider, Prompt Lab comparing two prompts, a side-by-side replay of three agents on one case, and Break Lab](docs/demo.gif)
+**Try it live, no install needed: [agentscope-lab.netlify.app](https://agentscope-lab.netlify.app)** (start with the [Findings page](https://agentscope-lab.netlify.app/#/findings)).
+
+[![A tour of the AgentScope website: the Findings page with charts, re-weighting the Reliability Score to re-rank the agents, a run's workflow graph with a replay slider, Prompt Lab comparing two prompts, a side-by-side replay of three agents on one case, and Break Lab](docs/demo.gif)](https://agentscope-lab.netlify.app)
 
 **Status:** alpha, version 0.2.0. It has the harness, tasks and scoring, benchmarks, website, Break
 mode, Prompt Lab, portfolio agents, failure dataset, badges, the CI action, a changelog between runs,
@@ -15,7 +17,7 @@ roadmap and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## The website
 
-**Live:** https://agentscope.maazrehman368.workers.dev
+**Live:** https://agentscope-lab.netlify.app
 
 `web/` is a static React site (dark and light themes, keyboard accessible) that reads the exported
 JSON: a Findings page, a leaderboard with confidence intervals, an Arena that replays the same case

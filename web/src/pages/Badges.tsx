@@ -4,7 +4,7 @@ import type { BadgeIndex } from "../types";
 import { Card, Loading, PageTitle } from "../components/ui";
 import { pct } from "../format";
 
-const SITE = "https://agentscope.maazrehman368.workers.dev";
+const SITE = "https://agentscope-lab.netlify.app";
 const REPO = "https://github.com/maazkhan211/AgentScope";
 
 function Snippet({ title, text }: { title: string; text: string }) {

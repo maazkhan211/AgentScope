@@ -19,7 +19,7 @@ configs:
 # AgentScope failure dataset
 
 627 labelled failures of AI agents, collected from the benchmarks published at
-<https://agentscope.maazrehman368.workers.dev> and produced by the open-source
+<https://agentscope-lab.netlify.app> and produced by the open-source
 [AgentScope](https://github.com/maazkhan211/AgentScope) harness. Each record says what the agent
 was asked, what it answered, what was expected, and how and why the answer counts as a failure.
 

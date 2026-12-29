@@ -15,7 +15,7 @@ built **AgentScope**: a free, open-source lab that runs the same tasks through d
 designs, repeats every run, and publishes the results with confidence intervals and full
 step-by-step traces.
 
-**Live site:** <https://agentscope.maazrehman368.workers.dev> · **Findings (the short version with charts):** <https://agentscope.maazrehman368.workers.dev/#/findings> · **Code:** <https://github.com/maazkhan211/AgentScope>
+**Live site:** <https://agentscope-lab.netlify.app> · **Findings (the short version with charts):** <https://agentscope-lab.netlify.app/#/findings> · **Code:** <https://github.com/maazkhan211/AgentScope>
 
 ### What I measured
 
@@ -106,6 +106,6 @@ and re-running Prompt Lab with more cases. If you have an agent you'd like teste
 
 ## Short version (for X / LinkedIn)
 
-I ran 4 AI agent designs through 204 repeated tasks on a free local 3B model and published every trace. ReAct scored 18% vs 53% for plain prompting; invalid JSON was its top failure. Small samples, synthetic data. Free, open source: https://agentscope.maazrehman368.workers.dev #AI #LLM
+I ran 4 AI agent designs through 204 repeated tasks on a free local 3B model and published every trace. ReAct scored 18% vs 53% for plain prompting; invalid JSON was its top failure. Small samples, synthetic data. Free, open source: https://agentscope-lab.netlify.app #AI #LLM
 
 (265 characters with the link counted as 23; X allows 280.)
